@@ -1,4 +1,4 @@
-const CACHE="farmcast-regional-v3";
+const CACHE="farmcast-regional-v4-chat-assistant";
 const CORE=["/regional/","/regional/index.html","/regional/manifest.webmanifest"];
 
 self.addEventListener("install",event=>event.waitUntil(
