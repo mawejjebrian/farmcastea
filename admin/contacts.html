@@ -31,8 +31,11 @@
 <div><label>Main crop</label><input id="oneCrop" placeholder="e.g. Maize"></div>
 <div><label>Preferred language</label><select id="oneLanguage"><option>English</option><option>Luganda</option><option>Kiswahili</option></select></div>
 </div>
-<label class="checkline"><input id="oneDataConsent" type="checkbox"><span>Farmer agreed to FARMCAST EA storing and using their registration details.</span></label>
-<label class="checkline"><input id="oneWhatsappConsent" type="checkbox"><span>Farmer separately agreed to receive FARMCAST EA updates through WhatsApp.</span></label>
+<label class="checkline"><input id="oneDataConsent" type="checkbox"><span>I have verified that the farmer agreed to FARMCAST EA storing and using their registration details.</span></label>
+<label>Actual date registration/data consent was given</label><input id="oneDataConsentDate" type="date">
+<label class="checkline"><input id="oneWhatsappConsent" type="checkbox"><span>I have separately verified that the farmer agreed to receive FARMCAST EA updates through WhatsApp.</span></label>
+<label>Actual date WhatsApp opt-in was given</label><input id="oneWhatsappConsentDate" type="date">
+<p class="muted">Enter the dates when the farmer actually agreed—not today's date unless consent was genuinely given today. The two dates are recorded independently.</p>
 <button id="addOneBtn" onclick="addOne()">Save farmer contact</button>
 </section>
 <section class="panel">
@@ -115,10 +118,15 @@ async function sendImport(rows,statusId){
 }
 async function addOne(){
  const name=el("oneName").value.trim(),phone=el("onePhone").value.trim(),location=el("oneLocation").value.trim(),crop=el("oneCrop").value.trim(),language=el("oneLanguage").value;
- if(!el("oneDataConsent").checked||!el("oneWhatsappConsent").checked){say("mainStatus","Both separate consent choices must be confirmed before adding this contact.");return;}
+ const dataDate=el("oneDataConsentDate").value,whatsappDate=el("oneWhatsappConsentDate").value;
+ if(!el("oneDataConsent").checked||!el("oneWhatsappConsent").checked){say("mainStatus","Both separate consent choices must be verified before adding this WhatsApp contact.");return;}
+ if(!dataDate||!whatsappDate){say("mainStatus","Enter the actual date for each separate consent.");return;}
+ const today=new Date().toISOString().slice(0,10);
+ if(dataDate>today||whatsappDate>today){say("mainStatus","Consent dates cannot be in the future.");return;}
  if(!name||!phone||!location||!crop){say("mainStatus","Complete the farmer name, WhatsApp number, location and crop.");return;}
+ const dateStamp=value=>new Date(value+"T12:00:00.000Z").toISOString();
  el("addOneBtn").disabled=true;
- try{const result=await api("import",{rows:[{full_name:name,whatsapp_number:phone,sub_county:location,crop,preferred_language:language,data_consent:true,whatsapp_consent:true,data_consent_recorded_at:new Date().toISOString(),whatsapp_consent_recorded_at:new Date().toISOString()}]});say("mainStatus",result.imported?"Farmer contact saved.":"Contact was not added: "+(result.rejected[0]?.reason||"Check the details."));if(result.imported){["oneName","onePhone","oneLocation","oneCrop"].forEach(id=>el(id).value="");el("oneDataConsent").checked=false;el("oneWhatsappConsent").checked=false;}await loadWorkspace();}
+ try{const result=await api("import",{rows:[{full_name:name,whatsapp_number:phone,sub_county:location,crop,preferred_language:language,data_consent:true,whatsapp_consent:true,data_consent_recorded_at:dateStamp(dataDate),whatsapp_consent_recorded_at:dateStamp(whatsappDate)}]});say("mainStatus",result.imported?"Farmer contact saved with both consent dates.":"Contact was not added: "+(result.rejected[0]?.reason||"Check the details."));if(result.imported){["oneName","onePhone","oneLocation","oneCrop","oneDataConsentDate","oneWhatsappConsentDate"].forEach(id=>el(id).value="");el("oneDataConsent").checked=false;el("oneWhatsappConsent").checked=false;}await loadWorkspace();}
  catch(e){say("mainStatus",e.message);}
  finally{el("addOneBtn").disabled=false;}
 }
