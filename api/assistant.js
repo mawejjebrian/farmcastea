@@ -15,7 +15,7 @@ export default async function handler(req,res){
  const image=body.image&&typeof body.image==="object"?body.image:null;
  if(image){
   const allowedTypes=["image/jpeg","image/png","image/webp"];
-  if(!allowedTypes.includes(image.mimeType)||typeof image.data!=="string"||!image.data||image.data.length>5500000||!/^[A-Za-z0-9+/]+={0,2}$/.test(image.data))return res.status(400).json({code:"INVALID_IMAGE",error:"That photo could not be processed. Please choose a JPG, PNG or WebP image under 4 MB."});
+  if(!allowedTypes.includes(image.mimeType)||typeof image.data!=="string"||!image.data||image.data.length>3700000||!/^[A-Za-z0-9+/]+={0,2}$/.test(image.data))return res.status(400).json({code:"INVALID_IMAGE",error:"That photo could not be processed. Please choose a JPG, PNG or WebP image under 3 MB."});
   contents[contents.length-1].parts.push({inlineData:{mimeType:image.mimeType,data:image.data}});
  }
  const weather=context.weather&&typeof context.weather==="object"?context.weather:null;let weatherSummary="No current weather context is available. Do not invent or infer local weather measurements or forecasts.";
