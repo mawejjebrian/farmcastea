@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#123c32',
     categories: ['agriculture', 'weather', 'education', 'productivity'],
     icons: [
-      { src: '/icons/farmcast.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }
+      { src: '/icons/farmcast.svg', sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any maskable' }
     ]
   };
 }
