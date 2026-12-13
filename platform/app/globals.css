@@ -155,3 +155,21 @@ a{color:inherit;text-decoration:none}
  .workspace-sidebar{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Field observation workflow */
+.data-form select,.data-form textarea{width:100%;min-width:0;border:1px solid #dce5d9;border-radius:6px;background:#fbfcfa;padding:11px 10px;font:500 11px 'DM Sans',sans-serif;color:#243d31;outline:none}
+.data-form select:focus,.data-form textarea:focus{border-color:#789b5b;box-shadow:0 0 0 3px #789b5b18}
+.observations-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.observation-list-panel{min-width:0}
+.observation-cards{display:grid;gap:12px}
+.observation-card{background:#fff;border:1px solid #e1e8de;border-radius:11px;padding:19px 20px;box-shadow:0 5px 18px #1b493008}
+.observation-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.observation-card h3{font:700 15px Manrope;color:#173f34;margin:6px 0 0}
+.observation-card>p{font-size:12px;line-height:1.7;color:#5f7066;white-space:pre-wrap;margin:13px 0}
+.observation-meta{display:flex;gap:15px;flex-wrap:wrap;border-top:1px solid #edf1eb;padding-top:11px;color:#849087;font-size:10px}
+.severity{padding:5px 9px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}
+.severity-high{background:#fff0ed;color:#a34736}.severity-moderate{background:#fff5df;color:#956b19}.severity-low{background:#edf6e7;color:#426b35}.severity-unknown{background:#eef1ed;color:#6d7b72}
+.observation-form textarea{resize:vertical;line-height:1.5}
+@media(max-width:900px){.observations-layout{grid-template-columns:1fr}.observations-layout .register-panel{order:-1}}
+@media(max-width:650px){.observation-card{padding:15px}.observation-card>p{font-size:11px}}
