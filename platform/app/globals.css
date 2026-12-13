@@ -173,3 +173,21 @@ a{color:inherit;text-decoration:none}
 .observation-form textarea{resize:vertical;line-height:1.5}
 @media(max-width:900px){.observations-layout{grid-template-columns:1fr}.observations-layout .register-panel{order:-1}}
 @media(max-width:650px){.observation-card{padding:15px}.observation-card>p{font-size:11px}}
+
+
+/* Installable FARMCAST EA web app */
+.pwa-install-wrap{display:inline-flex;align-items:center}
+.button-install{border:1px solid #d3e3bd;background:#eef5e5;color:#234c36;display:inline-flex;align-items:center;gap:10px;font-weight:800}
+.button-install:hover{background:#e2efcf}
+.pwa-installed{font-size:11px;color:#527b3f;font-weight:700}
+.install-page{min-height:100vh;background:radial-gradient(circle at 85% 5%,#e2edcf 0,transparent 34%),#f3f6f0;display:grid;place-items:center;padding:28px 16px}
+.install-card{width:min(100%,650px);background:#fff;border:1px solid #e1e9dc;border-radius:20px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 60px #123c3212;display:grid;gap:18px}
+.install-symbol{width:62px;height:62px;border-radius:18px;background:#123c32;color:#e0f2b4;display:grid;place-items:center;font-size:30px}
+.install-card h1{font:800 clamp(30px,6vw,45px) Manrope,sans-serif;line-height:1.1;letter-spacing:-1.5px;color:#123c32;margin:0}
+.install-lede{font-size:14px;line-height:1.8;color:#68786d;margin:0}
+.install-card section{border-top:1px solid #e9eee6;padding-top:16px}
+.install-card h2{font:700 16px Manrope,sans-serif;color:#214b38;margin:0 0 10px}
+.install-card ol{padding-left:21px;margin:0;color:#637267;font-size:13px;line-height:1.9}
+.install-note{font-size:11px;line-height:1.7;color:#879187;background:#f5f7f2;padding:12px;border-radius:8px;margin:0}
+.install-back{font-size:12px;color:#58764a;font-weight:700}
+@media(max-width:650px){.hero-actions{align-items:stretch}.hero-actions .pwa-install-wrap{width:100%}.hero-actions .button-install{width:100%;justify-content:center}.install-card{border-radius:14px}}
