@@ -36,6 +36,7 @@
 <div class="field"><label for="accountName">Full name</label><input id="accountName" autocomplete="name" maxlength="100" required placeholder="Your name"></div>
 <div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
 <div class="field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></div>
+<div class="field full"><label>Security verification</label><div id="farmcastSignupTurnstile"></div></div>
 <button class="btn" id="signupButton" type="submit">Create account</button><p class="status" id="signupStatus" role="status" aria-live="polite">A verification email may be required before your first sign-in.</p>
 </form>
 <form id="accountLogin" class="auth-card"><h3>Already have an account?</h3>
@@ -102,6 +103,14 @@
 const $=id=>document.getElementById(id);
 const FARMCAST_DB=window.supabase?.createClient("https://fneugfsorgwkicmxmieo.supabase.co","sb_publishable_pCsSfzfxu1WO-w07z32I3A_jcXT4TiW");
 
+let farmcastSignupCaptchaToken=null;
+let farmcastSignupTurnstileWidget=null;
+window.onloadTurnstileCallback=()=>{
+ const container=$("farmcastSignupTurnstile");
+ if(!container||!window.turnstile||farmcastSignupTurnstileWidget!==null)return;
+ farmcastSignupTurnstileWidget=window.turnstile.render(container,{sitekey:"0x4AAAAAAGtjwlWTDJMN8yCr",callback:token=>{farmcastSignupCaptchaToken=token;setAccountMessage("signupStatus","Security check complete. You can create your account.");},"expired-callback":()=>{farmcastSignupCaptchaToken=null;},"error-callback":()=>{farmcastSignupCaptchaToken=null;setAccountMessage("signupStatus","Security verification could not load. Refresh the page and try again.");}});
+};
+
 let farmcastCurrentUser=null;
 let farmcastAuthReady=false;
 function setAccountMessage(id,message){const node=$(id);if(node)node.textContent=message;}
@@ -142,7 +151,7 @@ async function refreshFarmerDashboard(){
 if(FARMCAST_DB){
  FARMCAST_DB.auth.getSession().then(async({data,error})=>{if(error)throw error;const user=data.session?.user||null;showAccountState(user);if(user){try{await ensureFarmerProfile(user);await refreshFarmerDashboard();}catch(e){console.error("FARMCAST account load failed",e);setAccountMessage("accountNotice","Your account is signed in, but some profile data could not be loaded. Please refresh.");}}farmcastAuthReady=true;}).catch(e=>{console.error("FARMCAST session check failed",e);setAccountMessage("accountNotice","Could not check your sign-in session. Refresh the page and try again.");});
  FARMCAST_DB.auth.onAuthStateChange((event,session)=>{const user=session?.user||null;showAccountState(user);if(user){Promise.resolve().then(async()=>{try{await ensureFarmerProfile(user);await refreshFarmerDashboard();}catch(e){console.error("FARMCAST account sync failed",e);setAccountMessage("accountNotice","Signed in, but your dashboard could not be refreshed. Please reload.");}});}if(event==="PASSWORD_RECOVERY")$("recoveryPanel").classList.remove("hidden");});
- $("accountSignup").addEventListener("submit",async event=>{event.preventDefault();const button=$("signupButton");button.disabled=true;setAccountMessage("signupStatus","Creating your secure account…");try{const email=$("signupEmail").value.trim(),password=$("signupPassword").value,name=$("accountName").value.trim();const {data,error}=await FARMCAST_DB.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+"/regional/"}});if(error)throw error;if(data.session?.user){showAccountState(data.session.user);await ensureFarmerProfile(data.session.user);await refreshFarmerDashboard();setAccountMessage("signupStatus","Your account has been created and you are signed in.");}else{setAccountMessage("signupStatus","Account request received. Check your email for a verification link, then return here and sign in. If no email arrives, contact FARMCAST EA support.");} $("accountSignup").reset();}catch(e){setAccountMessage("signupStatus",e.message||"Account creation failed. Please try again.");}finally{button.disabled=false;}});
+ $("accountSignup").addEventListener("submit",async event=>{event.preventDefault();const button=$("signupButton");if(!farmcastSignupCaptchaToken){setAccountMessage("signupStatus","Please complete the security verification before creating your account.");return;}button.disabled=true;setAccountMessage("signupStatus","Creating your secure account…");try{const email=$("signupEmail").value.trim(),password=$("signupPassword").value,name=$("accountName").value.trim();const {data,error}=await FARMCAST_DB.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+"/regional/",captchaToken:farmcastSignupCaptchaToken}});if(error)throw error;if(data.session?.user){showAccountState(data.session.user);await ensureFarmerProfile(data.session.user);await refreshFarmerDashboard();setAccountMessage("signupStatus","Your account has been created and you are signed in.");}else{setAccountMessage("signupStatus","Account request received. Check your email for a verification link, then return here and sign in. If no email arrives, contact FARMCAST EA support.");} $("accountSignup").reset();}catch(e){setAccountMessage("signupStatus",e.message||"Account creation failed. Please try again.");}finally{farmcastSignupCaptchaToken=null;if(window.turnstile&&farmcastSignupTurnstileWidget!==null)window.turnstile.reset(farmcastSignupTurnstileWidget);button.disabled=false;}});
  $("accountLogin").addEventListener("submit",async event=>{event.preventDefault();const button=$("loginButton");button.disabled=true;setAccountMessage("loginStatus","Signing in…");try{const {data,error}=await FARMCAST_DB.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)throw error;showAccountState(data.user);await ensureFarmerProfile(data.user);await refreshFarmerDashboard();setAccountMessage("loginStatus","You are signed in.");$("accountLogin").reset();}catch(e){setAccountMessage("loginStatus",e.message||"Sign-in failed. Check your details and try again.");}finally{button.disabled=false;}});
  $("forgotPasswordButton").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){setAccountMessage("loginStatus","Enter your email address above first.");return;}setAccountMessage("loginStatus","Sending password reset email…");const {error}=await FARMCAST_DB.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/regional/"});setAccountMessage("loginStatus",error?error.message:"If the address is registered, a password reset email will be sent.");});
  $("signOutButton").addEventListener("click",async()=>{setAccountMessage("accountNotice","Signing out…");const {error}=await FARMCAST_DB.auth.signOut();setAccountMessage("accountNotice",error?error.message:"You have signed out.");});
@@ -225,5 +234,5 @@ $("exportObservations").addEventListener("click",()=>{if(!sessionNotes.length){$
 renderNotes();
 // Let each visitor choose their own location; no single pilot area is preselected.
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("/regional/sw.js").catch(()=>{}));
-</script><script src="/regional/germination-motion.js" defer></script>
+</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstileCallback&render=explicit" async defer></script><script src="/regional/germination-motion.js" defer></script>
 </body></html>
