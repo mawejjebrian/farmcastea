@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { signIn, signUp } from '@/app/auth/actions';
+import { signIn } from '@/app/auth/actions';
+import { SignUpForm } from '@/app/login/signup-form';
 
 type Props = { searchParams: Promise<{ error?: string; message?: string }> };
 
@@ -7,6 +8,7 @@ const errors: Record<string, string> = {
   missing: 'Enter your email and password.',
   credentials: 'We could not sign you in. Check your details and try again.',
   validation: 'Check your name, email and password. Passwords must be at least 8 characters.',
+  captcha: 'Complete the security check before creating your account.',
   signup: 'We could not create the account. Check the details or try signing in.',
   confirmation: 'The email confirmation link could not be verified. Request a new link and try again.',
 };
@@ -30,14 +32,7 @@ export default async function LoginPage({ searchParams }: Props) {
           <label>Password<input name="password" type="password" autoComplete="current-password" required/></label>
           <button type="submit">Sign in <span>→</span></button>
         </form>
-        <form action={signUp} className="auth-form">
-          <h2>Create an account</h2><p>Start with your farmer profile.</p>
-          <label>Full name<input name="name" autoComplete="name" required minLength={2} maxLength={100}/></label>
-          <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>
-          <label>Password<input name="password" type="password" autoComplete="new-password" required minLength={8}/></label>
-          <button type="submit">Create account <span>→</span></button>
-          <small>We will send an email confirmation link. Never share your password.</small>
-        </form>
+        <SignUpForm />
       </div>
       <p className="auth-back"><Link href="/">← Back to FARMCAST EA</Link> · <Link href="https://farmcastea.com/regional/#account">Use the existing farmer account portal</Link></p>
     </main>
