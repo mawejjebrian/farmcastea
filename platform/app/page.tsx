@@ -1,3 +1,5 @@
+import PwaRegister from './pwa-register';
+
 const modules = [
   { number: '01', title: 'Farmer workspace', text: 'Manage farms, crops and field observations in one personal workspace.', status: 'Available · Uganda', icon: '🌱' },
   { number: '02', title: 'Climate intelligence', text: 'Explore location-based weather information, agricultural risks and advisories.', status: 'Available via existing tools', icon: '🌦️' },
@@ -28,6 +30,7 @@ export default function HomePage() {
           <div className="hero-actions">
             <a className="button button-primary" href="/login">Farmer sign in / register <span>→</span></a>
             <a className="button button-secondary" href="https://farmcastea.com/regional/">Explore existing tools</a>
+            <PwaRegister />
           </div>
           <div className="hero-note"><span className="note-icon">✓</span> Built for mobile access and regional growth</div>
         </div>
