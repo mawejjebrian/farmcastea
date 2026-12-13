@@ -16,7 +16,7 @@ export default function HomePage() {
         <nav className="top-links" aria-label="Main navigation">
           <a href="#platform">Platform</a>
           <a href="#approach">Our approach</a>
-          <a className="nav-cta" href="https://farmcastea.com/regional/">Open current platform <span>↗</span></a>
+          <a className="nav-cta" href="/login">Sign in to workspace <span>↗</span></a>
         </nav>
       </header>
 
