@@ -6,6 +6,7 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
+
   return <div className="workspace">
     <aside className="workspace-sidebar">
       <a className="workspace-logo" href="/">FARMCAST <span>EA</span></a>
@@ -16,6 +17,12 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
       <a className="sidebar-link" href="https://farmcastea.com/regional/#weather">Weather & guidance ↗</a>
       <div className="sidebar-bottom"><span className="sidebar-label">SIGNED IN</span><span className="sidebar-email">{user.email}</span><form action={signOut}><button className="signout-button">Sign out</button></form></div>
     </aside>
-    <main className="workspace-main">{children}</main>
+    <main className="workspace-main">
+      <header className="workspace-topbar">
+        <div className="workspace-topbar-copy"><strong>FARMCAST EA · FARM INTELLIGENCE</strong><small>Regional platform · Uganda workspace</small></div>
+        <div className="workspace-topbar-account"><span>{user.email}</span><form action={signOut}><button type="submit">Sign out</button></form></div>
+      </header>
+      {children}
+    </main>
   </div>;
 }
