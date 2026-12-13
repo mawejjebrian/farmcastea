@@ -33,3 +33,18 @@ Server-only credentials will use non-public environment variables and must never
 ## Current milestone
 
 The responsive Next.js shell and regional product overview are in place. This page is a platform foundation, not yet a live authenticated dashboard. The next milestone is Supabase SSR authentication, protected workspaces and role checks using the existing database policies.
+
+## Security baseline
+
+- Supabase SSR cookies are refreshed in Next.js middleware.
+- Protected workspace routes verify the user on the server with `auth.getUser()`.
+- Database access uses the Supabase publishable key and existing Row Level Security policies.
+- Signup passes a Cloudflare Turnstile token to Supabase Auth; the server action rejects missing tokens.
+- The application does not use a service-role key in browser code.
+- Security response headers are configured in `next.config.ts`.
+- Before email-confirmation testing, add `https://farmcastea-regional-platform.vercel.app/auth/callback` to Supabase Auth's allowed redirect URLs (or allow `https://farmcastea-regional-platform.vercel.app/**`).
+- Set `NEXT_PUBLIC_SITE_URL=https://farmcastea-regional-platform.vercel.app` in Vercel. The production FARMCAST EA domain is not attached to this project.
+
+## Environment template
+
+See `.env.example`. Use a Supabase publishable key, not a service-role secret.
