@@ -25,7 +25,7 @@ export async function createObservationAction(_state: ObservationState, formData
   if (!allowedSeverity.includes(severity)) return { error: 'Choose an observation severity.' };
   if (description.length < 5 || description.length > 4000) return { error: 'Describe what you observed (5–4,000 characters).' };
   if (cropName.length > 100) return { error: 'Crop name is too long.' };
-  if (observedDate && !/^\\d{4}-\\d{2}-\\d{2}$/.test(observedDate)) return { error: 'Enter a valid observation date.' };
+  if (observedDate && !/^\d{4}-\d{2}-\d{2}$/.test(observedDate)) return { error: 'Enter a valid observation date.' };
 
   const { data: farm } = await supabase.from('farms').select('id').eq('id', farmId).eq('owner_id', user.id).maybeSingle();
   if (!farm) return { error: 'The selected farm is not in your account.' };
