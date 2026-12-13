@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { signIn } from '@/app/auth/actions';
+import { LoginForm } from '@/app/login/login-form';
 import { SignUpForm } from '@/app/login/signup-form';
 
 type Props = { searchParams: Promise<{ error?: string; message?: string }> };
@@ -26,12 +26,7 @@ export default async function LoginPage({ searchParams }: Props) {
       {params.error && <p className="form-notice error" role="alert">{errors[params.error] ?? 'Something went wrong. Please try again.'}</p>}
       {params.message && <p className="form-notice success" role="status">{messages[params.message] ?? 'Request completed.'}</p>}
       <div className="auth-forms">
-        <form action={signIn} className="auth-form">
-          <h2>Welcome back</h2><p>Sign in to your account.</p>
-          <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>
-          <label>Password<input name="password" type="password" autoComplete="current-password" required/></label>
-          <button type="submit">Sign in <span>→</span></button>
-        </form>
+        <LoginForm />
         <SignUpForm />
       </div>
       <p className="auth-back"><Link href="/">← Back to FARMCAST EA</Link> · <Link href="https://farmcastea.com/regional/#account">Use the existing farmer account portal</Link></p>
