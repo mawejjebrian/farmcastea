@@ -6,10 +6,12 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 export async function signIn(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   const password = String(formData.get('password') ?? '');
+  const captchaToken = String(formData.get('captchaToken') ?? '');
   if (!email || !password) redirect('/login?error=missing');
+  if (!captchaToken || captchaToken.length > 4096) redirect('/login?error=captcha');
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { error } = await supabase.auth.signInWithPassword({ email, password, options: { captchaToken } });
   if (error) redirect('/login?error=credentials');
   redirect('/app');
 }
