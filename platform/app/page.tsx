@@ -1,6 +1,6 @@
 const modules = [
-  { number: '01', title: 'Farmer workspace', text: 'Manage farms, crops and field observations in one personal workspace.', status: 'Foundation planned', icon: '🌱' },
-  { number: '02', title: 'Climate intelligence', text: 'Explore location-based weather information, agricultural risks and advisories.', status: 'Existing services to integrate', icon: '🌦️' },
+  { number: '01', title: 'Farmer workspace', text: 'Manage farms, crops and field observations in one personal workspace.', status: 'Available · Uganda', icon: '🌱' },
+  { number: '02', title: 'Climate intelligence', text: 'Explore location-based weather information, agricultural risks and advisories.', status: 'Available via existing tools', icon: '🌦️' },
   { number: '03', title: 'Extension network', text: 'Give authorised extension officers tools to support farmers and review field reports.', status: 'Next build phase', icon: '🧑🏽‍🌾' },
   { number: '04', title: 'Regional administration', text: 'Manage country settings, user roles, verified advisories and platform oversight.', status: 'Next build phase', icon: '🌍' },
 ];
@@ -32,7 +32,7 @@ export default function HomePage() {
           <div className="hero-note"><span className="note-icon">✓</span> Built for mobile access and regional growth</div>
         </div>
         <div className="hero-panel" aria-label="Regional platform overview">
-          <div className="panel-top"><span>REGIONAL FRAMEWORK</span><span className="live-indicator">●&nbsp; IN DEVELOPMENT</span></div>
+          <div className="panel-top"><span>REGIONAL FRAMEWORK</span><span className="live-indicator">●&nbsp; UGANDA WORKSPACE LIVE</span></div>
           <div className="region-count"><strong>12</strong><span>country framework</span></div>
           <div className="country-track"><span className="country-active" /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
           <div className="panel-divider" />
@@ -72,7 +72,7 @@ export default function HomePage() {
         <div className="approach-copy">
           <div className="eyebrow">HOW WE ARE BUILDING</div>
           <h2>Start with what works.<br /><em>Grow with confidence.</em></h2>
-          <p>The existing FARMCAST EA services, farmer accounts and protected data remain the foundation. The new application is being developed separately, tested, and integrated in stages before any production transition.</p>
+          <p>The Uganda farmer workspace is live with farm registration, crop records and field observations. Existing weather and AI services remain accessible while extension and administration workspaces are developed and validated.</p>
         </div>
         <div className="approach-steps">
           <div><b>01</b><span><strong>Protect the foundation</strong><small>Preserve current services, data and sign-in.</small></span></div>
@@ -84,7 +84,7 @@ export default function HomePage() {
       <footer className="footer">
         <a className="brand footer-brand" href="/"><span className="brand-mark">F</span><span><strong>FARMCAST EA</strong><small>CLIMATE INTELLIGENCE</small></span></a>
         <span>Climate intelligence for East African agriculture.</span>
-        <span>Regional platform foundation · 2026</span>
+        <span>Uganda farmer workspace · 2026</span>
       </footer>
     </main>
   );
