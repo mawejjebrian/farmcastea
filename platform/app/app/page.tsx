@@ -35,8 +35,8 @@ export default async function FarmerWorkspacePage() {
       <div className="climate-link"><div><strong>Start with your farm details</strong><p>Add your land size, location and crops. These records will support more relevant climate guidance as the platform grows.</p></div><Link href="/app/farms">Manage my farms <span aria-hidden="true">→</span></Link></div>
     </section>
     <section className="dashboard-section" id="observations">
-      <div className="section-title"><div><span className="eyebrow dark">FIELD INTELLIGENCE</span><h2>Field observations</h2></div><span className="coming-label">NEXT MODULE</span></div>
-      <div className="empty-state"><span aria-hidden="true">📝</span><strong>Field reporting is being connected to your new workspace.</strong><p>The next step is to link observations to your farms and add review workflows for extension officers. Your existing reporting tool remains available in the meantime.</p><a href="https://farmcastea.com/regional/#account">Open current field reporting tools ↗</a></div>
+      <div className="section-title"><div><span className="eyebrow dark">FIELD INTELLIGENCE</span><h2>Field observations</h2></div><span className="record-count">REPORTING ACTIVE</span></div>
+      <div className="empty-state"><span aria-hidden="true">📝</span><strong>Record and review what is happening in your fields.</strong><p>Log crop conditions, pest and disease concerns, rainfall, soil conditions and weather impacts against your registered farms.</p><Link href="/app/observations">Open field observations <span aria-hidden="true">→</span></Link></div>
     </section>
     <section className="dashboard-section">
       <div className="section-title"><div><span className="eyebrow dark">CLIMATE INTELLIGENCE</span><h2>Weather and guidance</h2></div><span className="coming-label">CONNECTED TOOL</span></div>
