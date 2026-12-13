@@ -20,11 +20,27 @@ export default async function FarmerWorkspacePage() {
   const role = profile?.role || 'farmer';
 
   return <div className="dashboard-content">
-    <div className="dashboard-topline"><span>FARMCAST EA / MY WORKSPACE</span><span className="role-chip">{role.replaceAll('_', ' ')}</span></div>
-    <section className="dashboard-welcome"><div><span className="eyebrow dark">YOUR FARMER WORKSPACE</span><h1>Welcome, {displayName}</h1><p>Your farm records, crop plans and field observations in one place.</p></div><div className="welcome-icon">🌱</div></section>
-    <section className="stat-grid"><article><span>YOUR FARMS</span><strong>{farmCount ?? 0}</strong><small>Registered to your account</small></article><article><span>YOUR CROP RECORDS</span><strong>{cropCount ?? 0}</strong><small>Crops across your farms</small></article><article><span>FIELD OBSERVATIONS</span><strong>{observationCount ?? 0}</strong><small>Observations submitted by you</small></article></section>
-    <section className="dashboard-section"><div className="section-title"><div><span className="eyebrow dark">FARM MANAGEMENT</span><h2>Manage your farms</h2></div><span className="record-count">{farmCount ?? 0} registered</span></div><div className="climate-link"><div><strong>Keep your farm records up to date</strong><p>Register land, record farm size, and add crops, varieties and planting dates.</p></div><Link href="/app/farms">Open my farms →</Link></div></section>
-    <section className="dashboard-section" id="observations"><div className="section-title"><div><span className="eyebrow dark">FIELD INTELLIGENCE</span><h2>Field observations</h2></div><span className="coming-label">COMING NEXT</span></div><div className="empty-state"><span>📝</span><strong>Field reporting is the next module to connect.</strong><p>We will link observations to your registered farms, locations and extension review workflows.</p><a href="https://farmcastea.com/regional/#account">Use current field reporting tools ↗</a></div></section>
-    <section className="dashboard-section"><div className="section-title"><div><span className="eyebrow dark">CLIMATE INTELLIGENCE</span><h2>Weather and advisories</h2></div></div><div className="climate-link"><div><strong>Check local conditions</strong><p>Choose your location to view the current forecast and weather-aware guidance.</p></div><a href="https://farmcastea.com/regional/#weather">Open weather tools ↗</a></div></section>
+    <div className="dashboard-topline"><span>YOUR WORKSPACE <span aria-hidden="true">/</span> OVERVIEW</span><span className="role-chip">{role.replaceAll('_', ' ')}</span></div>
+    <section className="dashboard-welcome">
+      <div><span className="eyebrow dark">YOUR FARMER WORKSPACE</span><h1>Welcome back, {displayName}</h1><p>One place to organise your farms, track crops and build a clearer picture of conditions in the field.</p></div>
+      <div className="welcome-icon" aria-hidden="true">🌱</div>
+    </section>
+    <section className="stat-grid" aria-label="Your farm statistics">
+      <article><span>YOUR FARMS</span><strong>{farmCount ?? 0}</strong><small>Registered to your account</small></article>
+      <article><span>YOUR CROP RECORDS</span><strong>{cropCount ?? 0}</strong><small>Crops across your farms</small></article>
+      <article><span>FIELD OBSERVATIONS</span><strong>{observationCount ?? 0}</strong><small>Reports submitted by you</small></article>
+    </section>
+    <section className="dashboard-section">
+      <div className="section-title"><div><span className="eyebrow dark">GET STARTED</span><h2>Build your farm profile</h2></div><span className="record-count">{farmCount ?? 0} farms registered</span></div>
+      <div className="climate-link"><div><strong>Start with your farm details</strong><p>Add your land size, location and crops. These records will support more relevant climate guidance as the platform grows.</p></div><Link href="/app/farms">Manage my farms <span aria-hidden="true">→</span></Link></div>
+    </section>
+    <section className="dashboard-section" id="observations">
+      <div className="section-title"><div><span className="eyebrow dark">FIELD INTELLIGENCE</span><h2>Field observations</h2></div><span className="coming-label">NEXT MODULE</span></div>
+      <div className="empty-state"><span aria-hidden="true">📝</span><strong>Field reporting is being connected to your new workspace.</strong><p>The next step is to link observations to your farms and add review workflows for extension officers. Your existing reporting tool remains available in the meantime.</p><a href="https://farmcastea.com/regional/#account">Open current field reporting tools ↗</a></div>
+    </section>
+    <section className="dashboard-section">
+      <div className="section-title"><div><span className="eyebrow dark">CLIMATE INTELLIGENCE</span><h2>Weather and guidance</h2></div><span className="coming-label">CONNECTED TOOL</span></div>
+      <div className="climate-link"><div><strong>Explore local weather conditions</strong><p>Select your location to view forecasts and weather-aware agricultural guidance.</p></div><a href="https://farmcastea.com/regional/#weather">Open weather tools ↗</a></div>
+    </section>
   </div>;
 }
