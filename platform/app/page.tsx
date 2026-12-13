@@ -26,7 +26,7 @@ export default function HomePage() {
           <h1>Better climate decisions.<br /><em>Stronger farming communities.</em></h1>
           <p className="hero-lede">Climate intelligence for East African agriculture — connecting farmers, local knowledge and trusted information to support better decisions in the field.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="https://farmcastea.com/regional/#account">Farmer sign in / register <span>→</span></a>
+            <a className="button button-primary" href="/login">Farmer sign in / register <span>→</span></a>
             <a className="button button-secondary" href="https://farmcastea.com/regional/">Explore existing tools</a>
           </div>
           <div className="hero-note"><span className="note-icon">✓</span> Built for mobile access and regional growth</div>
