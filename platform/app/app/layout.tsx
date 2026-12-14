@@ -13,8 +13,9 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
       <span className="sidebar-label">WORKSPACE</span>
       <a className="sidebar-link" href="/app">Overview</a>
       <a className="sidebar-link" href="/app/farms">My farms</a>
-      <a className="sidebar-link" href="/app#observations">Field observations</a>
+      <a className="sidebar-link" href="/app/observations">Field observations</a>
       <a className="sidebar-link" href="https://farmcastea.com/regional/#weather">Weather & guidance ↗</a>
+      <a className="sidebar-link" href="/install">Install FARMCAST EA ↓</a>
       <div className="sidebar-bottom"><span className="sidebar-label">SIGNED IN</span><span className="sidebar-email">{user.email}</span><form action={signOut}><button className="signout-button">Sign out</button></form></div>
     </aside>
     <main className="workspace-main">
