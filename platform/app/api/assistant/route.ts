@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
   const { data: previous } = await supabase.from('farmer_ai_messages')
     .select('role, content').eq('conversation_id', conversationId).eq('user_id', user.id)
-    .order('created_at', { ascending: false }).limit(11);
+    .order('created_at', { ascending: false }).limit(10);
   const history = (previous ?? []).reverse().map((item) => ({
     role: item.role === 'assistant' ? 'model' : 'user', content: item.content
   }));
