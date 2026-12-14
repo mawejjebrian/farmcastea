@@ -18,14 +18,18 @@ create index if not exists farmer_ai_conversations_user_updated_idx on public.fa
 create index if not exists farmer_ai_messages_conversation_created_idx on public.farmer_ai_messages(conversation_id, created_at);
 alter table public.farmer_ai_conversations enable row level security;
 alter table public.farmer_ai_messages enable row level security;
+drop policy if exists "Farmers manage own AI conversations" on public.farmer_ai_conversations;
 create policy "Farmers manage own AI conversations" on public.farmer_ai_conversations
 for all to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "Farmers read own AI messages" on public.farmer_ai_messages;
 create policy "Farmers read own AI messages" on public.farmer_ai_messages
 for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "Farmers add own AI messages" on public.farmer_ai_messages;
 create policy "Farmers add own AI messages" on public.farmer_ai_messages
 for insert to authenticated with check ((select auth.uid()) = user_id and exists (
   select 1 from public.farmer_ai_conversations c where c.id = conversation_id and c.user_id = (select auth.uid())
 ));
+drop policy if exists "Farmers delete own AI messages" on public.farmer_ai_messages;
 create policy "Farmers delete own AI messages" on public.farmer_ai_messages
 for delete to authenticated using ((select auth.uid()) = user_id);
 grant select, insert, update, delete on public.farmer_ai_conversations to authenticated;
