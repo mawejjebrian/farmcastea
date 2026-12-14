@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import PwaRegister from './pwa-register';
 
 export const metadata: Metadata = {
   title: 'FARMCAST EA | Regional Agriculture Intelligence',
@@ -18,7 +17,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><PwaRegister />{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
