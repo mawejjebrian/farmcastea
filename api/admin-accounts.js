@@ -14,7 +14,8 @@ async function requireAdmin(req){
 }
 async function adminFetch(path){
   const key=adminKey();
-  const r=await fetch(base()+path,{headers:{apikey:key,Authorization:"Bearer "+key}});
+  const headers={apikey:key,...(key.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+key})};
+  const r=await fetch(base()+path,{headers});
   const raw=await r.text();let data;
   try{data=raw?JSON.parse(raw):{};}catch{throw new Error("Supabase Auth returned an unreadable response.");}
   if(!r.ok)throw new Error(data.msg||data.message||"Could not load registered accounts.");
@@ -24,7 +25,8 @@ async function profilesFor(ids){
   if(!ids.length)return [];
   const key=adminKey();
   const query=new URLSearchParams({select:"id,display_name,role,created_at",id:"in.("+ids.join(",")+")"});
-  const r=await fetch(base()+"/rest/v1/profiles?"+query,{headers:{apikey:key,Authorization:"Bearer "+key}});
+  const headers={apikey:key,...(key.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+key})};
+  const r=await fetch(base()+"/rest/v1/profiles?"+query,{headers});
   const raw=await r.text();let data;
   try{data=raw?JSON.parse(raw):[];}catch{throw new Error("Could not read account profiles.");}
   if(!r.ok)throw new Error(data.message||"Could not read account profiles.");
