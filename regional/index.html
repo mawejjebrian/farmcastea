@@ -182,6 +182,7 @@ async function loadAssistantHistory(user){
  try{
   const {data:conversations,error}=await FARMCAST_DB.from("farmer_ai_conversations").select("id,title,created_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(40);
   if(error)throw error;
+  if(farmcastCurrentUser?.id!==user.id||assistantChat.ownerId!==user.id)return;
   const rows=conversations||[],ids=rows.map(row=>row.id);let messageRows=[];
   if(ids.length){const result=await FARMCAST_DB.from("farmer_ai_messages").select("id,conversation_id,role,content,created_at").eq("user_id",user.id).in("conversation_id",ids).order("created_at",{ascending:true});if(result.error)throw result.error;messageRows=result.data||[];}
   const grouped=new Map();for(const row of messageRows){if(!grouped.has(row.conversation_id))grouped.set(row.conversation_id,[]);grouped.get(row.conversation_id).push({role:row.role==="assistant"?"model":"user",content:row.content});}
