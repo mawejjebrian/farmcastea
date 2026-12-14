@@ -69,7 +69,14 @@
 <script>
 const SUPABASE_URL="https://fneugfsorgwkicmxmieo.supabase.co";
 const SUPABASE_KEY="sb_publishable_pCsSfzfxu1WO-w07z32I3A_jcXT4TiW";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);\nlet captchaToken="";\nlet captchaWidgetId=null;\nfunction renderAdminCaptcha(){\n if(!window.turnstile||captchaWidgetId!==null)return;\n captchaWidgetId=window.turnstile.render("#admin-turnstile",{sitekey:"0x4AAAAAAGtjwlWTDJMN8yCr",theme:"dark",callback:(token)=>{captchaToken=token;$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely";$("loginStatus").textContent="Security check complete.";}, "expired-callback":()=>{captchaToken="";$("loginBtn").disabled=true;$("loginBtn").textContent="Complete security check";$("loginStatus").textContent="Security check expired. Please verify again.";}, "error-callback":()=>{captchaToken="";$("loginBtn").disabled=true;$("loginStatus").textContent="Security verification could not load. Refresh the page and try again.";} });\n}\nconst captchaTimer=setInterval(()=>{if(window.turnstile){clearInterval(captchaTimer);renderAdminCaptcha();}},250);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let captchaToken="";
+let captchaWidgetId=null;
+function renderAdminCaptcha(){
+ if(!window.turnstile||captchaWidgetId!==null)return;
+ captchaWidgetId=window.turnstile.render("#admin-turnstile",{sitekey:"0x4AAAAAAGtjwlWTDJMN8yCr",theme:"dark",callback:(token)=>{captchaToken=token;$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely";$("loginStatus").textContent="Security check complete.";}, "expired-callback":()=>{captchaToken="";$("loginBtn").disabled=true;$("loginBtn").textContent="Complete security check";$("loginStatus").textContent="Security check expired. Please verify again.";}, "error-callback":()=>{captchaToken="";$("loginBtn").disabled=true;$("loginStatus").textContent="Security verification could not load. Refresh the page and try again.";} });
+}
+const captchaTimer=setInterval(()=>{if(window.turnstile){clearInterval(captchaTimer);renderAdminCaptcha();}},250);
 const $=id=>document.getElementById(id);
 async function verifyAdmin(session){
  const response=await fetch("/api/farmer-contacts",{headers:{Authorization:"Bearer "+session.access_token},cache:"no-store"});
