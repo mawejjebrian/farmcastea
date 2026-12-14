@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: Props) {
   return (
     <main className="auth-page">
       <div className="auth-brand"><Link href="/">FARMCAST <span>EA</span></Link><small>CLIMATE INTELLIGENCE FOR EAST AFRICAN AGRICULTURE</small></div>
-      <section className="auth-intro"><span className="eyebrow dark">FARMER & PARTNER ACCESS</span><h1>Your farm information.<br/><em>Your decisions.</em></h1><p>Sign in to your secure FARMCAST EA workspace, or create an account to start keeping your farm and field records together.</p></section>
+      <section className="auth-intro"><span className="eyebrow dark">FARMER ACCESS</span><h1>Your farm information.<br/><em>Your decisions.</em></h1><p>Sign in to your secure FARMCAST EA workspace, or create an account to start keeping your farm and field records together.</p></section>
       {params.error && <p className="form-notice error" role="alert">{errors[params.error] ?? 'Something went wrong. Please try again.'}</p>}
       {params.message && <p className="form-notice success" role="status">{messages[params.message] ?? 'Request completed.'}</p>}
       <div className="auth-forms">
