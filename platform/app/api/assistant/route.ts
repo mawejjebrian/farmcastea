@@ -67,7 +67,7 @@ export async function POST(request: Request) {
 
   let upstream: Response;
   try {
-    upstream = await fetch('https://farmcastea.com/api/assistant', {
+    upstream = await fetch(process.env.FARMCAST_AI_ENDPOINT || 'https://farmcastea.com/api/assistant', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
