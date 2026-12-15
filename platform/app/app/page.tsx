@@ -30,6 +30,10 @@ export default async function FarmerWorkspacePage() {
       <article><span>YOUR CROP RECORDS</span><strong>{cropCount ?? 0}</strong><small>Crops across your farms</small></article>
       <article><span>FIELD OBSERVATIONS</span><strong>{observationCount ?? 0}</strong><small>Reports submitted by you</small></article>
     </section>
+    <section className="dashboard-section ai-dashboard-feature">
+      <div className="section-title"><div><span className="eyebrow dark">YOUR PERSONAL FARM INTELLIGENCE</span><h2>Meet your FARMCAST AI assistant</h2></div><span className="record-count">PRIVATE · PERSONALIZED</span></div>
+      <div className="ai-dashboard-card"><div className="ai-dashboard-mark">✳</div><div className="ai-dashboard-copy"><strong>Your farm. Your questions. Better-informed decisions.</strong><p>Ask about crops, pests, field conditions and farm planning. The assistant can use your saved farm records and relevant conversation history to give more contextual guidance.</p><div className="ai-dashboard-tags"><span>Farm-aware guidance</span><span>Saved conversations</span><span>English · Luganda · Kiswahili</span></div></div><Link href="/app/assistant">Talk to your AI assistant <span aria-hidden="true">→</span></Link></div>
+    </section>
     <section className="dashboard-section">
       <div className="section-title"><div><span className="eyebrow dark">GET STARTED</span><h2>Build your farm profile</h2></div><span className="record-count">{farmCount ?? 0} farms registered</span></div>
       <div className="climate-link"><div><strong>Start with your farm details</strong><p>Add your land size, location and crops. These records will support more relevant climate guidance as the platform grows.</p></div><Link href="/app/farms">Manage my farms <span aria-hidden="true">→</span></Link></div>
