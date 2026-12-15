@@ -32,15 +32,29 @@ async function db(path, method = "GET", body, prefer = "", range = "") {
 async function requireAdmin(req) {
   const authorization = req.headers.authorization || "";
   const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
-  if (!token || !env("SUPABASE_URL") || !env("SUPABASE_ANON_KEY") || !backendKey()) return null;
+  if (!token) return { user: null, error: "Sign in with an approved FARMCAST EA administrator account." };
+  if (!env("SUPABASE_URL") || !env("SUPABASE_ANON_KEY") || !backendKey()) {
+    console.error("FARMCAST admin API configuration is incomplete.");
+    return { user: null, error: "The administrator service is not fully configured. Please contact FARMCAST EA support." };
+  }
   const response = await fetch(base() + "/auth/v1/user", {
-    headers: { apikey: env("SUPABASE_ANON_KEY"), Authorization: "Bearer " + token }
+    headers: { apikey: env("SUPABASE_ANON_KEY"), Authorization: "Bearer " + token },
+    cache: "no-store"
   });
-  if (!response.ok) return null;
+  if (!response.ok) return { user: null, error: "Your sign-in session is invalid or expired. Please sign in again." };
   const user = await response.json();
+  if (!user.email || user.email_confirmed_at == null) {
+    return { user: null, error: "Your email address must be confirmed before administrator access can be checked." };
+  }
   const allowlist = env("FARMCAST_ADMIN_EMAILS").split(",").map(v => v.trim().toLowerCase()).filter(Boolean);
-  if (!user.email || user.email_confirmed_at == null || !allowlist.includes(user.email.toLowerCase())) return null;
-  return user;
+  if (!allowlist.length) {
+    console.error("FARMCAST_ADMIN_EMAILS is missing or empty.");
+    return { user: null, error: "Administrator access is not configured yet. Please contact FARMCAST EA support." };
+  }
+  if (!allowlist.includes(user.email.toLowerCase())) {
+    return { user: null, error: "You are signed in, but this email is not on the FARMCAST EA administrator allowlist. Ask the project owner to approve the correct admin email." };
+  }
+  return { user };
 }
 function normalizePhone(value) {
   const phone = String(value || "").replace(/[\s()-]/g, "");
@@ -64,8 +78,9 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "GET, POST");
     return json(res, 405, { error: "Method not allowed." });
   }
-  const admin = await requireAdmin(req);
-  if (!admin) return json(res, 401, { error: "Sign in with an approved FARMCAST EA administrator account." });
+  const auth = await requireAdmin(req);
+  if (!auth.user) return json(res, 401, { error: auth.error });
+  const admin = auth.user;
   try {
     if (req.method === "GET") {
       const farmers = [];

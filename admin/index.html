@@ -92,8 +92,8 @@ async function enter(session){
 $("loginBtn").addEventListener("click",async()=>{
  $("loginBtn").disabled=true;$("loginStatus").textContent="Signing in…";
  try{if(!captchaToken)throw new Error("Complete the security check before signing in.");const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value,options:{captchaToken}});if(error)throw error;await enter(data.session);}
- catch(e){$("loginStatus").textContent=e.message||"Sign-in failed.";}
- finally{$("loginBtn").disabled=false;}
+ catch(e){const message=String(e.message||"");$("loginStatus").textContent=/email_not_confirmed/i.test(message)?"This email address is not confirmed. Confirm it before signing in.":/refresh_token_not_found|invalid_refresh_token/i.test(message)?"Your saved session expired. Refresh the page and sign in again.":message||"Sign-in failed.";}
+ finally{captchaToken="";if(window.turnstile&&captchaWidgetId!==null)window.turnstile.reset(captchaWidgetId);$("loginBtn").disabled=true;$("loginBtn").textContent="Complete security check";}
 });
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
 $("signout").addEventListener("click",async()=>{await sb.auth.signOut();$("app").classList.add("hidden");$("loginView").classList.remove("hidden");});
