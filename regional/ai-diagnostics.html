@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>FARMCAST EA · Private AI diagnostics</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17352a;background:#f4f8f5}*{box-sizing:border-box}body{margin:0;padding:24px}.card{max-width:560px;margin:8vh auto;background:white;border:1px solid #dbe7df;border-radius:16px;padding:24px;box-shadow:0 8px 30px #153b2510}h1{font-size:23px;margin:0 0 8px}.muted{color:#60756a;font-size:14px;line-height:1.5}label{display:block;font-size:13px;font-weight:700;margin:22px 0 7px}input{width:100%;padding:12px;border:1px solid #cbd9d0;border-radius:9px;font:inherit}button{margin-top:13px;padding:11px 16px;border:0;border-radius:9px;background:#176b50;color:white;font-weight:750;font-size:14px}button:disabled{opacity:.55}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8f5;padding:14px;border-radius:9px;font-size:13px;line-height:1.5}.warning{padding:11px 12px;border-radius:9px;background:#fff8e7;color:#66501d;font-size:12px;margin-top:16px}.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>FARMCAST EA · Private AI diagnostics</h1>
+<p class="muted">This page runs one minimal Gemini connection test on the Preview deployment. It does not send farmer messages, photos, or personal data.</p>
+<label for="token">Preview diagnostics token</label>
+<input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the token you set in Vercel Preview">
+<button id="run" type="button">Run secure AI test</button>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+<pre id="result" class="hidden" aria-live="polite"></pre>
+<div class="warning">Keep this token private. It is sent only in the HTTPS Authorization header, is not saved by this page, and should be removed from Preview environment variables after testing.</div>
+</main>
+<script>
+const token=document.getElementById("token"),run=document.getElementById("run"),status=document.getElementById("status"),result=document.getElementById("result");
+run.addEventListener("click",async()=>{
+ const value=token.value.trim();
+ if(value.length<32){status.textContent="Enter the Preview diagnostics token (at least 32 characters).";return;}
+ run.disabled=true;status.textContent="Testing the Gemini connection…";result.classList.add("hidden");result.textContent="";
+ try{
+  const response=await fetch("/api/assistant-diagnostics",{method:"POST",headers:{"Authorization":"Bearer "+value}});
+  let data={};try{data=await response.json();}catch{}
+  const safe={httpStatus:response.status,...data};
+  result.textContent=JSON.stringify(safe,null,2);result.classList.remove("hidden");
+  status.textContent=data.ok?"Gemini test passed.":"The diagnostic returned a safe failure status. Review the result below.";
+ }catch(error){status.textContent="Could not reach the diagnostics endpoint. Check the Preview URL and network connection, then retry.";}
+ finally{token.value="";run.disabled=false;}
+});
+</script>
+</body>
+</html>
