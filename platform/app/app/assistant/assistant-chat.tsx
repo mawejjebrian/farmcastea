@@ -46,11 +46,11 @@ export function FarmerAssistantChat({ conversations, initialConversationId, init
         body: JSON.stringify({ message, conversationId })
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'The assistant could not respond.');
       if (!conversationId && result.conversationId) {
         setConversationId(result.conversationId);
-        setItems((current) => [{ id: result.conversationId, title: message.slice(0, 76) }, ...current]);
+        setItems((current) => [{ id: result.conversationId, title: message.slice(0, 76) }, ...current.filter((item) => item.id !== result.conversationId)]);
       }
+      if (!response.ok) throw new Error(result.error || 'The assistant could not respond.');
       setMessages((current) => [...current, { id: 'reply-' + Date.now(), role: 'assistant', content: result.answer }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
