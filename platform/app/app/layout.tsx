@@ -10,12 +10,12 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
   return <div className="workspace">
     <aside className="workspace-sidebar">
       <a className="workspace-logo" href="/">FARMCAST <span>EA</span></a>
-      <span className="sidebar-label">WORKSPACE</span>
-      <a className="sidebar-link" href="/app">Overview</a>
-      <a className="sidebar-link" href="/app/farms">My farms</a>
-      <a className="sidebar-link" href="/app/observations">Field observations</a>
-      <a className="sidebar-link" href="https://farmcastea.com/regional/#weather">Weather & guidance ↗</a>
-      <a className="sidebar-link" href="/install">Install FARMCAST EA ↓</a>
+      <span className="sidebar-label">MENU</span>
+      <a className="sidebar-link" href="/app" aria-label="Home" title="Home"><span className="nav-icon" aria-hidden="true">⌂</span><small>Home</small></a>
+      <a className="sidebar-link" href="/app/farms" aria-label="My farms" title="My farms"><span className="nav-icon" aria-hidden="true">🌱</span><small>Farms</small></a>
+      <a className="sidebar-link" href="/app/observations" aria-label="Field observations" title="Field observations"><span className="nav-icon" aria-hidden="true">📝</span><small>Fields</small></a>
+      <a className="sidebar-link" href="https://farmcastea.com/regional/#weather" aria-label="Weather and guidance" title="Weather and guidance"><span className="nav-icon" aria-hidden="true">🌦️</span><small>Weather</small></a>
+      <a className="sidebar-link" href="/install" aria-label="Install FARMCAST EA" title="Install FARMCAST EA"><span className="nav-icon" aria-hidden="true">📲</span><small>Install</small></a>
       <div className="sidebar-bottom"><span className="sidebar-label">SIGNED IN</span><span className="sidebar-email">{user.email}</span><form action={signOut}><button className="signout-button">Sign out</button></form></div>
     </aside>
     <main className="workspace-main">
