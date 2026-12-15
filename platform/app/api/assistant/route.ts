@@ -71,7 +71,7 @@ export async function POST(request: Request) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        messages: [{ role: 'user', content: 'PRIVATE FARMER PROFILE CONTEXT (saved records, not a new question):\\n' + context }, ...history],
+        messages: history,
         context: { location: 'farmer registered farm locations', country: 'Uganda', crop: 'Use the crops recorded above', language: profile?.preferred_language || 'en', farmerProfile: context }
       }),
       signal: AbortSignal.timeout(30000),
