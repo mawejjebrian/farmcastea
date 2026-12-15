@@ -43,11 +43,6 @@ export async function POST(request: Request) {
   }));
   history.push({ role: 'user', content: message });
 
-  const { error: saveUserError } = await supabase.from('farmer_ai_messages').insert({
-    conversation_id: conversationId, user_id: user.id, role: 'user', content: message
-  });
-  if (saveUserError) return json({ error: 'Your message could not be saved securely. Please try again.' }, 500);
-
   const farmContext = (farms ?? []).map((farm) => ({
     name: farm.farm_name || 'Unnamed farm',
     area_hectares: farm.area_hectares,
@@ -86,6 +81,11 @@ export async function POST(request: Request) {
   const result = await upstream.json().catch(() => null) as { answer?: unknown } | null;
   const answer = typeof result?.answer === 'string' ? result.answer.trim() : '';
   if (!answer) return json({ error: 'The assistant returned an empty response. Please try again.', conversationId }, 502);
+
+  const { error: saveUserError } = await supabase.from('farmer_ai_messages').insert({
+    conversation_id: conversationId, user_id: user.id, role: 'user', content: message
+  });
+  if (saveUserError) return json({ error: 'The answer was generated but your question could not be saved securely. Please try again.', conversationId }, 500);
 
   const { error: saveAssistantError } = await supabase.from('farmer_ai_messages').insert({
     conversation_id: conversationId, user_id: user.id, role: 'assistant', content: answer
