@@ -1,0 +1,25 @@
+/* FARMCAST EA festive welcome */
+#farmcast-holiday-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;background:rgba(8,28,22,.78);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+#farmcast-holiday-overlay.is-visible{opacity:1;visibility:visible}
+#farmcast-holiday-card{position:relative;width:min(690px,100%);overflow:hidden;border:1px solid rgba(230,184,76,.65);border-radius:24px;background:linear-gradient(155deg,#103d31 0%,#176b50 62%,#214b38 100%);color:#fff;box-shadow:0 28px 90px #061b16a8;text-align:center;padding:clamp(26px,6vw,48px) clamp(20px,5vw,42px) 32px}
+#farmcast-holiday-card:before,#farmcast-holiday-card:after{content:"";position:absolute;border:1px solid #e6b84c35;border-radius:50%;pointer-events:none}
+#farmcast-holiday-card:before{width:340px;height:340px;top:-235px;right:-100px}
+#farmcast-holiday-card:after{width:250px;height:250px;bottom:-190px;left:-90px}
+#farmcast-holiday-card .fc-holiday-kicker{position:relative;color:#f3d58b;font-size:11px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+#farmcast-holiday-card .fc-holiday-brand{position:relative;margin:7px 0 0;font-size:clamp(19px,4vw,25px);font-weight:900;letter-spacing:.09em}
+#farmcast-holiday-card .fc-holiday-brand span{color:#b9e1a9}
+#farmcast-holiday-flight{height:108px;position:relative;margin:10px -10px 0;overflow:hidden}
+#farmcast-holiday-flight:before{content:"";position:absolute;left:0;right:0;top:61px;height:2px;background:linear-gradient(90deg,transparent,#e6b84c,transparent);opacity:.8}
+#farmcast-holiday-plane{position:absolute;top:21px;left:-100px;width:92px;height:58px;filter:drop-shadow(0 5px 8px #071d16a0);animation:fcHolidayFly 3.1s cubic-bezier(.2,.7,.2,1) .25s forwards}
+#farmcast-holiday-plane svg{width:100%;height:100%;overflow:visible}
+#farmcast-holiday-fields{position:absolute;bottom:0;left:0;width:100%;height:30px;opacity:.65}
+#farmcast-holiday-title{position:relative;margin:0;font-size:clamp(35px,8vw,64px);line-height:1.02;font-weight:950;letter-spacing:-.055em;color:#fff;opacity:0;transform:translateY(14px);animation:fcHolidayReveal .75s ease 2.25s forwards}
+#farmcast-holiday-title em{display:block;font-style:normal;color:#f2cc70}
+#farmcast-holiday-newyear{position:relative;margin:14px 0 0;font-size:clamp(17px,4vw,25px);font-weight:850;letter-spacing:.025em;color:#d9efcf;opacity:0;animation:fcHolidayReveal .7s ease 2.8s forwards}
+#farmcast-holiday-message{position:relative;max-width:510px;margin:17px auto 0;color:#e3eee6;font-size:14px;line-height:1.7;opacity:0;animation:fcHolidayReveal .7s ease 3.15s forwards}
+#farmcast-holiday-close{position:relative;margin-top:25px;border:1px solid #f2cc70;background:#f2cc70;color:#173d30;border-radius:999px;padding:11px 23px;font-weight:850;transition:transform .2s,background .2s}
+#farmcast-holiday-close:hover{transform:translateY(-2px);background:#ffe09a}
+@keyframes fcHolidayFly{0%{left:-100px;transform:translateY(14px) rotate(-5deg)}65%{left:calc(100% - 65px);transform:translateY(-8px) rotate(2deg)}100%{left:calc(100% + 100px);transform:translateY(-3px) rotate(0)}}
+@keyframes fcHolidayReveal{to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){#farmcast-holiday-card{border-radius:18px}#farmcast-holiday-flight{height:88px}#farmcast-holiday-plane{top:15px;width:76px;height:50px}}
+@media(prefers-reduced-motion:reduce){#farmcast-holiday-overlay,#farmcast-holiday-title,#farmcast-holiday-newyear,#farmcast-holiday-message{transition:none;animation:none;opacity:1;transform:none}#farmcast-holiday-plane{animation:none;left:calc(50% - 40px)}}
