@@ -14,7 +14,7 @@ async function requestJson(url, timeoutMs = 9000) {
       headers: { Accept: "application/json" },
       signal: controller.signal
     });
-    if (!response.ok) throw new Error("UPSTREAM_UNAVAILABLE");
+    if (!response.ok) { const error = new Error("UPSTREAM_HTTP_" + response.status); error.upstreamStatus = response.status; throw error; }
     return await response.json();
   } finally {
     clearTimeout(timeout);
@@ -79,7 +79,7 @@ export default async function handler(req, res) {
     return json(res, 400, { error: "Unsupported weather request." });
   } catch (error) {
     const timedOut = error && error.name === "AbortError";
-    console.error("FARMCAST weather gateway unavailable", { timedOut });
+    console.error("FARMCAST weather gateway unavailable", { timedOut, errorName: error?.name || "Error", errorMessage: String(error?.message || "Unknown error").slice(0, 180), upstreamStatus: error?.upstreamStatus || null });
     res.setHeader("Cache-Control", "no-store");
     return json(res, 503, {
       error: type === "geocode"
