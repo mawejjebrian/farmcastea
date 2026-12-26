@@ -56,7 +56,7 @@ function buildAlerts(location, daily) {
     alerts.push({
       key: "heavy-rain:" + wet.date,
       type: "heavy_rain",
-      text: `🌧️ FARMCAST EA WEATHER ALERT — Heavy rainfall risk\n📍 ${location}\n📅 ${wet.date}\nForecast rainfall: about ${Math.round(wet.rain)} mm (maximum probability ${wet.probability}%).\n\nFarming advice: Clear field drains, protect stored inputs and harvested produce, avoid applying fertiliser or pesticides just before heavy rain, and keep livestock away from flood-prone areas.\n\nSource: Open-Meteo forecast. Conditions can change; check local observations.`
+      text: `🌧️ FARMCAST EA WEATHER ALERT — Heavy rainfall risk\n📍 ${location}\n📅 ${wet.date}\nForecast rainfall: about ${Math.round(wet.rain)} mm (maximum probability ${wet.probability}%).\n\nFarming advice: Clear field drains, protect stored inputs and harvested produce, avoid applying fertiliser or pesticides just before heavy rain, and keep livestock away from flood-prone areas.\n\nForecast details and data credits: https://farmcastea.com/regional/#data-sources`
     });
   }
 
@@ -65,7 +65,7 @@ function buildAlerts(location, daily) {
     alerts.push({
       key: "high-heat:" + hot.date,
       type: "high_heat",
-      text: `☀️ FARMCAST EA WEATHER ALERT — High temperature\n📍 ${location}\n📅 ${hot.date}\nForecast maximum temperature: ${Math.round(hot.maxTemp)}°C.\n\nFarming advice: Water crops early morning or late afternoon, mulch exposed soil, provide shade for young seedlings where possible, and ensure livestock have shade and clean drinking water.\n\nSource: Open-Meteo forecast. Conditions can change; check local observations.`
+      text: `☀️ FARMCAST EA WEATHER ALERT — High temperature\n📍 ${location}\n📅 ${hot.date}\nForecast maximum temperature: ${Math.round(hot.maxTemp)}°C.\n\nFarming advice: Water crops early morning or late afternoon, mulch exposed soil, provide shade for young seedlings where possible, and ensure livestock have shade and clean drinking water.\n\nForecast details and data credits: https://farmcastea.com/regional/#data-sources`
     });
   }
 
@@ -73,7 +73,7 @@ function buildAlerts(location, daily) {
     alerts.push({
       key: "dry-spell:" + days[0].date,
       type: "dry_spell",
-      text: `🌤️ FARMCAST EA WEATHER ALERT — Possible short dry spell\n📍 ${location}\n📅 Next three days from ${days[0].date}\nThe forecast shows less than 1 mm of rain per day and low rainfall probability.\n\nFarming advice: Prioritise water for young plants, mulch around crops to reduce evaporation, repair leaks in water storage, and avoid planting without checking soil moisture and the next forecast.\n\nSource: Open-Meteo forecast. Conditions can change; check local observations.`
+      text: `🌤️ FARMCAST EA WEATHER ALERT — Possible short dry spell\n📍 ${location}\n📅 Next three days from ${days[0].date}\nThe forecast shows less than 1 mm of rain per day and low rainfall probability.\n\nFarming advice: Prioritise water for young plants, mulch around crops to reduce evaporation, repair leaks in water storage, and avoid planting without checking soil moisture and the next forecast.\n\nForecast details and data credits: https://farmcastea.com/regional/#data-sources`
     });
   }
   return alerts;
