@@ -3,8 +3,8 @@ import PwaRegister from './pwa-register';
 const modules = [
   { number: '01', title: 'Farmer workspace', text: 'Manage farms, crops and field observations in one personal workspace.', status: 'Available · Uganda', icon: '🌱' },
   { number: '02', title: 'Climate intelligence', text: 'Explore location-based weather information, agricultural risks and advisories.', status: 'Available via existing tools', icon: '🌦️' },
-  { number: '03', title: 'Extension network', text: 'Give authorised extension officers tools to support farmers and review field reports.', status: 'Next build phase', icon: '🧑🏽‍🌾' },
-  { number: '04', title: 'Regional administration', text: 'Manage country settings, user roles, verified advisories and platform oversight.', status: 'Next build phase', icon: '🌍' },
+  { number: '03', title: 'Extension network', text: 'Give authorised extension officers tools to support farmers and review field reports.', status: 'In development', icon: '🧑🏽‍🌾' },
+  { number: '04', title: 'Regional administration', text: 'Manage country settings, user roles, verified advisories and platform oversight.', status: 'In development', icon: '🌍' },
 ];
 
 export default function HomePage() {
@@ -36,7 +36,7 @@ export default function HomePage() {
         </div>
         <div className="hero-panel" aria-label="Regional platform overview">
           <div className="panel-top"><span>REGIONAL COVERAGE</span><span className="live-indicator">●&nbsp; UGANDA WORKSPACE LIVE</span></div>
-          <div className="region-count"><strong>12</strong><span>countries in regional rollout</span></div>
+          <div className="region-count"><strong>12</strong><span>countries listed</span></div>
           <div className="country-track"><span className="country-active" /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
           <div className="panel-divider" />
           <div className="panel-facts">
