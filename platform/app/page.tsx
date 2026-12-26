@@ -35,15 +35,15 @@ export default function HomePage() {
           <div className="hero-note"><span className="note-icon">✓</span> Built for mobile access and regional growth</div>
         </div>
         <div className="hero-panel" aria-label="Regional platform overview">
-          <div className="panel-top"><span>REGIONAL FRAMEWORK</span><span className="live-indicator">●&nbsp; UGANDA WORKSPACE LIVE</span></div>
-          <div className="region-count"><strong>12</strong><span>country framework</span></div>
+          <div className="panel-top"><span>REGIONAL COVERAGE</span><span className="live-indicator">●&nbsp; UGANDA WORKSPACE LIVE</span></div>
+          <div className="region-count"><strong>12</strong><span>countries in regional rollout</span></div>
           <div className="country-track"><span className="country-active" /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
           <div className="panel-divider" />
           <div className="panel-facts">
             <div><span className="fact-dot active" /><span><strong>Uganda</strong><small>First enabled country</small></span><b>Enabled</b></div>
             <div><span className="fact-dot" /><span><strong>Regional expansion</strong><small>Additional countries</small></span><b>Prepared</b></div>
           </div>
-          <p className="panel-footnote">Framework readiness does not mean services are live in every country.</p>
+          <p className="panel-footnote">Uganda is live. Services in other countries will be enabled after local verification.</p>
         </div>
       </section>
 
