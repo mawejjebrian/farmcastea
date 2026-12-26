@@ -62,7 +62,7 @@ export async function createCropAction(_state: FarmActionState, formData: FormDa
   const season = textValue(formData.get('season_label'));
   if (!farmId || !cropName || cropName.length > 100) return { error: 'Choose a farm and enter a crop name.' };
   if (variety.length > 100 || season.length > 80) return { error: 'Please shorten the variety or season details.' };
-  if (plantingDate && !/^\d{4}-\d{2}-\d{2}$/.test(plantingDate)) return { error: 'Enter a valid planting date.' };
+  if (plantingDate && !isValidCalendarDate(plantingDate)) return { error: 'Enter a valid planting date.' };
 
   const { data: farm } = await supabase.from('farms').select('id').eq('id', farmId).eq('owner_id', user.id).maybeSingle();
   if (!farm) return { error: 'That farm was not found in your account.' };
