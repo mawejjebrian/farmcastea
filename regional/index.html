@@ -145,6 +145,7 @@ function showAccountState(user){
  farmcastCurrentUser=user||null;
  document.body.classList.toggle("fc-auth-locked",!user);
  if(farmcastAuthGate)farmcastAuthGate.classList.toggle("hidden",!!user);
+ setFarmcastGateStatus(user?"Signed in. Opening your FARMCAST EA workspace…":"Sign in or create a free account to continue.");
  $("accountAuthArea").classList.toggle("hidden",!!user);
  $("accountDashboard").classList.toggle("hidden",!user);
  if(user){$("accountWelcome").textContent="Welcome, "+(user.user_metadata?.display_name||"farmer");$("accountEmail").textContent=user.email||"";}
