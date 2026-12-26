@@ -53,7 +53,7 @@ async function metNorwayForecast(latitude, longitude) {
   const data = await requestJson(
     "https://api.met.no/weatherapi/locationforecast/2.0/compact?" + params.toString(),
     9000,
-    { "User-Agent": "FARMCAST-EA/1.0 (https://farmcastea.com)" }
+    { "User-Agent": "farmcastea.com (https://github.com/mawejjebrian/farmcastea)" }
   );
   const series = data?.properties?.timeseries;
   if (!Array.isArray(series) || !series.length) throw new Error("MET_NO_EMPTY_FORECAST");
@@ -164,24 +164,13 @@ export default async function handler(req, res) {
       if (latitude === null || longitude === null || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
         return json(res, 400, { error: "Enter valid coordinates." });
       }
-      const params = new URLSearchParams({
-        latitude: String(latitude),
-        longitude: String(longitude),
-        current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
-        daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset",
-        forecast_days: "7",
-        timezone: "auto"
-      });
-      const data = await requestJson("https://api.open-meteo.com/v1/forecast?" + params.toString());
-      if (!data.current || !data.daily) return json(res, 502, { error: "Forecast information is temporarily unavailable." });
-      res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
-      return json(res, 200, {
-        current: data.current,
-        daily: data.daily,
-        timezone: data.timezone || null,
-        utc_offset_seconds: data.utc_offset_seconds ?? null,
-        source: "Open-Meteo"
-      });
+
+      // MET Norway updates forecasts for locations outside the Nordic region
+      // every six hours. Cache each location for three hours to avoid needless
+      // repeat requests and to respect the provider's traffic guidance.
+      const forecast = await metNorwayForecast(latitude, longitude);
+      res.setHeader("Cache-Control", "public, s-maxage=10800, stale-while-revalidate=21600");
+      return json(res, 200, forecast);
     }
 
     return json(res, 400, { error: "Unsupported weather request." });
