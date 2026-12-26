@@ -356,7 +356,7 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addE
 <script src="/regional/farmcast-holiday-popup.js" defer></script>
 
 
-<style id="farmcast-interactive-dashboard">
+<style id="farmcast-interactive-dashboard-styles">
 /* Compact feature hub */
 .topnav a:not(:first-child){display:none}
 .fc-dashboard-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 17px}
@@ -405,7 +405,7 @@ body{padding-bottom:86px}
 @media(max-width:390px){.fc-feature-art{height:84px}.fc-feature-card h3{font-size:14px}.fc-feature-card p{font-size:11px}.fc-bottom-nav{width:calc(100% - 14px);bottom:max(7px,env(safe-area-inset-bottom))}.fc-bottom-nav button span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.fc-feature-card,.fc-view{transition:none;animation:none!important}.fc-feature-art svg *{animation:none!important}*{scroll-behavior:auto!important}}
 </style>
-<script id="farmcast-interactive-dashboard">
+<script id="farmcast-interactive-dashboard-script">
 (()=> {
  const main=document.querySelector("main.wrap");
  if(!main||document.getElementById("fc-dashboard-home"))return;
@@ -434,7 +434,7 @@ body{padding-bottom:86px}
  ];
  features.forEach(([id,title,desc,emoji])=>{const b=document.createElement("button");b.type="button";b.className="fc-feature-card";b.setAttribute("aria-label","Open "+title);b.innerHTML='<div class="fc-feature-art">'+art[id]+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="fc-feature-arrow"><span>OPEN FEATURE</span><span aria-hidden="true">→</span></div>';b.addEventListener("click",()=>show(id));cards.append(b);});
  home.append(cards);main.prepend(home);
- const weather=makeView("weather","Weather & weekly outlook");
+ const weather=makeView("weather","Weather & 7-day forecast");
  const advice=makeView("outlook","Farming guidance");
  const aiView=makeView("ai","FARMCAST AI");
  const records=makeView("records","Farmer records");
@@ -443,6 +443,7 @@ body{padding-bottom:86px}
  const grid=main.querySelector(".grid");if(grid)weather.append(grid);
  const metrics=main.querySelector(".cards");if(metrics)weather.append(metrics);
  const weekly=$("weeklyForecast");if(weekly)weather.append(weekly);
+ const weeklyFarmOutlook=$("weeklyFarmOutlook");if(weeklyFarmOutlook)advice.append(weeklyFarmOutlook);
  ["advisories","field-pulse"].forEach(id=>{const n=$(id);if(n)advice.append(n);});
  const assistant=$("farmcast-assistant");if(assistant)aiView.append(assistant);
  ["account","register","report"].forEach(id=>{const n=$(id);if(n)records.append(n);});
