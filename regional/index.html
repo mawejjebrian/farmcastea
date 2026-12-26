@@ -181,7 +181,7 @@ function renderCropJourneys(crops,farms){
    else harvestText="Past the upper planning reference by "+(elapsed-max)+" days. Inspect the crop and seek local advice; do not assume it is ready or overdue based on the date alone.";
    const harvest=safeNode("div",harvestText);harvest.className="crop-journey-harvest";card.append(harvest);
    const next=safeNode("div","Today's crop-care focus: "+stage.care);next.className="crop-journey-next";card.append(next);
-   const source=document.createElement("div");source.className="crop-journey-source";source.append(document.createTextNode("Upper maturity reference: "));const link=document.createElement("a");link.href=guide.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=guide.source;source.append(link);card.append(source);
+   // Keep source references in the crop guide data, but do not display technical source labels on farmer-facing crop cards.
   }else{
    const note=safeNode("div","Planting date recorded. A verified maturity range for this crop has not yet been added, so FARMCAST EA will not invent a harvest countdown.");note.className="crop-journey-harvest";card.append(note);
    const next=safeNode("div",stage.care);next.className="crop-journey-next";card.append(next);
