@@ -2,7 +2,9 @@
 // Third-party provider requests stay on the server; the browser calls only /api/weather.
 const json = (res, status, body) => res.status(status).json(body);
 const numberParam = (value) => {
-  const number = Number(value);
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (raw === undefined || raw === null || String(raw).trim() === "") return null;
+  const number = Number(raw);
   return Number.isFinite(number) ? number : null;
 };
 
