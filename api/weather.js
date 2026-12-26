@@ -61,7 +61,8 @@ export default async function handler(req, res) {
         latitude: String(latitude),
         longitude: String(longitude),
         current: "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
-        daily: "precipitation_sum,precipitation_probability_max",
+        daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset",
+        forecast_days: "7",
         timezone: "auto"
       });
       const data = await requestJson("https://api.open-meteo.com/v1/forecast?" + params.toString());
