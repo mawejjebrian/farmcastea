@@ -189,6 +189,87 @@ function renderCropJourneys(crops,farms){
   root.append(card);
  }
 }
+
+function farmDeleteDialogStyles(){
+ if(document.getElementById("farmDeleteDialogStyles"))return;
+ const style=document.createElement("style");style.id="farmDeleteDialogStyles";
+ style.textContent=`
+ #farmDeleteDialog{width:min(520px,calc(100% - 28px));max-width:520px;border:1px solid #dce7e1;border-radius:20px;padding:0;color:#173b30;box-shadow:0 24px 80px #102d2460}
+ #farmDeleteDialog::backdrop{background:#102d2480;backdrop-filter:blur(3px)}
+ #farmDeleteDialog .fd-inner{padding:22px}
+ #farmDeleteDialog h3{margin:0 0 8px;font-size:21px}
+ #farmDeleteDialog p{line-height:1.55;color:#53665d;font-size:14px}
+ #farmDeleteDialog .fd-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+ #farmDeleteDialog .fd-count{background:#f3f7f4;border:1px solid #e0eae3;border-radius:12px;padding:12px}
+ #farmDeleteDialog .fd-count strong{display:block;font-size:22px;color:#176b50}
+ #farmDeleteDialog .fd-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+ #farmDeleteDialog button{border:1px solid #d4e1d8;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer;background:#fff;color:#174b39}
+ #farmDeleteDialog .fd-danger{background:#a52e2e;color:#fff;border-color:#a52e2e}
+ #farmDeleteDialog button:disabled{opacity:.55;cursor:wait}
+ #farmDeleteDialog .fd-status{min-height:20px;font-size:13px;color:#53665d}
+ `;
+ document.head.append(style);
+}
+function openFarmDeleteDialog(farm,cropCount){
+ farmDeleteDialogStyles();
+ let dialog=document.getElementById("farmDeleteDialog");
+ if(dialog)dialog.remove();
+ dialog=document.createElement("dialog");dialog.id="farmDeleteDialog";
+ const inner=document.createElement("div");inner.className="fd-inner";
+ const title=safeNode("h3","Delete this farm?");
+ const farmName=safeNode("p",farm.farm_name||"My farm");farmName.style.fontWeight="800";farmName.style.color="#173b30";
+ const warning=safeNode("p","This permanently deletes this farm and the crop journeys and field observations linked to it. Your other farms and their records will not be affected.");
+ const counts=document.createElement("div");counts.className="fd-counts";
+ const cropBox=document.createElement("div");cropBox.className="fd-count";cropBox.append(safeNode("strong",String(cropCount)),safeNode("span","Crop journeys"));
+ const obsBox=document.createElement("div");obsBox.className="fd-count";obsBox.append(safeNode("strong","…"),safeNode("span","Field observations"));
+ counts.append(cropBox,obsBox);
+ const note=safeNode("p","If you want to keep a copy, download this farm’s available records before deleting it. Deletion cannot be undone.");
+ const status=safeNode("div","Checking linked records…");status.className="fd-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+ const actions=document.createElement("div");actions.className="fd-actions";
+ const cancel=safeNode("button","Keep farm");cancel.type="button";cancel.addEventListener("click",()=>dialog.close());
+ const exportButton=safeNode("button","Download records");exportButton.type="button";
+ const deleteButton=safeNode("button","Permanently delete");deleteButton.type="button";deleteButton.className="fd-danger";deleteButton.disabled=true;
+ actions.append(cancel,exportButton,deleteButton);
+ inner.append(title,farmName,warning,counts,note,status,actions);dialog.append(inner);document.body.append(dialog);
+ const user=farmcastCurrentUser;
+ (async()=>{
+  try{
+   const {count,error}=await FARMCAST_DB.from("field_observations").select("id",{count:"exact",head:true}).eq("farm_id",farm.id);
+   if(error)throw error;
+   obsBox.querySelector("strong").textContent=String(count??0);
+   status.textContent="Review the linked records before continuing.";
+   deleteButton.disabled=!user;
+  }catch(error){console.error("FARMCAST farm record count failed",error);status.textContent="Could not verify all linked records. Refresh the dashboard and try again.";deleteButton.disabled=true;}
+ })();
+ exportButton.addEventListener("click",async()=>{
+  exportButton.disabled=true;status.textContent="Preparing your farm records…";
+  try{
+   const [farmResult,cropResult,observationResult]=await Promise.all([
+    FARMCAST_DB.from("farms").select("*").eq("id",farm.id).eq("owner_id",user.id).single(),
+    FARMCAST_DB.from("farm_crops").select("*").eq("farm_id",farm.id),
+    FARMCAST_DB.from("field_observations").select("*").eq("farm_id",farm.id)
+   ]);
+   if(farmResult.error)throw farmResult.error;if(cropResult.error)throw cropResult.error;if(observationResult.error)throw observationResult.error;
+   const archive={exported_at:new Date().toISOString(),notice:"This file contains the farm and records available to your signed-in account at export time.",farm:farmResult.data,crop_journeys:cropResult.data||[],field_observations:observationResult.data||[]};
+   const blob=new Blob([JSON.stringify(archive,null,2)],{type:"application/json"});
+   const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="farmcast-ea-"+(farm.farm_name||"farm").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-records.json";link.click();URL.revokeObjectURL(url);
+   status.textContent="Your available farm records have been downloaded. You can now delete the farm if you wish.";
+  }catch(error){console.error("FARMCAST farm export failed",error);status.textContent="Export failed. Your farm has not been deleted. Please try again.";}
+  finally{exportButton.disabled=false;}
+ });
+ deleteButton.addEventListener("click",async()=>{
+  if(!farmcastCurrentUser||farmcastCurrentUser.id!==user?.id){status.textContent="Your session changed. Sign in again before deleting this farm.";return;}
+  deleteButton.disabled=true;cancel.disabled=true;exportButton.disabled=true;status.textContent="Deleting the farm and linked records securely…";
+  try{
+   const {data,error}=await FARMCAST_DB.from("farms").delete().eq("id",farm.id).eq("owner_id",user.id).select("id").maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error("The farm was not deleted. It may no longer exist or may not belong to your account.");
+   dialog.close();await refreshFarmerDashboard();setAccountMessage("farmStatus","Farm and its linked crop journeys and field observations have been permanently deleted.");
+  }catch(error){console.error("FARMCAST farm deletion failed",error);status.textContent=error.message||"Farm deletion failed. Your records have not been confirmed as deleted.";deleteButton.disabled=false;cancel.disabled=false;exportButton.disabled=false;}
+ });
+ dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+ dialog.showModal();
+}
 async function refreshFarmerDashboard(){
  const user=farmcastCurrentUser;if(!user||!FARMCAST_DB)return;
  $("myFarmsList").replaceChildren(safeNode("div","Loading your farms…"));
@@ -203,7 +284,7 @@ async function refreshFarmerDashboard(){
  $("farmCount").textContent=farms.length;$("cropCount").textContent=crops.length;$("fieldCount").textContent=observations.length;
  const farmList=$("myFarmsList");farmList.replaceChildren();
  if(!farms.length)farmList.append(safeNode("div","No farms saved yet. Add your first farm using the form above."));
- for(const farm of farms){const item=document.createElement("div");item.className="account-item";const title=safeNode("strong",farm.farm_name||"My farm");const meta=safeNode("span",(farm.country_code||"")+" · "+(farm.area_hectares==null?"Area not set":farm.area_hectares+" ha"));item.append(title,meta);const related=crops.filter(c=>c.farm_id===farm.id);if(related.length){const cropLine=safeNode("div",related.map(c=>c.crop_name+(c.variety?" ("+c.variety+")":"")).join(", "));cropLine.className="status";item.append(cropLine);}farmList.append(item);}
+ for(const farm of farms){const item=document.createElement("div");item.className="account-item";const title=safeNode("strong",farm.farm_name||"My farm");const meta=safeNode("span",(farm.country_code||"")+" · "+(farm.area_hectares==null?"Area not set":farm.area_hectares+" ha"));item.append(title,meta);const related=crops.filter(c=>c.farm_id===farm.id);if(related.length){const cropLine=safeNode("div",related.map(c=>c.crop_name+(c.variety?" ("+c.variety+")":"")).join(", "));cropLine.className="status";item.append(cropLine);}const deleteFarmButton=safeNode("button","Delete farm");deleteFarmButton.type="button";deleteFarmButton.className="btn secondary";deleteFarmButton.style.cssText="margin-top:10px;min-height:38px;padding:8px 12px;font-size:12px;border-color:#e6caca;color:#9b3030";deleteFarmButton.setAttribute("aria-label","Delete "+(farm.farm_name||"farm"));deleteFarmButton.addEventListener("click",()=>openFarmDeleteDialog(farm,related.length));item.append(deleteFarmButton);farmList.append(item);}
  const obsList=$("myObservationsList");obsList.replaceChildren();
  if(!observations.length)obsList.append(safeNode("div","No field observations saved yet."));
  for(const obs of observations){const item=document.createElement("div");item.className="account-item";item.append(safeNode("strong",(obs.crop_name||"Crop")+" · "+(obs.observation_type||"Observation")));item.append(safeNode("span",obs.description));item.append(safeNode("div",new Date(obs.observed_at).toLocaleString()+" · "+obs.severity));obsList.append(item);}
