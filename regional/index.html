@@ -139,8 +139,20 @@ function safeNode(tag,textValue){const node=document.createElement(tag);node.tex
 async function ensureFarmerProfile(user){
  if(!FARMCAST_DB||!user)return;
  const displayName=(user.user_metadata?.display_name||user.email?.split("@")[0]||"FARMCAST EA farmer").toString().slice(0,100);
- const {error}=await FARMCAST_DB.from("profiles").upsert({id:user.id,display_name:displayName,preferred_language:"en"},{onConflict:"id"});
- if(error)throw error;
+ // Read first: an upsert attempts an INSERT even when a profile already exists.
+ // That INSERT can fail the farmer-only RLS policy for existing non-farmer roles.
+ const {data:profile,error:readError}=await FARMCAST_DB.from("profiles").select("id").eq("id",user.id).maybeSingle();
+ if(readError)throw readError;
+ if(profile)return;
+ const {error:insertError}=await FARMCAST_DB.from("profiles").insert({id:user.id,display_name:displayName,preferred_language:"en",role:"farmer"});
+ if(insertError){
+  // A concurrent auth callback may have created the same profile after our read.
+  if(insertError.code==="23505"){
+   const {data:createdProfile,error:verifyError}=await FARMCAST_DB.from("profiles").select("id").eq("id",user.id).maybeSingle();
+   if(!verifyError&&createdProfile)return;
+  }
+  throw insertError;
+ }
 }
 function showAccountState(user){
  farmcastCurrentUser=user||null;
