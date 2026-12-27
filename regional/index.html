@@ -254,7 +254,7 @@ async function loadCropCalendar(user,crops,farms){
  if(missing.length){const {error:insertError}=await FARMCAST_DB.from("crop_calendar_events").upsert(missing,{onConflict:"crop_id,event_key",ignoreDuplicates:true});if(insertError)throw insertError;}
  const {data:events,error:eventError}=await FARMCAST_DB.from("crop_calendar_events").select("id,owner_id,farm_id,crop_id,title,description,event_date,status,event_type,event_key").eq("owner_id",user.id).order("event_date",{ascending:true});
  if(eventError)throw eventError;
- farmcastCalendarRows=events||[];populateCalendarForm(crops,farms);renderCropCalendar();
+ farmcastCalendarRows=events||[];populateCalendarForm(crops,farms);if(!farmcastCalendarRows.some(e=>e.event_date===calendarSelectedDate)){const todayISO=calendarDateISO(new Date());const next=farmcastCalendarRows.find(e=>e.status==="planned"&&e.event_date>=todayISO)||farmcastCalendarRows[0];if(next){calendarSelectedDate=next.event_date;const selected=localDateFromISO(next.event_date);calendarViewDate=new Date(selected.getFullYear(),selected.getMonth(),1);}}renderCropCalendar();
 }
 function populateCalendarForm(crops,farms){
  const farmSelect=$("calendarFarm"),cropSelect=$("calendarCrop");if(!farmSelect||!cropSelect)return;
