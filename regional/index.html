@@ -323,7 +323,7 @@ function calendarSuggestedRows(crops,user){
   const guide=FARMCAST_CROP_GUIDES[crop.crop_name];if(!crop.planting_date||!guide)continue;
   const planted=localDateFromISO(crop.planting_date);if(!planted)continue;
   const custom=perennial[crop.crop_name];
-  const plan=custom?custom.map((x,i)=>({at:[.12,.32,.56,.78,.94][i],title:x[0],description:x[1]}):(FARMCAST_CROP_STAGE_PLANS[crop.crop_name]||stages);
+  const plan=custom?custom.map((x,i)=>({at:[.12,.32,.56,.78,.94][i],title:x[0],description:x[1]})):(FARMCAST_CROP_STAGE_PLANS[crop.crop_name]||stages);
   plan.forEach((stage,i)=>{
    const eventDate=addLocalDays(planted,Math.round(guide.max*stage.at));
    const eventKey="stage-"+(i+1);
