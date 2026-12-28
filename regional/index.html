@@ -1131,13 +1131,13 @@ body{padding-bottom:86px}
  region:'<svg viewBox="0 0 180 112" aria-hidden="true"><g class="fc-globe"><circle cx="90" cy="55" r="39" fill="#e2f0e8" stroke="#39865c" stroke-width="3"/><ellipse cx="90" cy="55" rx="17" ry="39" fill="none" stroke="#6da887" stroke-width="2"/><path d="M52 55h76M60 35h60M60 75h60" stroke="#6da887" stroke-width="2" fill="none"/><path d="M83 37l12 5 5 12-8 8-2 17-9-8-4-17Z" fill="#e6b84c" stroke="#b28a32" stroke-width="1.5"/></g></svg>'
  };
  const features=[
-  ["weather","Weather","Current conditions and your seven-day forecast.","🌦️"],
-  ["outlook","Weekly farming outlook","Turn the forecast into practical field planning.","🌱"],
-  ["ai","FARMCAST AI","Ask questions and get crop-aware guidance.","🤖"],
-  ["records","Farmer records","Manage your account, farm details and observations.","👨‍🌾"],
-  ["journey","My Crop Journey","Track crop growth stages, progress and your farm calendar.","🌾"],
-  ["alerts","Weather alerts","Choose whether to receive updates on Telegram.","🔔"],
-  ["region","Regional coverage","Explore country availability across East Africa.","🌍"]
+  ["weather","Weather Intelligence","Current conditions and your seven-day forecast.","🌦️"],
+  ["outlook","Farm Outlook","Turn the forecast into practical field planning.","🌱"],
+  ["ai","AI Crop Assistant","Ask questions and get crop-aware guidance.","🤖"],
+  ["records","My Farms & Account","Manage your farms, account details and field observations.","👨‍🌾"],
+  ["journey","Crop Journey & Calendar","Track crop growth stages and plan farm activities.","🌾"],
+  ["alerts","Farmer Alerts","Choose whether to receive weather updates on Telegram.","🔔"],
+  ["region","Regional Coverage","Explore country availability across East Africa.","🌍"]
  ];
  features.forEach(([id,title,desc,emoji])=>{const b=document.createElement("button");b.type="button";b.className="fc-feature-card";b.setAttribute("aria-label","Open "+title);b.innerHTML='<div class="fc-feature-art">'+art[id]+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="fc-feature-arrow"><span>OPEN FEATURE</span><span aria-hidden="true">→</span></div>';b.addEventListener("click",()=>show(id));cards.append(b);});
  home.append(cards);main.prepend(home);
@@ -1160,7 +1160,7 @@ body{padding-bottom:86px}
  const coverage=[...main.querySelectorAll("section.panel")].find(s=>s.querySelector("#countryList"));if(coverage)region.append(coverage);
  const footer=main.querySelector(".footer");if(footer)home.append(footer);
  const nav=document.createElement("nav");nav.className="fc-bottom-nav";nav.setAttribute("aria-label","Feature navigation");
- const navItems=[["home","⌂","Home"],["weather","☀","Weather"],["ai","✦","AI"],["records","▤","Records"],["journey","🌾","Crop Journey"],["alerts","♧","Alerts"],["region","◎","Region"]];
+ const navItems=[["home","⌂","Home"],["weather","☼","Weather"],["ai","✦","AI"],["records","▤","Farms"],["journey","🌾","Journey"],["alerts","♧","Alerts"],["region","◎","Region"]];
  navItems.forEach(([id,icon,label])=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=icon+'<span>'+label+'</span>';b.addEventListener("click",()=>{if(id==="weather")trackFarmcastEvent("weather_view");show(id);});nav.append(b);});
  document.body.append(nav);
  function show(id){const target=views[id]||home;Object.entries(views).forEach(([key,node])=>{node.hidden=key!==id;});nav.querySelectorAll("button").forEach(b=>{if(b.dataset.view===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
@@ -1218,6 +1218,18 @@ body{padding-bottom:86px}
 @media(max-width:760px){.fc-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fc-feature-card{padding:10px}.fc-feature-art{height:92px}.fc-bottom-nav{width:calc(100% - 12px);gap:2px;padding:6px 4px}.fc-bottom-nav button span{font-size:8px}.fc-view-head h2{font-size:19px}}
 @media(max-width:360px){.fc-bottom-nav button span{font-size:7px}.fc-bottom-nav button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.fc-feature-art:after,.weather:before,.fc-ai-scan-loading:after{animation:none!important}}
+
+/* Final colour corrections for forecast and field-guidance subcomponents. */
+.forecast-day{color:#e5f3eb;background:linear-gradient(145deg,#102b25,#0b2024);border-color:rgba(133,206,178,.18)}
+.forecast-day .day{color:#d8f1e4}.forecast-day .condition{color:#a5bcb1}
+.forecast-day .temps{color:#f0faf5}.forecast-day .rain-prob{color:#79dff2}.forecast-day .rain-total{color:#9fb8ad}
+.farm-advice-item{color:#e5f3eb;background:rgba(12,36,32,.9);border-color:rgba(133,206,178,.18)}
+.farm-advice-item strong{color:#83eabd}.farm-advice-item p{color:#b0c5ba}
+.farm-advice-item .timing{color:#8df0c4;background:rgba(56,196,137,.12);border:1px solid rgba(89,224,166,.2)}
+.chat-welcome p{color:#b6cdc1}.chat-status{color:#9eb8ac}
+.calendar-status{color:#83eabd}.calendar-filter-bar{color:#b0c5ba}
+.fc-dashboard-intro h2{color:#f0faf5}
+
 </style>
 
 </body></html>
