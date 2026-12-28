@@ -3,8 +3,8 @@ import PwaRegister from './pwa-register';
 const modules = [
   { number: '01', title: 'Farmer workspace', text: 'Manage farms, crops and field observations in one personal workspace.', status: 'Available · Uganda', icon: '🌱' },
   { number: '02', title: 'Climate intelligence', text: 'Explore location-based weather information, agricultural risks and advisories.', status: 'Available via existing tools', icon: '🌦️' },
-  { number: '03', title: 'Extension network', text: 'Give authorised extension officers tools to support farmers and review field reports.', status: 'Next build phase', icon: '🧑🏽‍🌾' },
-  { number: '04', title: 'Regional administration', text: 'Manage country settings, user roles, verified advisories and platform oversight.', status: 'Next build phase', icon: '🌍' },
+  { number: '03', title: 'Extension network', text: 'Give authorised extension officers tools to support farmers and review field reports.', status: 'In development', icon: '🧑🏽‍🌾' },
+  { number: '04', title: 'Regional administration', text: 'Manage country settings, user roles, verified advisories and platform oversight.', status: 'In development', icon: '🌍' },
 ];
 
 export default function HomePage() {
@@ -35,15 +35,15 @@ export default function HomePage() {
           <div className="hero-note"><span className="note-icon">✓</span> Built for mobile access and regional growth</div>
         </div>
         <div className="hero-panel" aria-label="Regional platform overview">
-          <div className="panel-top"><span>REGIONAL FRAMEWORK</span><span className="live-indicator">●&nbsp; UGANDA WORKSPACE LIVE</span></div>
-          <div className="region-count"><strong>12</strong><span>country framework</span></div>
+          <div className="panel-top"><span>REGIONAL COVERAGE</span><span className="live-indicator">●&nbsp; UGANDA WORKSPACE LIVE</span></div>
+          <div className="region-count"><strong>12</strong><span>countries listed</span></div>
           <div className="country-track"><span className="country-active" /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
           <div className="panel-divider" />
           <div className="panel-facts">
             <div><span className="fact-dot active" /><span><strong>Uganda</strong><small>First enabled country</small></span><b>Enabled</b></div>
             <div><span className="fact-dot" /><span><strong>Regional expansion</strong><small>Additional countries</small></span><b>Prepared</b></div>
           </div>
-          <p className="panel-footnote">Framework readiness does not mean services are live in every country.</p>
+          <p className="panel-footnote">Uganda is live. Services in other countries will be enabled after local verification.</p>
         </div>
       </section>
 

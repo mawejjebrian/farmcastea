@@ -10,6 +10,13 @@ function textValue(value: FormDataEntryValue | null) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function isValidCalendarDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
 export async function createFarmAction(_state: FarmActionState, formData: FormData): Promise<FarmActionState> {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -55,7 +62,7 @@ export async function createCropAction(_state: FarmActionState, formData: FormDa
   const season = textValue(formData.get('season_label'));
   if (!farmId || !cropName || cropName.length > 100) return { error: 'Choose a farm and enter a crop name.' };
   if (variety.length > 100 || season.length > 80) return { error: 'Please shorten the variety or season details.' };
-  if (plantingDate && !/^\d{4}-\d{2}-\d{2}$/.test(plantingDate)) return { error: 'Enter a valid planting date.' };
+  if (plantingDate && !isValidCalendarDate(plantingDate)) return { error: 'Enter a valid planting date.' };
 
   const { data: farm } = await supabase.from('farms').select('id').eq('id', farmId).eq('owner_id', user.id).maybeSingle();
   if (!farm) return { error: 'That farm was not found in your account.' };

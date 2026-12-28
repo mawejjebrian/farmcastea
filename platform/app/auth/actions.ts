@@ -27,13 +27,16 @@ export async function signUp(formData: FormData) {
   if (!captchaToken || captchaToken.length > 4096) redirect('/login?error=captcha');
 
   const supabase = await createSupabaseServerClient();
+  const siteOrigin = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : process.env.NEXT_PUBLIC_SITE_URL || 'https://app.farmcastea.com';
   const { error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       captchaToken,
       data: { display_name: name },
-      emailRedirectTo: new URL('/auth/callback?next=/app', process.env.NEXT_PUBLIC_SITE_URL || 'https://farmcastea.com').toString(),
+      emailRedirectTo: new URL('/auth/callback?next=/app', siteOrigin).toString(),
     },
   });
   if (error) redirect('/login?error=signup');

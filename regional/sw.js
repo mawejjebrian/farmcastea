@@ -1,4 +1,4 @@
-const CACHE="farmcast-regional-v5-chat-reliability";
+const CACHE="farmcast-regional-v6-api-bypass";
 const CORE=["/regional/","/regional/index.html","/regional/manifest.webmanifest"];
 
 self.addEventListener("install",event=>event.waitUntil(
@@ -15,6 +15,9 @@ self.addEventListener("fetch",event=>{
   const request=event.request;
   const url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==location.origin)return;
+
+  // Never cache API responses: forecasts and private/account endpoints must stay fresh.
+  if(url.pathname.startsWith("/api/")||url.pathname.startsWith("/auth/")||url.pathname.startsWith("/rest/"))return;
 
   // Always check the network first for page navigations so new releases
   // (including farmer registration fixes) are not hidden by stale HTML.

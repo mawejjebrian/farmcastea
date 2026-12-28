@@ -6,6 +6,13 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 export type ObservationState = { error?: string; success?: string };
 const value = (entry: FormDataEntryValue | null) => typeof entry === 'string' ? entry.trim() : '';
 
+function isValidCalendarDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
 export async function createObservationAction(_state: ObservationState, formData: FormData): Promise<ObservationState> {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -25,7 +32,7 @@ export async function createObservationAction(_state: ObservationState, formData
   if (!allowedSeverity.includes(severity)) return { error: 'Choose an observation severity.' };
   if (description.length < 5 || description.length > 4000) return { error: 'Describe what you observed (5–4,000 characters).' };
   if (cropName.length > 100) return { error: 'Crop name is too long.' };
-  if (observedDate && !/^\d{4}-\d{2}-\d{2}$/.test(observedDate)) return { error: 'Enter a valid observation date.' };
+  if (observedDate && !isValidCalendarDate(observedDate)) return { error: 'Enter a valid observation date.' };
 
   const { data: farm } = await supabase.from('farms').select('id').eq('id', farmId).eq('owner_id', user.id).maybeSingle();
   if (!farm) return { error: 'The selected farm is not in your account.' };
