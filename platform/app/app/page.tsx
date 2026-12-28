@@ -31,7 +31,7 @@ export default async function FarmerWorkspacePage() {
   ];
   return (
     <div className="dashboard-content command-centre">
-      <div className="dashboard-topline"><span>FARMCAST EA <span aria-hidden="true">/</span> AGRICULTURAL COMMAND CENTRE</span><span className="role-chip">{(profile?.role || 'farmer').replaceAll('_', ' ')}</span></div>
+      <div className="dashboard-topline"><span>FARMCAST EA <span aria-hidden="true">/</span> AGRICULTURAL COMMAND CENTRE</span><span className="role-chip">{(profile?.role || 'farmer').replace(/_/g, ' ')}</span></div>
       <section className="command-hero">
         <div className="command-hero-copy"><span className="eyebrow dark"><i className="signal-dot" /> YOUR FARM INTELLIGENCE SPACE</span><h1>Welcome back, {displayName}</h1><p>Your farms, crop journeys, weather and field plans — connected in one clear workspace.</p><div className="hero-actions"><Link className="command-primary" href="/app/journey">Open Crop Journey <span aria-hidden="true">→</span></Link><Link className="command-secondary" href="/app/calendar">Plan an activity</Link></div></div>
         <div className="command-orbit" aria-label="FARMCAST EA agricultural intelligence"><div className="orbit-ring orbit-ring-one" /><div className="orbit-ring orbit-ring-two" /><div className="orbit-ring orbit-ring-three" /><div className="orbit-core"><span>F</span><small>EA</small></div><span className="orbit-node orbit-node-a" /><span className="orbit-node orbit-node-b" /><span className="orbit-node orbit-node-c" /></div>
