@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     const upstream = await fetch(upstreamUrl, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) return NextResponse.json({ error: typeof payload.error === 'string' ? payload.error : 'Weather information is temporarily unavailable.' }, { status: upstream.status, headers: { 'Cache-Control': 'private, no-store' } });
-    if (payload && typeof payload === 'object') { const { source: _hiddenSource, ...farmerData } = payload as Record<string, unknown>; return NextResponse.json(farmerData, { headers: { 'Cache-Control': 'private, no-store' } }); }
+    if (payload && typeof payload === 'object') { const farmerData = { ...(payload as Record<string, unknown>) }; delete farmerData.source; return NextResponse.json(farmerData, { headers: { 'Cache-Control': 'private, no-store' } }); }
     return NextResponse.json({ error: 'Weather information is temporarily unavailable.' }, { status: 503, headers: { 'Cache-Control': 'private, no-store' } });
   } catch { return NextResponse.json({ error: 'Weather information is temporarily unavailable. Please try again.' }, { status: 503, headers: { 'Cache-Control': 'private, no-store' } }); }
 }
