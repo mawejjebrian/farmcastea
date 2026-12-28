@@ -16,9 +16,11 @@ export async function updateProfileAction(_state: AccountState, formData: FormDa
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();
   if (profile?.role && profile.role !== 'farmer') return { error: 'Please contact your workspace administrator to change these profile details.' };
 
-  const { error } = await supabase.from('profiles').upsert({
-    id: user.id, display_name: displayName, preferred_language: language,
-  }, { onConflict: 'id' });
+  const profileValues = { display_name: displayName, preferred_language: language };
+  const result = profile
+    ? await supabase.from('profiles').update(profileValues).eq('id', user.id)
+    : await supabase.from('profiles').insert({ id: user.id, ...profileValues, role: 'farmer' });
+  const error = result.error;
   if (error) return { error: 'Your profile could not be updated. Please try again.' };
   revalidatePath('/app/account'); revalidatePath('/app');
   return { success: 'Your profile has been updated.' };
