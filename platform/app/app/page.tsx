@@ -10,10 +10,11 @@ export default async function FarmerWorkspacePage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
   const today = getUgandaTodayISO();
-  const [{ data: profile }, { data: farms, count: farmCount }, { count: observationCount }, { data: upcoming }] = await Promise.all([
+  const [{ data: profile }, { data: farms, count: farmCount }, { count: observationCount }, { count: plannedCount }, { data: upcoming }] = await Promise.all([
     supabase.from('profiles').select('display_name, role, preferred_language').eq('id', user.id).maybeSingle(),
     supabase.from('farms').select('id, farm_name, latitude, longitude, farm_crops(id, crop_name, planting_date)', { count: 'exact' }).eq('owner_id', user.id),
     supabase.from('field_observations').select('id', { count: 'exact', head: true }).eq('author_id', user.id),
+    supabase.from('crop_calendar_events').select('id', { count: 'exact', head: true }).eq('owner_id', user.id).eq('status', 'planned').gte('event_date', today),
     supabase.from('crop_calendar_events').select('id, title, event_date, status, farms(farm_name)').eq('owner_id', user.id).eq('status', 'planned').gte('event_date', today).order('event_date').limit(4),
   ]);
   const cropCount = (farms ?? []).reduce((sum, farm) => sum + (farm.farm_crops?.length ?? 0), 0);
@@ -39,7 +40,7 @@ export default async function FarmerWorkspacePage() {
       <section className="command-stats" aria-label="Your farm overview">
         <article><span>REGISTERED FARMS</span><strong>{farmCount ?? 0}</strong><small>In your account</small></article>
         <article><span>CROP RECORDS</span><strong>{cropCount}</strong><small>Across your farms</small></article>
-        <article><span>PLANNED ACTIVITIES</span><strong>{events.length}</strong><small>Upcoming reminders</small></article>
+        <article><span>PLANNED ACTIVITIES</span><strong>{plannedCount ?? 0}</strong><small>Upcoming reminders</small></article>
         <article><span>FIELD OBSERVATIONS</span><strong>{observationCount ?? 0}</strong><small>Reports you have saved</small></article>
       </section>
       <section className="command-section"><div className="command-section-heading"><div><span className="eyebrow dark">YOUR AGRICULTURAL TOOLS</span><h2>Choose your next action</h2></div><span className="section-hint">Simple tools · connected records</span></div>
