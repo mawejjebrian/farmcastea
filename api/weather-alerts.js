@@ -46,9 +46,9 @@ function buildAlerts(location, daily) {
   const alerts = [];
   const days = (daily.time || []).map((date, i) => ({
     date,
-    rain: Number(daily.precipitation_sum?.[i] ?? 0),
+    rain: daily.precipitation_sum?.[i] == null ? null : Number(daily.precipitation_sum[i]),
     probability: daily.precipitation_probability_max?.[i] == null ? null : Number(daily.precipitation_probability_max[i]),
-    maxTemp: Number(daily.temperature_2m_max?.[i] ?? 0)
+    maxTemp: daily.temperature_2m_max?.[i] == null ? null : Number(daily.temperature_2m_max[i])
   }));
 
   const wet = days.find(day => day.rain >= 30);
@@ -60,7 +60,7 @@ function buildAlerts(location, daily) {
     });
   }
 
-  const hot = days.find(day => day.maxTemp >= 35);
+  const hot = days.find(day => day.maxTemp !== null && day.maxTemp >= 35);
   if (hot) {
     alerts.push({
       key: "high-heat:" + hot.date,
@@ -69,7 +69,7 @@ function buildAlerts(location, daily) {
     });
   }
 
-  if (days.length >= 3 && days.slice(0, 3).every(day => day.rain < 1)) {
+  if (days.length >= 3 && days.slice(0, 3).every(day => day.rain !== null && day.rain < 1)) {
     alerts.push({
       key: "dry-spell:" + days[0].date,
       type: "dry_spell",
