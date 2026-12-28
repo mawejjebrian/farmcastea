@@ -47,7 +47,7 @@ function buildAlerts(location, daily) {
   const days = (daily.time || []).map((date, i) => ({
     date,
     rain: Number(daily.precipitation_sum?.[i] ?? 0),
-    probability: Number(daily.precipitation_probability_max?.[i] ?? 0),
+    probability: daily.precipitation_probability_max?.[i] == null ? null : Number(daily.precipitation_probability_max[i]),
     maxTemp: Number(daily.temperature_2m_max?.[i] ?? 0)
   }));
 
@@ -56,7 +56,7 @@ function buildAlerts(location, daily) {
     alerts.push({
       key: "heavy-rain:" + wet.date,
       type: "heavy_rain",
-      text: `🌧️ FARMCAST EA WEATHER ALERT — Heavy rainfall risk\n📍 ${location}\n📅 ${wet.date}\nForecast rainfall: about ${Math.round(wet.rain)} mm (maximum probability ${wet.probability}%).\n\nFarming advice: Clear field drains, protect stored inputs and harvested produce, avoid applying fertiliser or pesticides just before heavy rain, and keep livestock away from flood-prone areas.\n\nForecast details and data credits: https://farmcastea.com/regional/#data-sources`
+      text: `🌧️ FARMCAST EA WEATHER ALERT — Heavy rainfall risk\n📍 ${location}\n📅 ${wet.date}\nForecast rainfall: about ${Math.round(wet.rain)} mm${wet.probability == null ? "" : " (maximum probability " + wet.probability + "%)"}.\n\nFarming advice: Clear field drains, protect stored inputs and harvested produce, avoid applying fertiliser or pesticides just before heavy rain, and keep livestock away from flood-prone areas.\n\nForecast details and data credits: https://farmcastea.com/regional/#data-sources`
     });
   }
 
@@ -69,11 +69,11 @@ function buildAlerts(location, daily) {
     });
   }
 
-  if (days.length >= 3 && days.slice(0, 3).every(day => day.rain < 1 && day.probability < 30)) {
+  if (days.length >= 3 && days.slice(0, 3).every(day => day.rain < 1)) {
     alerts.push({
       key: "dry-spell:" + days[0].date,
       type: "dry_spell",
-      text: `🌤️ FARMCAST EA WEATHER ALERT — Possible short dry spell\n📍 ${location}\n📅 Next three days from ${days[0].date}\nThe forecast shows less than 1 mm of rain per day and low rainfall probability.\n\nFarming advice: Prioritise water for young plants, mulch around crops to reduce evaporation, repair leaks in water storage, and avoid planting without checking soil moisture and the next forecast.\n\nForecast details and data credits: https://farmcastea.com/regional/#data-sources`
+      text: `🌤️ FARMCAST EA WEATHER ALERT — Possible short dry spell\n📍 ${location}\n📅 Next three days from ${days[0].date}\nThe forecast shows less than 1 mm of rainfall per day. Rain probability is not available in this forecast.\n\nFarming advice: Prioritise water for young plants, mulch around crops to reduce evaporation, repair leaks in water storage, and avoid planting without checking soil moisture and the next forecast.\n\nForecast details and data credits: https://farmcastea.com/regional/#data-sources`
     });
   }
   return alerts;
@@ -126,15 +126,20 @@ export default async function handler(req, res) {
       );
       if (!Array.isArray(subscribers) || subscribers.length !== 1) { skipped++; continue; }
 
-      const params = new URLSearchParams({
-        latitude: String(target.latitude),
-        longitude: String(target.longitude),
-        daily: "precipitation_sum,precipitation_probability_max,temperature_2m_max",
-        forecast_days: "3",
-        timezone: "auto"
-      });
-      const weatherResponse = await fetch("https://api.open-meteo.com/v1/forecast?" + params.toString());
-      if (!weatherResponse.ok) throw new Error("Weather provider returned HTTP " + weatherResponse.status + ".");
+      const timezoneByCountry = {
+        Uganda: "Africa/Nairobi", Kenya: "Africa/Nairobi", Tanzania: "Africa/Nairobi",
+        Somalia: "Africa/Nairobi", Ethiopia: "Africa/Nairobi", Djibouti: "Africa/Nairobi",
+        Eritrea: "Africa/Nairobi", Rwanda: "Africa/Kigali", Burundi: "Africa/Kigali",
+        "South Sudan": "Africa/Kigali", Sudan: "Africa/Khartoum"
+      };
+      const timezone = target.country === "Democratic Republic of the Congo"
+        ? (Number(target.longitude) >= 24 ? "Africa/Lubumbashi" : "Africa/Kinshasa")
+        : (timezoneByCountry[target.country] || "UTC");
+      const weatherUrl = "https://farmcastea.com/api/weather?type=forecast&latitude="
+        + encodeURIComponent(target.latitude) + "&longitude=" + encodeURIComponent(target.longitude)
+        + "&timezone=" + encodeURIComponent(timezone);
+      const weatherResponse = await fetch(weatherUrl);
+      if (!weatherResponse.ok) throw new Error("FARMCAST weather gateway returned HTTP " + weatherResponse.status + ".");
       const forecast = await weatherResponse.json();
       if (!forecast.daily || !Array.isArray(forecast.daily.time)) throw new Error("Weather provider returned an incomplete forecast.");
       checked++;
