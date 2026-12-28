@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c32">
+<meta name="robots" content="noindex,nofollow">
+<title>FARMCAST EA | Admin Analytics</title>
+<style>
+:root{--ink:#172d25;--muted:#6b7c73;--green:#176b50;--green-dark:#123c32;--gold:#e6b84c;--line:#dce7e1;--paper:#f4f8f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green-dark);color:#fff;padding:17px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:900;letter-spacing:.04em}.brand span{color:#a8d9b8}.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.header-right a{color:#e5f3ec;text-decoration:none;border:1px solid #ffffff45;border-radius:9px;padding:8px 11px;font-weight:700;font-size:12px}
+main{max-width:1180px;margin:auto;padding:25px 18px 55px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:850}.heading h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;margin:5px 0}.heading p{margin:0;color:var(--muted);max-width:650px}.controls{display:flex;gap:8px;align-items:center}.controls select,.controls button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#fff;color:var(--ink);font:inherit;font-weight:700}.controls button{background:var(--green);border-color:var(--green);color:#fff}
+.notice{padding:12px 14px;border:1px solid #e6d8ae;background:#fff9e9;color:#675321;border-radius:11px;margin:15px 0;font-size:12px}.notice strong{display:block;margin-bottom:3px}.status{color:var(--muted);font-size:12px;margin:10px 0}.error{color:#8c3328;background:#fff2ef;border:1px solid #f1cfc8;border-radius:10px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px;font-weight:700}.metric strong{display:block;font-size:29px;letter-spacing:-.05em;margin:5px 0 0}.metric small{font-size:10px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.panel h2{font-size:15px;margin:0 0 4px}.panel>p{font-size:11px;color:var(--muted);margin:0 0 13px}.two{display:grid;grid-template-columns:1.3fr .7fr;gap:13px;margin:13px 0}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:13px 0}
+.bars{height:170px;display:flex;align-items:flex-end;gap:5px;padding:10px 2px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}.bar{width:min(100%,25px);min-height:2px;background:linear-gradient(180deg,#75b88d,#176b50);border-radius:5px 5px 2px 2px}.bar-label{font-size:9px;color:var(--muted);white-space:nowrap}.bar-value{font-size:9px;color:#456153}
+.rows{display:grid;gap:10px}.row-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;font-size:12px}.row-item strong{font-size:12px;overflow-wrap:anywhere}.row-item span{font-variant-numeric:tabular-nums;color:var(--muted)}.track{height:6px;border-radius:9px;background:#edf3ee;overflow:hidden;margin-top:4px}.fill{height:100%;background:#4c9b6c;border-radius:9px}.empty{color:var(--muted);font-size:12px;padding:12px 0}
+.footer{font-size:10px;color:var(--muted);text-align:center;margin-top:22px}
+#loading{padding:40px;text-align:center;color:var(--muted)}#denied{display:none;max-width:560px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;text-align:center}#dashboard{display:none}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){main{padding:20px 12px 40px}.grid{gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.three{grid-template-columns:1fr}.panel{padding:13px}.bar-label{font-size:8px}}
+</style>
+</head>
+<body>
+<header><div class="brand">FARMCAST <span>EA</span> <small style="display:block;font-size:10px;color:#c9ddd3;font-weight:600;letter-spacing:.08em">ADMIN OPERATIONS · ANALYTICS</small></div><div class="header-right"><a href="/admin/">← Admin portal</a></div></header>
+<div id="loading">Checking administrator access…</div>
+<div id="denied"><div style="font-size:32px">🔒</div><h2>Administrator access only</h2><p style="color:#6b7c73">Sign in with an authorised FARMCAST EA administrator account to view platform analytics.</p><a href="/admin/" style="color:#176b50;font-weight:800">Return to admin portal</a></div>
+<main id="dashboard">
+ <div class="heading"><div><div class="eyebrow">Platform performance</div><h1>Analytics overview</h1><p>Understand FARMCAST EA growth, farmer activity and use of the platform's tools.</p></div><div class="controls"><select id="period" aria-label="Analytics period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select><button id="refresh" type="button">Refresh</button></div></div>
+ <div class="notice"><strong>Privacy-first reporting</strong>This dashboard shows aggregated counts only. It does not expose farmer names, phone numbers, private field notes or AI conversation contents. Visitor country-level and Google campaign reporting can be added after a FARMCAST EA Google Analytics property is connected.</div>
+ <div id="loadError" class="error" hidden></div>
+ <div class="eyebrow">Growth and reach</div>
+ <section class="grid" id="growthMetrics"></section>
+ <div class="eyebrow" style="margin-top:20px">Farmer activity and tools</div>
+ <section class="grid" id="usageMetrics"></section>
+ <section class="two">
+  <div class="panel"><h2>Daily platform activity</h2><p>Events and visits recorded over the last 14 days.</p><div class="bars" id="dailyChart"></div></div>
+  <div class="panel"><h2>Most visited pages</h2><p>Pages receiving the most recorded visits in the selected period.</p><div class="rows" id="topPages"></div></div>
+ </section>
+ <section class="three">
+  <div class="panel"><h2>Traffic sources</h2><p>Referring website domains, where available.</p><div class="rows" id="sources"></div></div>
+  <div class="panel"><h2>Device usage</h2><p>Sessions by broad device category.</p><div class="rows" id="devices"></div></div>
+  <div class="panel"><h2>Countries represented</h2><p>Based on saved farm records, not visitor location.</p><div class="rows" id="countries"></div></div>
+ </section>
+ <section class="two">
+  <div class="panel"><h2>Most recorded crops</h2><p>Crops saved in farmers' farm records.</p><div class="rows" id="crops"></div></div>
+  <div class="panel"><h2>Feature activity</h2><p>Recorded use of FARMCAST EA platform features.</p><div class="rows" id="events"></div></div>
+ </section>
+ <div class="footer">FARMCAST EA · Connecting climate information with farming decisions · Analytics refreshes when you open or refresh this page.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const DB=window.supabase?.createClient("https://fneugfsorgwkicmxmieo.supabase.co","sb_publishable_pCsSfzfxu1WO-w07z32I3A_jcXT4TiW");
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString();
+function showDenied(){ $("loading").style.display="none";$("denied").style.display="block"; }
+function metric(label,value,note){const d=document.createElement("div");d.className="metric";const l=document.createElement("span");l.textContent=label;const v=document.createElement("strong");v.textContent=fmt(value);d.append(l,v);if(note){const s=document.createElement("small");s.textContent=note;d.append(s);}return d;}
+function listRows(id,items,labelKey,valueKey){const root=$(id);root.replaceChildren();if(!items?.length){const e=document.createElement("div");e.className="empty";e.textContent="No activity recorded yet.";root.append(e);return;}const max=Math.max(1,...items.map(x=>Number(x[valueKey]||0)));for(const item of items){const box=document.createElement("div");const row=document.createElement("div");row.className="row-item";const name=document.createElement("strong");name.textContent=item[labelKey]||"Unknown";const value=document.createElement("span");value.textContent=fmt(item[valueKey]);row.append(name,value);const track=document.createElement("div");track.className="track";const fill=document.createElement("div");fill.className="fill";fill.style.width=(Number(item[valueKey]||0)/max*100)+"%";track.append(fill);box.append(row,track);root.append(box);}}
+function renderDaily(items){const root=$("dailyChart");root.replaceChildren();const max=Math.max(1,...(items||[]).map(x=>Number(x.events||0)));for(const x of items||[]){const col=document.createElement("div");col.className="bar-col";const value=document.createElement("span");value.className="bar-value";value.textContent=x.events?String(x.events):"";const bar=document.createElement("div");bar.className="bar";bar.style.height=Math.max(2,Number(x.events||0)/max*120)+"px";bar.title=x.date+": "+x.events+" events";const label=document.createElement("span");label.className="bar-label";label.textContent=String(x.date||"").slice(5);col.append(value,bar,label);root.append(col);}}
+function render(data){const g=$("growthMetrics"),u=$("usageMetrics");g.replaceChildren(
+ metric("Farmer registrations",data.registered_farmers,"Total registered farmer records"),
+ metric("New registrations",data.new_registrations_period,"In selected period"),
+ metric("Platform accounts",data.app_accounts,"Signed-in accounts"),
+ metric("Active accounts",data.active_users_period,"Tracked activity in selected period"),
+ metric("Website sessions",data.sessions_period,"Recorded page-view sessions"),
+ metric("Page views",data.page_views_period,"Recorded page views"),
+ metric("Farm records",data.farms,"Saved farmer farms"),
+ metric("Countries represented",data.country_breakdown?.length||0,"Countries with saved farm records")
+ );u.replaceChildren(
+ metric("Crops recorded",data.crops,"Crop records across farms"),
+ metric("Field observations",data.field_observations,"Combined public and signed-in submissions"),
+ metric("AI questions",data.ai_messages,"Farmer messages; content is not shown"),
+ metric("AI conversations",data.ai_conversations,"Saved conversation threads"),
+ metric("Crop-calendar activities",data.calendar_events,"Planned and suggested activities"),
+ metric("Completed activities",data.completed_calendar_events,"Marked completed"),
+ metric("Weather views",data.weather_views_period,"Tracked weather-tool opens"),
+ metric("Farmer accounts",data.farmer_accounts,"Signed-in farmer profiles")
+ );renderDaily(data.daily_activity);listRows("topPages",data.top_pages,"page","views");listRows("sources",data.top_sources,"source","visits");listRows("devices",data.devices,"device","sessions");listRows("countries",data.country_breakdown,"country","farms");listRows("crops",data.crop_breakdown,"crop","farms");listRows("events",data.event_breakdown,"event","total");}
+async function load(){const button=$("refresh");button.disabled=true;button.textContent="Loading…";$("loadError").hidden=true;try{const {data,error}=await DB.rpc("get_farmcast_admin_analytics",{p_days:Number($("period").value)});if(error)throw error;render(data||{});}catch(e){$("loadError").textContent=e.message||"Analytics could not be loaded. Please refresh."; $("loadError").hidden=false;}finally{button.disabled=false;button.textContent="Refresh";}}
+(async()=>{if(!DB){showDenied();return;}try{const {data:{session},error}=await DB.auth.getSession();if(error||!session?.user){showDenied();return;}const {data:profile,error:profileError}=await DB.from("profiles").select("role").eq("id",session.user.id).maybeSingle();if(profileError||profile?.role!=="regional_admin"){showDenied();return;}$("loading").style.display="none";$("dashboard").style.display="block";await load();}catch(_){showDenied();}})();
+$("refresh").addEventListener("click",load);$("period").addEventListener("change",load);
+</script>
+</body>
+</html>
