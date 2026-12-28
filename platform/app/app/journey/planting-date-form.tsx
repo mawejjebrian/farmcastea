@@ -8,7 +8,7 @@ export default function PlantingDateForm({ cropId, label }: { cropId: string; la
   const [state, action, pending] = useActionState(setCropPlantingDateAction, initialState);
   return <form action={action} className="planting-date-form">
     <input type="hidden" name="crop_id" value={cropId} />
-    <label>{label}<input type="date" name="planting_date" required max={new Date().toISOString().slice(0, 10)} /></label>
+    <label>{label}<input type="date" name="planting_date" required /></label>
     {state.error && <p className="form-feedback error" role="alert">{state.error}</p>}
     {state.success && <p className="form-feedback success" role="status">{state.success}</p>}
     <button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save date and start tracking'}</button>
