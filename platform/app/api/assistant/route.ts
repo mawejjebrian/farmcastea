@@ -18,11 +18,12 @@ export async function POST(request: Request) {
   for (const item of rawMessages) {
     if (!item || typeof item !== 'object') return NextResponse.json({ error: 'One of your messages could not be read.' }, { status: 400 });
     const message = item as Record<string, unknown>;
-    if (!['user', 'model'].includes(String(message.role)) || typeof message.content !== 'string') return NextResponse.json({ error: 'One of your messages could not be read.' }, { status: 400 });
+    const role = message.role === 'user' || message.role === 'model' ? message.role : null;
+    if (!role || typeof message.content !== 'string') return NextResponse.json({ error: 'One of your messages could not be read.' }, { status: 400 });
     const content = message.content.trim();
-    const limit = message.role === 'user' ? 1500 : 8000;
+    const limit = role === 'user' ? 1500 : 8000;
     if (!content || content.length > limit) return NextResponse.json({ error: 'Please shorten your message and try again.' }, { status: 400 });
-    messages.push({ role: message.role, content });
+    messages.push({ role, content });
   }
   const last = messages[messages.length - 1];
   if (last.role !== 'user') return NextResponse.json({ error: 'Send a new question to continue.' }, { status: 400 });
