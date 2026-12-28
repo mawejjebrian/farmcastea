@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#f3f6f0',
-    theme_color: '#123c32',
+    background_color: '#061713',
+    theme_color: '#061713',
     categories: ['agriculture', 'weather', 'education', 'productivity'],
     icons: [
       { src: '/icons/farmcast.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
