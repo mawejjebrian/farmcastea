@@ -860,7 +860,7 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addE
 .fc-view-head{display:flex;align-items:center;gap:12px;margin:0 0 14px}
 .fc-back{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:11px;padding:9px 12px;font-weight:800}
 .fc-view-head h2{margin:0;font-size:21px;letter-spacing:-.03em}
-.fc-bottom-nav{position:fixed;z-index:1000;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 22px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px;background:#123c32f5;border:1px solid #ffffff25;border-radius:17px;box-shadow:0 12px 35px #102d2480;backdrop-filter:blur(12px)}
+.fc-bottom-nav{position:fixed;z-index:1000;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 22px));display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:7px;background:#123c32f5;border:1px solid #ffffff25;border-radius:17px;box-shadow:0 12px 35px #102d2480;backdrop-filter:blur(12px)}
 .fc-bottom-nav button{border:0;background:transparent;color:#d8e8df;border-radius:11px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;font-size:18px}
 .fc-bottom-nav button span{font-size:9px;font-weight:750;white-space:nowrap}
 .fc-bottom-nav button[aria-current="page"]{background:#ffffff20;color:#fff}
@@ -913,6 +913,7 @@ body{padding-bottom:86px}
   ["outlook","Weekly farming outlook","Turn the forecast into practical field planning.","🌱"],
   ["ai","FARMCAST AI","Ask questions and get crop-aware guidance.","🤖"],
   ["records","Farmer records","Manage your account, farm details and observations.","👨‍🌾"],
+  ["journey","My Crop Journey","Track crop growth stages, progress and your farm calendar.","🌾"],
   ["alerts","Weather alerts","Choose whether to receive updates on Telegram.","🔔"],
   ["region","Regional coverage","Explore country availability across East Africa.","🌍"]
  ];
@@ -924,6 +925,7 @@ body{padding-bottom:86px}
  const records=makeView("records","Farmer records");
  const alerts=makeView("alerts","Weather alerts");
  const region=makeView("region","Regional coverage");
+ const journey=makeView("journey","My Crop Journey & Farm Calendar");
  const grid=main.querySelector(".grid");if(grid)weather.append(grid);
  const metrics=main.querySelector(".cards");if(metrics)weather.append(metrics);
  const weekly=$("weeklyForecast");if(weekly)weather.append(weekly);
@@ -931,11 +933,12 @@ body{padding-bottom:86px}
  ["advisories","field-pulse"].forEach(id=>{const n=$(id);if(n)advice.append(n);});
  const assistant=$("farmcast-assistant");if(assistant)aiView.append(assistant);
  ["account","register","report"].forEach(id=>{const n=$(id);if(n)records.append(n);});
+ const cropJourney=$("cropJourneyPanel");if(cropJourney)journey.append(cropJourney);
  const telegram=$("telegram");if(telegram)alerts.append(telegram);
  const coverage=[...main.querySelectorAll("section.panel")].find(s=>s.querySelector("#countryList"));if(coverage)region.append(coverage);
  const footer=main.querySelector(".footer");if(footer)home.append(footer);
  const nav=document.createElement("nav");nav.className="fc-bottom-nav";nav.setAttribute("aria-label","Feature navigation");
- const navItems=[["home","⌂","Home"],["weather","☀","Weather"],["ai","✦","AI"],["records","▤","Records"],["alerts","♧","Alerts"],["region","◎","Region"]];
+ const navItems=[["home","⌂","Home"],["weather","☀","Weather"],["ai","✦","AI"],["records","▤","Records"],["journey","🌾","Crop Journey"],["alerts","♧","Alerts"],["region","◎","Region"]];
  navItems.forEach(([id,icon,label])=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=icon+'<span>'+label+'</span>';b.addEventListener("click",()=>{if(id==="weather")trackFarmcastEvent("weather_view");show(id);});nav.append(b);});
  document.body.append(nav);
  function show(id){const target=views[id]||home;Object.entries(views).forEach(([key,node])=>{node.hidden=key!==id;});nav.querySelectorAll("button").forEach(b=>{if(b.dataset.view===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
