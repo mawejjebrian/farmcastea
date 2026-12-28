@@ -5,7 +5,7 @@
   "start_url": "/regional/",
   "scope": "/regional/",
   "display": "standalone",
-  "background_color": "#f5f8f5",
-  "theme_color": "#123c32",
+  "background_color": "#071713",
+  "theme_color": "#071713",
   "icons": []
 }
