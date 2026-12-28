@@ -11,7 +11,7 @@ export default async function FarmerWorkspacePage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
   const today = getUgandaTodayISO();
-  const [{ data: profile }, { data: farms, count: farmCount }, { data: plannedEvents }, { data: upcoming }, { data: overdue }] = await Promise.all([
+  const [{ data: profile }, { data: farms, count: farmCount }, { count: plannedCount }, { data: upcoming }, { data: overdue }] = await Promise.all([
     supabase.from('profiles').select('display_name, role').eq('id', user.id).maybeSingle(),
     supabase.from('farms').select('id, farm_name, latitude, longitude, farm_crops(id, crop_name, planting_date)', { count: 'exact' }).eq('owner_id', user.id),
     supabase.from('crop_calendar_events').select('id', { count: 'exact', head: true }).eq('owner_id', user.id).eq('status', 'planned').gte('event_date', today),
@@ -57,7 +57,7 @@ export default async function FarmerWorkspacePage() {
     </section>
 
     <section className="command-section quick-actions-section">
-      <div className="command-section-heading"><div><span className="eyebrow dark">READY WHEN YOU ARE</span><h2>Quick actions</h2></div><span className="section-hint">{farmCount ?? 0} registered farms · {allCrops.length} crop records · {plannedEvents?.length ?? 0} upcoming tasks</span></div>
+      <div className="command-section-heading"><div><span className="eyebrow dark">READY WHEN YOU ARE</span><h2>Quick actions</h2></div><span className="section-hint">{farmCount ?? 0} registered farms · {allCrops.length} crop records · {plannedCount ?? 0} upcoming tasks</span></div>
       <div className="quick-action-grid">{quickActions.map((action) => <Link href={action.href} className="quick-action" key={action.href}><span>{action.icon}</span><div><strong>{action.title}</strong><small>{action.detail}</small></div><b>↗</b></Link>)}</div>
     </section>
   </div>;
