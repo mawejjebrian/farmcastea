@@ -55,6 +55,18 @@ function localDateKey(value, timezone) {
   return values.year + "-" + values.month + "-" + values.day;
 }
 
+function timezoneOffsetSeconds(value, timezone) {
+  const date = new Date(value);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(date);
+  const fields = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  const localAsUtc = Date.UTC(Number(fields.year), Number(fields.month) - 1, Number(fields.day),
+    Number(fields.hour), Number(fields.minute), Number(fields.second));
+  return Math.round((localAsUtc - date.getTime()) / 1000);
+}
+
 async function metNorwayForecast(latitude, longitude, timezone) {
   // MET Norway requires no more than four coordinate decimals and at least
   // three hours between identical global-location requests.
@@ -146,7 +158,7 @@ async function metNorwayForecast(latitude, longitude, timezone) {
       wind_speed_10m_max: dailyRows.map(row => row.wind_speed_10m_max)
     },
     timezone,
-    utc_offset_seconds: 0,
+    utc_offset_seconds: timezoneOffsetSeconds(first.time, timezone),
     source: "MET Norway"
   };
 }
