@@ -1,5 +1,6 @@
 // FARMCAST EA server-side weather and location gateway.
-// Third-party provider requests stay on the server; the browser calls only /api/weather.
+// Weather data comes from MET Norway. Geocoding uses user-initiated OpenStreetMap Nominatim searches.
+// Third-party requests stay server-side; farmer browsers call only /api/weather.
 const json = (res, status, body) => res.status(status).json(body);
 const numberParam = (value) => {
   const raw = Array.isArray(value) ? value[0] : value;
@@ -7,6 +8,7 @@ const numberParam = (value) => {
   const number = Number(raw);
   return Number.isFinite(number) ? number : null;
 };
+let lastGeocodeRequestAt = 0;
 
 async function requestJson(url, timeoutMs = 9000, extraHeaders = {}) {
   const controller = new AbortController();
@@ -19,7 +21,6 @@ async function requestJson(url, timeoutMs = 9000, extraHeaders = {}) {
     if (!response.ok) {
       const error = new Error("UPSTREAM_HTTP_" + response.status);
       error.upstreamStatus = response.status;
-      error.retryAfter = response.headers.get("retry-after");
       throw error;
     }
     return await response.json();
@@ -44,16 +45,26 @@ function metSymbolToWmo(symbol) {
   return Object.prototype.hasOwnProperty.call(codes, base) ? codes[base] : null;
 }
 
-async function metNorwayForecast(latitude, longitude) {
-  // MET Norway asks clients to use no more than four coordinate decimals
-  // and not repeat identical global-location requests more often than every 3 hours.
+function localDateKey(value, timezone) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return values.year + "-" + values.month + "-" + values.day;
+}
+
+async function metNorwayForecast(latitude, longitude, timezone) {
+  // MET Norway requires no more than four coordinate decimals and at least
+  // three hours between identical global-location requests.
   const lat = Number(latitude.toFixed(4));
   const lon = Number(longitude.toFixed(4));
   const params = new URLSearchParams({ lat: String(lat), lon: String(lon) });
   const data = await requestJson(
     "https://api.met.no/weatherapi/locationforecast/2.0/compact?" + params.toString(),
     9000,
-    { "User-Agent": "farmcastea.com (https://github.com/mawejjebrian/farmcastea)" }
+    { "User-Agent": "FARMCAST-EA/1.0 (+https://farmcastea.com; contact: info@farmcastea.com)" }
   );
   const series = data?.properties?.timeseries;
   if (!Array.isArray(series) || !series.length) throw new Error("MET_NO_EMPTY_FORECAST");
@@ -63,15 +74,16 @@ async function metNorwayForecast(latitude, longitude) {
   const currentSymbol = first.data?.next_1_hours?.summary?.symbol_code
     || first.data?.next_6_hours?.summary?.symbol_code
     || first.data?.next_12_hours?.summary?.symbol_code;
-  const currentRain = first.data?.next_1_hours?.details?.precipitation_amount
-    ?? first.data?.next_6_hours?.details?.precipitation_amount
-    ?? first.data?.next_12_hours?.details?.precipitation_amount
-    ?? 0;
-
+  const currentInterval = first.data?.next_1_hours?.details
+    || first.data?.next_6_hours?.details
+    || first.data?.next_12_hours?.details
+    || {};
+  const currentRainValue = Number(currentInterval.precipitation_amount);
   const byDay = new Map();
+
   for (const point of series) {
-    const day = String(point.time || "").slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    const day = localDateKey(point.time, timezone);
+    if (!day) continue;
     const details = point.data?.instant?.details || {};
     const temperature = Number(details.air_temperature);
     const wind = Number(details.wind_speed);
@@ -82,13 +94,17 @@ async function metNorwayForecast(latitude, longitude) {
     const symbol = point.data?.next_1_hours?.summary?.symbol_code
       || point.data?.next_6_hours?.summary?.symbol_code
       || point.data?.next_12_hours?.summary?.symbol_code;
+
     if (!byDay.has(day)) {
       byDay.set(day, {
-        time: day, weather_code: metSymbolToWmo(symbol),
+        time: day,
+        weather_code: metSymbolToWmo(symbol),
         temperature_2m_max: Number.isFinite(temperature) ? temperature : null,
         temperature_2m_min: Number.isFinite(temperature) ? temperature : null,
-        precipitation_sum: 0, precipitation_probability_max: null,
-        wind_speed_10m_max: Number.isFinite(wind) ? wind : null
+        precipitation_sum: 0,
+        has_precipitation: false,
+        precipitation_probability_max: null,
+        wind_speed_10m_max: Number.isFinite(wind) ? wind * 3.6 : null
       });
     }
     const daily = byDay.get(day);
@@ -96,36 +112,51 @@ async function metNorwayForecast(latitude, longitude) {
       daily.temperature_2m_max = daily.temperature_2m_max === null ? temperature : Math.max(daily.temperature_2m_max, temperature);
       daily.temperature_2m_min = daily.temperature_2m_min === null ? temperature : Math.min(daily.temperature_2m_min, temperature);
     }
-    if (Number.isFinite(wind)) daily.wind_speed_10m_max = daily.wind_speed_10m_max === null ? wind : Math.max(daily.wind_speed_10m_max, wind);
+    if (Number.isFinite(wind)) {
+      const windKmh = wind * 3.6;
+      daily.wind_speed_10m_max = daily.wind_speed_10m_max === null ? windKmh : Math.max(daily.wind_speed_10m_max, windKmh);
+    }
     if (daily.weather_code === null && symbol) daily.weather_code = metSymbolToWmo(symbol);
     const precipitation = Number(interval.precipitation_amount);
-    if (Number.isFinite(precipitation)) daily.precipitation_sum += precipitation;
+    if (Number.isFinite(precipitation)) {
+      daily.precipitation_sum += precipitation;
+      daily.has_precipitation = true;
+    }
   }
 
   const dailyRows = Array.from(byDay.values()).slice(0, 7);
   if (!dailyRows.length) throw new Error("MET_NO_NO_DAILY_DATA");
+
   return {
     current: {
       time: first.time,
       temperature_2m: Number.isFinite(Number(instant.air_temperature)) ? Number(instant.air_temperature) : null,
       relative_humidity_2m: Number.isFinite(Number(instant.relative_humidity)) ? Number(instant.relative_humidity) : null,
-      precipitation: Number.isFinite(Number(currentRain)) ? Number(currentRain) : 0,
+      precipitation: Number.isFinite(currentRainValue) ? currentRainValue : null,
       weather_code: metSymbolToWmo(currentSymbol),
-      wind_speed_10m: Number.isFinite(Number(instant.wind_speed)) ? Number(instant.wind_speed) : null
+      wind_speed_10m: Number.isFinite(Number(instant.wind_speed)) ? Number(instant.wind_speed) * 3.6 : null
     },
     daily: {
       time: dailyRows.map(row => row.time),
       weather_code: dailyRows.map(row => row.weather_code),
       temperature_2m_max: dailyRows.map(row => row.temperature_2m_max),
       temperature_2m_min: dailyRows.map(row => row.temperature_2m_min),
-      precipitation_sum: dailyRows.map(row => Number(row.precipitation_sum.toFixed(1))),
+      precipitation_sum: dailyRows.map(row => row.has_precipitation ? Number(row.precipitation_sum.toFixed(1)) : null),
       precipitation_probability_max: dailyRows.map(() => null),
       wind_speed_10m_max: dailyRows.map(row => row.wind_speed_10m_max)
     },
-    timezone: "UTC",
+    timezone,
     utc_offset_seconds: 0,
     source: "MET Norway"
   };
+}
+
+function countryTimezone(code, longitude) {
+  const value = String(code || "").toUpperCase();
+  if (["UG", "KE", "TZ", "SO", "ET", "DJ", "ER"].includes(value)) return "Africa/Nairobi";
+  if (value === "RW" || value === "BI" || value === "SS" || value === "SD") return "Africa/Kigali";
+  if (value === "CD") return Number(longitude) >= 24 ? "Africa/Lubumbashi" : "Africa/Kinshasa";
+  return "UTC";
 }
 
 export default async function handler(req, res) {
@@ -139,23 +170,33 @@ export default async function handler(req, res) {
     if (type === "geocode") {
       const name = String(req.query?.name || "").trim().slice(0, 100);
       if (name.length < 2) return json(res, 400, { error: "Enter at least two characters for a location search." });
-      const params = new URLSearchParams({
-        name,
-        count: "10",
-        language: "en",
-        format: "json"
-      });
-      const data = await requestJson("https://geocoding-api.open-meteo.com/v1/search?" + params.toString());
-      const results = Array.isArray(data.results) ? data.results.slice(0, 10).map((place) => ({
-        name: place.name,
-        admin1: place.admin1 || null,
-        country: place.country || null,
-        country_code: place.country_code || null,
-        latitude: place.latitude,
-        longitude: place.longitude
-      })) : [];
+      const now = Date.now();
+      if (now - lastGeocodeRequestAt < 1100) {
+        res.setHeader("Retry-After", "1");
+        return json(res, 429, { error: "Please wait a moment before searching for another place." });
+      }
+      lastGeocodeRequestAt = now;
+      const params = new URLSearchParams({ q: name, format: "jsonv2", addressdetails: "1", limit: "10" });
+      const countryCode = String(req.query?.countrycode || "").toLowerCase();
+      if (/^[a-z]{2}$/.test(countryCode)) params.set("countrycodes", countryCode);
+      const data = await requestJson(
+        "https://nominatim.openstreetmap.org/search?" + params.toString(),
+        9000,
+        { "User-Agent": "FARMCAST-EA/1.0 (+https://farmcastea.com; contact: info@farmcastea.com)" }
+      );
+      const results = Array.isArray(data) ? data.slice(0, 10).map(place => {
+        const address = place.address || {};
+        return {
+          name: place.name || address.city || address.town || address.village || address.hamlet || String(place.display_name || "").split(",")[0],
+          admin1: address.state || address.county || null,
+          country: address.country || null,
+          country_code: String(address.country_code || "").toUpperCase() || null,
+          latitude: Number(place.lat),
+          longitude: Number(place.lon)
+        };
+      }).filter(place => Number.isFinite(place.latitude) && Number.isFinite(place.longitude)) : [];
       res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
-      return json(res, 200, { results });
+      return json(res, 200, { results, source: "OpenStreetMap Nominatim" });
     }
 
     if (type === "forecast") {
@@ -164,52 +205,29 @@ export default async function handler(req, res) {
       if (latitude === null || longitude === null || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
         return json(res, 400, { error: "Enter valid coordinates." });
       }
-
-      // MET Norway updates forecasts for locations outside the Nordic region
-      // every six hours. Cache each location for three hours to avoid needless
-      // repeat requests and to respect the provider's traffic guidance.
-      const forecast = await metNorwayForecast(latitude, longitude);
+      const timezone = String(req.query?.timezone || "UTC").slice(0, 64);
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: timezone });
+      } catch {
+        return json(res, 400, { error: "Enter a valid time zone." });
+      }
+      const forecast = await metNorwayForecast(latitude, longitude, timezone);
       res.setHeader("Cache-Control", "public, s-maxage=10800, stale-while-revalidate=21600");
       return json(res, 200, forecast);
     }
 
     return json(res, 400, { error: "Unsupported weather request." });
   } catch (error) {
-    const timedOut = error && error.name === "AbortError";
-    const upstreamStatus = error?.upstreamStatus || null;
-    const shouldFallback = type === "forecast"
-      && (timedOut || upstreamStatus === 429 || upstreamStatus === null || upstreamStatus >= 500);
-    if (shouldFallback) {
-      try {
-        const latitude = numberParam(req.query?.latitude);
-        const longitude = numberParam(req.query?.longitude);
-        const fallback = await metNorwayForecast(latitude, longitude);
-        res.setHeader("Cache-Control", "public, s-maxage=10800, stale-while-revalidate=21600");
-        console.warn("FARMCAST weather served by backup provider", {
-          primaryProvider: "Open-Meteo",
-          primaryStatus: upstreamStatus,
-          backupProvider: "MET Norway"
-        });
-        return json(res, 200, fallback);
-      } catch (fallbackError) {
-        console.error("FARMCAST weather providers unavailable", {
-          primaryStatus: upstreamStatus,
-          primaryError: String(error?.message || "Unknown error").slice(0, 140),
-          backupStatus: fallbackError?.upstreamStatus || null,
-          backupError: String(fallbackError?.message || "Unknown error").slice(0, 140)
-        });
-      }
-    } else {
-      console.error("FARMCAST weather gateway unavailable", {
-        timedOut, errorName: error?.name || "Error",
-        errorMessage: String(error?.message || "Unknown error").slice(0, 180),
-        upstreamStatus
-      });
-    }
+    console.error("FARMCAST EA weather gateway unavailable", {
+      type,
+      errorName: error?.name || "Error",
+      errorMessage: String(error?.message || "Unknown error").slice(0, 160),
+      upstreamStatus: error?.upstreamStatus || null
+    });
     res.setHeader("Cache-Control", "no-store");
-    return json(res, 503, {
+    return json(res, error?.upstreamStatus === 429 ? 429 : 503, {
       error: type === "geocode"
-        ? "Location search is temporarily unavailable. Please try again."
+        ? "Place search is temporarily unavailable. You can enter coordinates or use your device location."
         : "The local forecast is temporarily unavailable. Please try again."
     });
   }
