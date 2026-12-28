@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 
 type Farm = { id: string; farm_name: string | null };
 type Crop = { id: string; farm_id: string; crop_name: string; variety: string | null };
@@ -42,7 +42,7 @@ export default function AssistantScanner({ farms, crops, preferredLanguage }: { 
   }, [image]);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages, busy]);
 
-  function chooseImage(event: React.ChangeEvent<HTMLInputElement>) {
+  function chooseImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] || null;
     if (!file) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { setError('Choose a JPG, PNG or WebP photo.'); event.target.value = ''; return; }
@@ -50,7 +50,7 @@ export default function AssistantScanner({ farms, crops, preferredLanguage }: { 
     setError(''); setImage(file);
   }
 
-  async function sendMessage(event: React.FormEvent<HTMLFormElement>) {
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
     const prompt = question.trim() || (image ? 'Please examine this crop photo. Describe the visible symptoms, possible causes and safe next steps. Be clear about uncertainty.' : '');
