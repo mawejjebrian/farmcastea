@@ -67,7 +67,7 @@ export default function AssistantScanner({ farms, crops, preferredLanguage }: { 
       const response = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store' });
       const data = await response.json();
       if (!response.ok || typeof data.answer !== 'string') throw new Error(data.error || 'The crop assistant is temporarily unavailable.');
-      setMessages([...nextMessages, { role: 'model', content: data.answer }].slice(-12));
+      setMessages([...nextMessages, { role: 'model' as const, content: data.answer }].slice(-12));
       setImage(null);
       const input = document.getElementById('crop-photo-input') as HTMLInputElement | null;
       if (input) input.value = '';
