@@ -142,6 +142,81 @@ function trackFarmcastEvent(eventName){
  const payload={event_name:eventName,page_path:(location.pathname||"/regional/").slice(0,200),session_id:farmcastAnalyticsSession,user_id:farmcastCurrentUser?.id||null,referrer_host:referrerHost,device_type:deviceType};
  FARMCAST_DB.from("analytics_events").insert(payload).then(({error})=>{if(error)console.debug("FARMCAST analytics event was not recorded",error.message);});
 }
+
+// GA4 interaction coverage. Never collect field values, passwords, messages,
+// email addresses, phone numbers, or private farmer records.
+function farmcastGA(eventName,params={}){
+ if(typeof window.gtag!=="function")return;
+ try{window.gtag("event",eventName,{page_path:location.pathname,...params});}catch(_){}
+}
+const farmcastTrackedForms=new WeakSet();
+let farmcastLastAuthAction="login";
+const farmcastControlFeatures={
+ findPlace:"location_search",loadWeather:"weather",useMyLocation:"weather",
+ signupButton:"account_registration",loginButton:"account_login",
+ forgotPasswordButton:"password_recovery",resendConfirmationButton:"email_confirmation",
+ signOutButton:"account",updatePasswordButton:"account_security",
+ saveFarmButton:"farm_management",saveFieldRecordButton:"field_observation",
+ saveJourneyCropButton:"crop_management",saveCalendarReminder:"crop_calendar",
+ calendarShowAll:"crop_calendar",calendarPrev:"crop_calendar",calendarNext:"crop_calendar",calendarToday:"crop_calendar",
+ farmerRegisterButton:"farmer_registration",newAssistantChat:"farmcast_ai",
+ assistantCameraButton:"farmcast_ai",assistantGalleryButton:"farmcast_ai",
+ assistantVoiceButton:"farmcast_ai",assistantRemoveImage:"farmcast_ai",
+ sendAssistant:"farmcast_ai",saveObservation:"field_observation",
+ exportObservations:"field_observation"
+};
+document.addEventListener("click",event=>{
+ const el=event.target?.closest?.("a,button,[role='button']");
+ if(!el)return;
+ const id=(el.id||"").slice(0,80);
+ const feature=farmcastControlFeatures[id]||(
+  el.closest("#weatherSection,.weather")?"weather":
+  el.closest(".crop-journey-panel,.crop-journey-card")?"crop_management":
+  el.closest(".crop-calendar")?"crop_calendar":
+  el.closest(".assistant-layout,.chat-main")?"farmcast_ai":
+  el.closest("#farmerRegistration")?"farmer_registration":
+  el.closest("#observationForm")?"field_observation":"general_navigation");
+ const isLink=el.tagName==="A";
+ let destination="";
+ if(isLink){try{const u=new URL(el.href,location.href);if(u.origin===location.origin)destination=u.pathname.slice(0,160);}catch(_){}}
+ const action=isLink?"link_click":"button_click";
+ farmcastGA("ui_interaction",{action,feature,element_id:id||"unidentified",destination_path:destination||undefined});
+ if(id==="signupButton")farmcastLastAuthAction="signup";
+ if(id==="loginButton")farmcastLastAuthAction="login";
+ if(id==="forgotPasswordButton")farmcastLastAuthAction="password_recovery";
+ if(el.hasAttribute("data-prompt"))farmcastGA("ai_prompt_suggestion_selected",{feature:"farmcast_ai"});
+},true);
+document.addEventListener("focusin",event=>{
+ const form=event.target?.closest?.("form");
+ if(!form||farmcastTrackedForms.has(form))return;
+ farmcastTrackedForms.add(form);
+ const id=(form.id||"unknown_form").slice(0,80);
+ farmcastGA("form_start",{form_id:id,form_type:id==="accountSignup"?"registration":id==="accountLogin"?"login":"platform"});
+},true);
+document.addEventListener("submit",event=>{
+ const form=event.target;
+ if(!(form instanceof HTMLFormElement))return;
+ const id=(form.id||"unknown_form").slice(0,80);
+ if(id==="accountSignup")farmcastLastAuthAction="signup";
+ if(id==="accountLogin")farmcastLastAuthAction="login";
+ farmcastGA(id==="accountSignup"?"sign_up_attempt":id==="accountLogin"?"login_attempt":"form_submit",{form_id:id});
+},true);
+if(FARMCAST_DB?.auth?.onAuthStateChange){
+ FARMCAST_DB.auth.onAuthStateChange((event)=>{
+  if(event==="SIGNED_IN")farmcastGA(farmcastLastAuthAction==="signup"?"sign_up":"login",{method:"email"});
+  else if(event==="SIGNED_OUT")farmcastGA("logout");
+  else if(event==="PASSWORD_RECOVERY")farmcastGA("password_recovery_completed");
+ });
+}
+const farmcastAuthStatusNode=document.getElementById("farmcast-auth-status");
+if(farmcastAuthStatusNode&&typeof MutationObserver!=="undefined"){
+ new MutationObserver(()=>{
+  const message=(farmcastAuthStatusNode.textContent||"").toLowerCase();
+  if(/invalid|error|failed|failure|expired|not confirmed|unable|could not/.test(message)){
+   farmcastGA("authentication_error",{auth_action:farmcastLastAuthAction});
+  }
+ }).observe(farmcastAuthStatusNode,{childList:true,subtree:true,characterData:true});
+}
 const farmcastAuthGate=document.getElementById("farmcast-auth-gate");
 const farmcastAuthSlot=document.getElementById("farmcast-auth-slot");
 const farmcastAuthArea=document.getElementById("accountAuthArea");
