@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
 type FarmLocation = { id: string; farm_name: string | null; latitude: number | null; longitude: number | null };
 type Place = { name: string; admin1: string | null; country: string | null; latitude: number; longitude: number };
@@ -39,7 +39,7 @@ export default function WeatherStation({ farms, defaultFarm }: { farms: FarmLoca
     if (defaultFarm?.latitude !== null && defaultFarm?.latitude !== undefined && defaultFarm?.longitude !== null && defaultFarm?.longitude !== undefined) void loadForecast(defaultFarm.latitude, defaultFarm.longitude, defaultFarm.farm_name || 'Your farm');
   }, [defaultFarm?.latitude, defaultFarm?.longitude, defaultFarm?.farm_name, loadForecast]);
 
-  async function searchPlaces(event: React.FormEvent<HTMLFormElement>) {
+  async function searchPlaces(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (query.trim().length < 2) { setError('Enter at least two characters for a place search.'); return; }
     setSearching(true); setError(''); setPlaces([]);
     try {
