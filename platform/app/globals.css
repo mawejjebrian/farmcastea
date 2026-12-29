@@ -730,3 +730,10 @@ html[data-theme="light"] .bottom-nav-link{color:#4d655b}
 html[data-theme="light"] .bottom-nav-link.active{background:#e2f3e9;color:#145b40}
 html[data-theme="light"] .journey-current-stage,html[data-theme="light"] .journey-harvest{background:#f0f7f2;border-color:#d1e2d7}
 html[data-theme="light"] .journey-card h2,html[data-theme="light"] .feature-page-intro h1{color:#142b24}
+
+
+/* Calendar destructive action: visually distinct, but still clearly secondary. */
+.calendar-delete-form{margin-top:8px}
+.calendar-delete-form button{min-height:36px;padding:7px 10px;border:1px solid rgba(226,112,112,.38);border-radius:8px;background:rgba(166,52,52,.12);color:#f0aaaa;font:750 9px 'DM Sans',sans-serif;cursor:pointer}
+.calendar-delete-form button:disabled{opacity:.55;cursor:wait}
+.workspace[data-theme="light"] .calendar-delete-form button{border-color:rgba(165,48,48,.28);background:rgba(190,55,55,.07);color:#9f3030}
