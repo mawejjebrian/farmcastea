@@ -1,4 +1,5 @@
 import './field-console.css';
+import './command-centre.css';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
