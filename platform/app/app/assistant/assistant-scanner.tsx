@@ -56,7 +56,7 @@ export default function AssistantScanner({ farms, crops, preferredLanguage }: { 
     const prompt = question.trim() || (image ? 'Please examine this crop photo. Describe the visible symptoms, possible causes and safe next steps. Be clear about uncertainty.' : '');
     if (!prompt) { setError('Write a question or attach a crop photo first.'); return; }
     if (prompt.length > 1500) { setError('Please keep your question under 1,500 characters.'); return; }
-    const nextMessages: Message[] = [...messages, { role: 'user', content: prompt }].slice(-12);
+    const nextMessages: Message[] = [...messages, { role: 'user' as const, content: prompt }].slice(-12);
     setMessages(nextMessages); setQuestion(''); setError(''); setBusy(true);
     try {
       const payload: Record<string, unknown> = {
