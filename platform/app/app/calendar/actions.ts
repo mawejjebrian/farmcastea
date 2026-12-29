@@ -6,7 +6,7 @@ export type CalendarActionState = { error?: string; success?: string };
 const value = (entry: FormDataEntryValue | null) => typeof entry === 'string' ? entry.trim() : '';
 const categories = ['Planting', 'Irrigation', 'Fertiliser application', 'Pest and disease monitoring', 'Weeding', 'Crop inspection', 'Harvest planning', 'Other'];
 function validDate(date: string) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const [y, m, d] = date.split('-').map(Number); const parsed = new Date(Date.UTC(y, m - 1, d));
   return parsed.getUTCFullYear() === y && parsed.getUTCMonth() === m - 1 && parsed.getUTCDate() === d;
 }
@@ -61,4 +61,16 @@ export async function setCalendarEventStatusAction(_state: CalendarActionState, 
   if (error) return { error: 'The activity status could not be changed. Please try again.' };
   revalidatePath('/app/calendar'); revalidatePath('/app');
   return { success: status === 'completed' ? 'Activity marked complete.' : status === 'skipped' ? 'Activity marked as skipped.' : 'Activity reopened.' };
+}
+
+
+export async function deleteCalendarEventAction(_state: CalendarActionState, formData: FormData): Promise<CalendarActionState> {
+  const { supabase, user } = await getUserAndClient();
+  if (!user) return { error: 'Your session has expired. Please sign in again.' };
+  const eventId = value(formData.get('event_id'));
+  if (!eventId) return { error: 'Choose an activity to delete.' };
+  const { error } = await supabase.from('crop_calendar_events').delete().eq('id', eventId).eq('owner_id', user.id);
+  if (error) return { error: 'The activity could not be deleted. Please try again.' };
+  revalidatePath('/app/calendar'); revalidatePath('/app');
+  return { success: 'Activity deleted.' };
 }
