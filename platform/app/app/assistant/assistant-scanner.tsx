@@ -98,6 +98,7 @@ export default function AssistantScanner({ farms, crops, preferredLanguage }: { 
         {preview && <div className="assistant-image-preview"><img src={preview} alt="Selected crop for analysis"/><div><strong>Photo ready for analysis</strong><small>The assistant will examine this image when you send your message.</small></div><button type="button" onClick={() => setImage(null)} aria-label="Remove photo">×</button></div>}
         <textarea value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={1500} rows={3} placeholder="Describe what you see or ask a farming question…" disabled={busy}/>
         {error && <p className="form-feedback error" role="alert">{error}</p>}
+        <p className="assistant-photo-privacy">When you send a crop photo, it is shared with our AI service for analysis. Avoid including faces or personal information.</p>
         <div className="assistant-composer-actions"><label className="assistant-upload-button" htmlFor="crop-photo-input">＋ Add crop photo</label><input id="crop-photo-input" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={chooseImage}/><span>{question.length}/1,500</span><button type="submit" disabled={busy || (!question.trim() && !image)}>{busy ? 'Analysing…' : 'Send to assistant'} <b>→</b></button></div>
       </form>
     </section>
