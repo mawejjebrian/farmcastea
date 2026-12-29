@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import { saveHomeLanguage } from './home-actions';
 
 type Language = 'en' | 'lg' | 'sw';
@@ -36,7 +36,7 @@ type SpeechWindow = Window & {
 
 const copy = {
   en: {
-    greeting: 'Hello', subtitle: 'Your farm, weather and advice in one place.',
+    greeting: 'Hello', subtitle: 'Your farm, weather and advice in one place.', tools: 'Farm tools',
     weather: 'Weather', ask: 'Ask', photo: 'Photo', farm: 'My farm', report: 'Report', alerts: 'Alerts',
     weatherTitle: 'Weather near your farm', loading: 'Checking the latest forecast…',
     noLocation: 'Add your farm location to see local weather.', openWeather: 'Open weather',
@@ -53,7 +53,7 @@ const copy = {
     weatherConditions: ['Clear sky','Mainly clear','Partly cloudy','Overcast','Fog','Drizzle','Rain','Snow','Rain showers','Thunderstorm','Conditions unavailable'],
   },
   lg: {
-    greeting: 'Nkulamusizza', subtitle: 'Eby’omu nnimiro yo, obudde n’amagezi mu kifo kimu.',
+    greeting: 'Nkulamusizza', subtitle: 'Eby’omu nnimiro yo, obudde n’amagezi mu kifo kimu.', tools: 'Ebikozesebwa mu nnimiro',
     weather: 'Obudde', ask: 'Buuza', photo: 'Ekifaananyi', farm: 'Nnimiro yange', report: 'Waayo alipoota', alerts: 'Obulabula',
     weatherTitle: 'Obudde okumpi n’ennimiro yo', loading: 'Kebera obudde obupya…',
     noLocation: 'Yongerako ekifo ky’ennimiro yo okulaba obudde.', openWeather: 'Laba obudde',
@@ -70,7 +70,7 @@ const copy = {
     weatherConditions: ['Enjuba','Enjuba n’ebire','Ebirere ebitono','Ebirere','Ekifu','Enkuba entono','Enkuba','Omuzira','Enkuba ey’ekiseera','Kiyaga','Embeera tezimanyiddwa'],
   },
   sw: {
-    greeting: 'Habari', subtitle: 'Shamba lako, hali ya hewa na ushauri sehemu moja.',
+    greeting: 'Habari', subtitle: 'Shamba lako, hali ya hewa na ushauri sehemu moja.', tools: 'Zana za shamba',
     weather: 'Hali ya hewa', ask: 'Uliza', photo: 'Picha', farm: 'Shamba langu', report: 'Ripoti', alerts: 'Tahadhari',
     weatherTitle: 'Hali ya hewa karibu na shamba lako', loading: 'Inaangalia utabiri wa hivi karibuni…',
     noLocation: 'Ongeza eneo la shamba lako ili kuona hali ya hewa.', openWeather: 'Fungua hali ya hewa',
@@ -203,7 +203,7 @@ export default function HomeDashboard({
     try { recognition.start(); } catch { setListening(false); setVoiceError(t.voiceError); }
   }
 
-  async function askQuestion(event: React.FormEvent<HTMLFormElement>) {
+  async function askQuestion(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = question.trim();
     if (!text || asking) return;
@@ -256,7 +256,7 @@ export default function HomeDashboard({
     </section>
 
     <section className="home-tools" aria-label="Farm tools">
-      <div className="home-section-title"><h2>{t.subtitle}</h2><span>{cropCount} {language === 'en' ? 'crops' : language === 'sw' ? 'mazao' : 'ebirime'}</span></div>
+      <div className="home-section-title"><h2>{t.tools}</h2><span>{cropCount} {language === 'en' ? 'crops' : language === 'sw' ? 'mazao' : 'ebirime'}</span></div>
       <div className="home-tile-grid">
         {tiles.map((tile) => <Link href={tile.href} className="home-tool-tile" key={tile.key}>
           <span className="home-tool-icon"><Icon name={tile.icon}/></span><strong>{tile.label}</strong>
