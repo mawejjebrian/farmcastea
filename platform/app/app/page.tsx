@@ -31,9 +31,24 @@ export default async function FarmerWorkspacePage() {
   ];
   return <div className="dashboard-content command-centre">
     <div className="dashboard-topline"><span>FARMCAST EA <span aria-hidden="true">/</span> YOUR FARM SPACE</span><span className="role-chip">{(profile?.role || 'farmer').replace(/_/g, ' ')}</span></div>
-    <section className="command-welcome">
-      <div><span className="eyebrow dark"><i className="signal-dot" /> CLIMATE INTELLIGENCE FOR EAST AFRICAN AGRICULTURE</span><h1>Good day, {displayName}</h1><p>Your farm overview, field plans and crop records in one place.</p></div>
-      <div className="command-welcome-actions"><Link href="/app/farms">My farms ↗</Link><Link href="/app/account">Account ↗</Link></div>
+    <section className="command-welcome command-welcome-orbital">
+      <div className="command-welcome-copy">
+        <span className="eyebrow dark"><i className="signal-dot" /> CLIMATE INTELLIGENCE FOR EAST AFRICAN AGRICULTURE</span>
+        <h1>Good day, {displayName}</h1>
+        <p>Your farm overview, field plans and crop records in one place. Make informed decisions with the information recorded in your workspace.</p>
+        <div className="command-welcome-actions"><Link href="/app/farms">My farms <span aria-hidden="true">↗</span></Link><Link href="/app/account">Account <span aria-hidden="true">↗</span></Link></div>
+      </div>
+      <aside className="command-orbit-panel" aria-label="FARMCAST EA regional platform status">
+        <div className="orbit-panel-top"><span>REGIONAL INTELLIGENCE NETWORK</span><span className="orbit-status"><i /> SYSTEM READY</span></div>
+        <div className="orbit-visual" aria-hidden="true">
+          <div className="orbit-ring orbit-ring-outer" /><div className="orbit-ring orbit-ring-middle" /><div className="orbit-ring orbit-ring-inner" />
+          <div className="orbit-sweep" /><div className="orbit-core"><span>F</span><small>EA</small></div>
+          <i className="orbit-node orbit-node-one" /><i className="orbit-node orbit-node-two" /><i className="orbit-node orbit-node-three" />
+          <span className="orbit-cross orbit-cross-one">+</span><span className="orbit-cross orbit-cross-two">+</span>
+        </div>
+        <div className="orbit-panel-bottom"><div><strong>12</strong><span>COUNTRY FRAMEWORK</span></div><i /><div><strong>01</strong><span>LIVE WORKSPACE</span></div></div>
+        <p className="orbit-panel-note">Uganda workspace active · Regional expansion in preparation</p>
+      </aside>
     </section>
 
     <section className="command-section attention-section" aria-labelledby="attention-title">
