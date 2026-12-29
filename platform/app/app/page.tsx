@@ -1,46 +1,64 @@
-import { createSupabaseServerClient } from '@/lib/supabase/server';
 import Link from 'next/link';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getUgandaTodayISO } from '@/lib/crop-guides';
+
+export const dynamic = 'force-dynamic';
+const dateLabel = (value: string) => new Date(value + 'T12:00:00.000Z').toLocaleDateString('en-UG', { day: 'numeric', month: 'short' });
+const daysSince = (value: string, today: string) => Math.max(0, Math.floor((Date.parse(today + 'T00:00:00Z') - Date.parse(value + 'T00:00:00Z')) / 86400000));
 
 export default async function FarmerWorkspacePage() {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
-
-  const [{ data: profile }, { data: farmRows, count: farmCount }, { count: observationCount }] = await Promise.all([
-    supabase.from('profiles').select('display_name, role, preferred_language').eq('id', user.id).maybeSingle(),
-    supabase.from('farms').select('id', { count: 'exact' }).eq('owner_id', user.id),
-    supabase.from('field_observations').select('id', { count: 'exact', head: true }).eq('author_id', user.id),
+  const today = getUgandaTodayISO();
+  const [{ data: profile }, { data: farms, count: farmCount }, { count: plannedCount }, { data: upcoming }, { data: overdue }] = await Promise.all([
+    supabase.from('profiles').select('display_name, role').eq('id', user.id).maybeSingle(),
+    supabase.from('farms').select('id, farm_name, latitude, longitude, farm_crops(id, crop_name, planting_date)', { count: 'exact' }).eq('owner_id', user.id),
+    supabase.from('crop_calendar_events').select('id', { count: 'exact', head: true }).eq('owner_id', user.id).eq('status', 'planned').gte('event_date', today),
+    supabase.from('crop_calendar_events').select('id, title, event_date, farms(farm_name)').eq('owner_id', user.id).eq('status', 'planned').gte('event_date', today).order('event_date').limit(4),
+    supabase.from('crop_calendar_events').select('id, title, event_date, farms(farm_name)').eq('owner_id', user.id).eq('status', 'planned').lt('event_date', today).order('event_date').limit(3),
   ]);
-  const farmIds = (farmRows ?? []).map((farm) => farm.id);
-  const { count: cropCount } = farmIds.length
-    ? await supabase.from('farm_crops').select('id', { count: 'exact', head: true }).in('farm_id', farmIds)
-    : { count: 0 };
-
+  const allCrops = (farms ?? []).flatMap((farm) => (farm.farm_crops ?? []).map((crop) => ({ ...crop, farm_name: farm.farm_name || 'Your farm' })));
   const displayName = profile?.display_name || user.user_metadata?.display_name || user.email?.split('@')[0] || 'Farmer';
-  const role = profile?.role || 'farmer';
+  const locatedFarm = (farms ?? []).find((farm) => farm.latitude !== null && farm.longitude !== null);
+  const events = upcoming ?? [];
+  const pastDue = overdue ?? [];
+  const quickActions = [
+    { href: '/app/farms', icon: '＋', title: 'Add a crop', detail: 'Save a new crop record' },
+    { href: '/app/observations', icon: '⌖', title: 'Record field notes', detail: 'Save what you see' },
+    { href: '/app/calendar', icon: '▦', title: 'Plan farm work', detail: 'Add an activity' },
+    { href: '/app/assistant', icon: '✦', title: 'Ask the assistant', detail: 'Get crop guidance' },
+  ];
+  return <div className="dashboard-content command-centre">
+    <div className="dashboard-topline"><span>FARMCAST EA <span aria-hidden="true">/</span> YOUR FARM SPACE</span><span className="role-chip">{(profile?.role || 'farmer').replace(/_/g, ' ')}</span></div>
+    <section className="command-welcome">
+      <div><span className="eyebrow dark"><i className="signal-dot" /> CLIMATE INTELLIGENCE FOR EAST AFRICAN AGRICULTURE</span><h1>Good day, {displayName}</h1><p>Your farm overview, field plans and crop records in one place.</p></div>
+      <div className="command-welcome-actions"><Link href="/app/farms">My farms ↗</Link><Link href="/app/account">Account ↗</Link></div>
+    </section>
 
-  return <div className="dashboard-content">
-    <div className="dashboard-topline"><span>YOUR WORKSPACE <span aria-hidden="true">/</span> OVERVIEW</span><span className="role-chip">{role.replaceAll('_', ' ')}</span></div>
-    <section className="dashboard-welcome">
-      <div><span className="eyebrow dark">YOUR FARMER WORKSPACE</span><h1>Welcome back, {displayName}</h1><p>One place to organise your farms, track crops and build a clearer picture of conditions in the field.</p></div>
-      <div className="welcome-icon" aria-hidden="true">🌱</div>
+    <section className="command-section attention-section" aria-labelledby="attention-title">
+      <div className="command-section-heading"><div><span className="eyebrow dark">FIRST THINGS FIRST</span><h2 id="attention-title">Field attention</h2></div><span className="section-hint">Based on saved farm activities</span></div>
+      {pastDue.length ? <div className="attention-list">{pastDue.map((event) => <article className="attention-item" key={event.id}><span className="attention-mark">!</span><div><strong>{event.title}</strong><p>Planned for {dateLabel(event.event_date)} · Review whether this activity is still needed.</p></div><Link href="/app/calendar">Review</Link></article>)}</div> : <div className="attention-clear"><span aria-hidden="true">✓</span><div><strong>No overdue activities in your saved calendar</strong><p>FARMCAST EA does not currently have a connected live crop-alert feed. Keep recording field observations and check your crops regularly.</p></div></div>}
     </section>
-    <section className="stat-grid" aria-label="Your farm statistics">
-      <article><span>YOUR FARMS</span><strong>{farmCount ?? 0}</strong><small>Registered to your account</small></article>
-      <article><span>YOUR CROP RECORDS</span><strong>{cropCount ?? 0}</strong><small>Crops across your farms</small></article>
-      <article><span>FIELD OBSERVATIONS</span><strong>{observationCount ?? 0}</strong><small>Reports submitted by you</small></article>
+
+    <section className="command-section">
+      <div className="command-section-heading"><div><span className="eyebrow dark">LOCAL CONDITIONS</span><h2>Today’s weather</h2></div><Link href="/app/weather" className="section-link">Open weather station ↗</Link></div>
+      <div className="weather-command-panel"><div className="weather-command-icon" aria-hidden="true">◉</div><div className="weather-command-copy"><strong>{locatedFarm?.farm_name || 'Set your farm location'}</strong><p>{locatedFarm ? 'Weather is available in the weather station for this saved farm location.' : 'Add your farm location or search for your area to view local weather.'}</p><small>Live conditions are not shown on this overview until a current reading is loaded.</small></div><Link href="/app/weather" aria-label="Open weather station">View weather →</Link></div>
     </section>
-    <section className="dashboard-section">
-      <div className="section-title"><div><span className="eyebrow dark">GET STARTED</span><h2>Build your farm profile</h2></div><span className="record-count">{farmCount ?? 0} farms registered</span></div>
-      <div className="climate-link"><div><strong>Start with your farm details</strong><p>Add your land size, location and crops. These records will support more relevant climate guidance as the platform grows.</p></div><Link href="/app/farms">Manage my farms <span aria-hidden="true">→</span></Link></div>
+
+    <section className="command-section">
+      <div className="command-section-heading"><div><span className="eyebrow dark">YOUR FARM PLAN</span><h2>Next farm tasks</h2></div><Link href="/app/calendar" className="section-link">View calendar ↗</Link></div>
+      {events.length ? <div className="task-list">{events.map((event) => { const farm = Array.isArray(event.farms) ? event.farms[0] : event.farms; return <article className="task-item" key={event.id}><span className="task-date"><strong>{new Date(event.event_date + 'T12:00:00Z').getDate()}</strong><small>{new Date(event.event_date + 'T12:00:00Z').toLocaleDateString('en-UG', { month: 'short' })}</small></span><div><strong>{event.title}</strong><p>{farm?.farm_name || 'Your farm'}</p></div><span className="task-status">PLANNED</span></article>; })}</div> : <div className="command-empty"><span>▦</span><div><strong>No upcoming tasks saved</strong><p>Add planting, irrigation, crop-check or harvest-planning activities to your calendar.</p></div><Link href="/app/calendar">Add a task →</Link></div>}
     </section>
-    <section className="dashboard-section" id="observations">
-      <div className="section-title"><div><span className="eyebrow dark">FIELD INTELLIGENCE</span><h2>Field observations</h2></div><span className="record-count">REPORTING ACTIVE</span></div>
-      <div className="empty-state"><span aria-hidden="true">📝</span><strong>Record and review what is happening in your fields.</strong><p>Log crop conditions, pest and disease concerns, rainfall, soil conditions and weather impacts against your registered farms.</p><Link href="/app/observations">Open field observations <span aria-hidden="true">→</span></Link></div>
+
+    <section className="command-section">
+      <div className="command-section-heading"><div><span className="eyebrow dark">GROWING WITH YOUR RECORDS</span><h2>Crop progress</h2></div><Link href="/app/journey" className="section-link">Open Crop Journey ↗</Link></div>
+      {allCrops.length ? <div className="home-crop-grid">{allCrops.slice(0,4).map((crop) => <article className="home-crop-card" key={crop.id}><span className="crop-card-farm">{crop.farm_name}</span><strong>{crop.crop_name}</strong>{crop.planting_date ? <><span className="crop-days">{daysSince(crop.planting_date, today)} <small>days since planting</small></span><p>Track stages and supported harvest estimates in Crop Journey.</p></> : <><span className="crop-date-needed">Planting date needed</span><p>Add the planting date to begin day tracking.</p></>}<Link href="/app/journey">View crop journey →</Link></article>)}</div> : <div className="command-empty"><span>🌱</span><div><strong>Your crop records will appear here</strong><p>Add crops to a registered farm to start following their journey.</p></div><Link href="/app/farms">Open My Farms →</Link></div>}
     </section>
-    <section className="dashboard-section">
-      <div className="section-title"><div><span className="eyebrow dark">CLIMATE INTELLIGENCE</span><h2>Weather and guidance</h2></div><span className="coming-label">CONNECTED TOOL</span></div>
-      <div className="climate-link"><div><strong>Explore local weather conditions</strong><p>Select your location to view forecasts and weather-aware agricultural guidance.</p></div><a href="https://farmcastea.com/regional/#weather">Open weather tools ↗</a></div>
+
+    <section className="command-section quick-actions-section">
+      <div className="command-section-heading"><div><span className="eyebrow dark">READY WHEN YOU ARE</span><h2>Quick actions</h2></div><span className="section-hint">{farmCount ?? 0} registered farms · {allCrops.length} crop records · {plannedCount ?? 0} upcoming tasks</span></div>
+      <div className="quick-action-grid">{quickActions.map((action) => <Link href={action.href} className="quick-action" key={action.href}><span>{action.icon}</span><div><strong>{action.title}</strong><small>{action.detail}</small></div><b>↗</b></Link>)}</div>
     </section>
   </div>;
 }

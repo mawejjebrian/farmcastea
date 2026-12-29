@@ -30,7 +30,7 @@ export default async function FarmsPage() {
             </details>
           </article>)}</div>}
       </section>
-      <aside className="register-panel" id="register-farm"><NewFarmForm /><div className="privacy-note"><span>🔒</span><p><strong>Your farm data is private.</strong> Only your signed-in account can manage these records. Access is also enforced by database-level ownership policies.</p></div></aside>
+      <aside className="register-panel" id="register-farm"><NewFarmForm /><div className="privacy-note"><span>🔒</span><p><strong>Your farm data is private.</strong> Only your signed-in account can view and manage these records.</p></div></aside>
     </div>
   </div>;
 }
