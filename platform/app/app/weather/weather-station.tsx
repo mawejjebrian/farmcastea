@@ -8,6 +8,7 @@ type Forecast = {
   current: { time: string; temperature_2m: number | null; relative_humidity_2m: number | null; precipitation: number | null; weather_code: number | null; wind_speed_10m: number | null };
   daily: { time: string[]; weather_code: (number | null)[]; temperature_2m_max: (number | null)[]; temperature_2m_min: (number | null)[]; precipitation_sum: (number | null)[]; precipitation_probability_max: (number | null)[] };
   timezone: string;
+  source?: string;
 };
 const weatherInfo = (code: number | null) => {
   if (code === 0) return ['Clear sky', '☀️']; if (code === 1) return ['Mainly clear', '🌤️']; if (code === 2) return ['Partly cloudy', '⛅']; if (code === 3) return ['Overcast', '☁️'];
@@ -85,6 +86,7 @@ export default function WeatherStation({ farms, defaultFarm }: { farms: FarmLoca
       <section className="weather-forecast-panel"><div className="command-section-heading"><div><span className="eyebrow dark">LOOK AHEAD</span><h2>Seven-day forecast</h2></div><span className="section-hint">Daily estimates</span></div>
         <div className="weather-forecast-grid">{forecast.daily.time.map((date, index) => { const [label, symbol] = weatherInfo(forecast.daily.weather_code[index] ?? null); const rain = forecast.daily.precipitation_sum[index]; return <article className="weather-day" key={date}><span className="weather-day-name">{index === 0 ? 'Today' : dayName(date)}</span><span className="weather-day-icon" aria-hidden="true">{symbol}</span><span className="weather-day-condition">{label}</span><strong>{value(forecast.daily.temperature_2m_max[index], '°')} <i>/</i> {value(forecast.daily.temperature_2m_min[index], '°')}</strong><small>{rain === null ? 'Rainfall —' : `Rain ${value(rain, ' mm')}`}</small></article>; })}</div>
         <p className="weather-note">Forecasts are estimates and may change. Check field conditions before making time-sensitive decisions.</p>
+        <p className="weather-attribution">Forecast data: <a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a>. Location search: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>.</p>
       </section>
     </>}
     {!forecast && !loading && !error && <div className="weather-empty"><span className="empty-orbit">◉</span><strong>Your local weather station is ready.</strong><p>Select a farm with saved coordinates or search for the area where you grow your crops.</p></div>}
