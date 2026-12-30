@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useWorkspaceLanguage } from '../workspace-language';
 
 type FarmLocation = { id: string; farm_name: string | null; latitude: number | null; longitude: number | null };
 type Place = { name: string; admin1: string | null; country: string | null; latitude: number; longitude: number };
@@ -18,9 +19,11 @@ const weatherInfo = (code: number | null) => {
   return ['Conditions unavailable', '◌'];
 };
 const value = (number: number | null | undefined, unit = '') => number === null || number === undefined || !Number.isFinite(number) ? '—' : `${Math.round(number * 10) / 10}${unit}`;
-const dayName = (date: string) => new Intl.DateTimeFormat('en-UG', { weekday: 'short' }).format(new Date(date + 'T12:00:00'));
+const dayName = (date: string, locale: string) => new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(new Date(date + 'T12:00:00'));
 
 export default function WeatherStation({ farms, defaultFarm }: { farms: FarmLocation[]; defaultFarm: FarmLocation | null }) {
+  const { language } = useWorkspaceLanguage();
+  const locale = language === 'lg' ? 'lg-UG' : language === 'sw' ? 'sw-UG' : 'en-UG';
   const [query, setQuery] = useState(''); const [places, setPlaces] = useState<Place[]>([]); const [forecast, setForecast] = useState<Forecast | null>(null);
   const [locationLabel, setLocationLabel] = useState(defaultFarm?.farm_name || ''); const [loading, setLoading] = useState(false); const [searching, setSearching] = useState(false);
   const [error, setError] = useState(''); const [selectedFarmId, setSelectedFarmId] = useState(defaultFarm?.id || '');
@@ -81,10 +84,10 @@ export default function WeatherStation({ farms, defaultFarm }: { farms: FarmLoca
         <div className="weather-current-top"><div><span className="eyebrow dark">WEATHER INTELLIGENCE</span><h2>{locationLabel}</h2><p>Forecast-based conditions · Not a direct field sensor reading</p></div><span className="weather-current-symbol" aria-hidden="true">{icon}</span></div>
         <div className="weather-current-main"><strong>{value(current?.temperature_2m, '°C')}</strong><div><b>{condition}</b><span>Current conditions estimate</span></div></div>
         <div className="weather-metric-grid"><article><span>HUMIDITY</span><strong>{value(current?.relative_humidity_2m, '%')}</strong></article><article><span>WIND</span><strong>{value(current?.wind_speed_10m, ' km/h')}</strong></article><article><span>RECENT RAIN</span><strong>{value(current?.precipitation, ' mm')}</strong></article></div>
-        <p className="weather-timestamp">Updated for {current?.time ? new Date(current.time).toLocaleString('en-UG', { dateStyle: 'medium', timeStyle: 'short', timeZone: forecast.timezone }) : 'the selected location'}</p>
+        <p className="weather-timestamp">Updated for {current?.time ? new Date(current.time).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: forecast.timezone }) : 'the selected location'}</p>
       </section>
       <section className="weather-forecast-panel"><div className="command-section-heading"><div><span className="eyebrow dark">LOOK AHEAD</span><h2>Seven-day forecast</h2></div><span className="section-hint">Daily estimates</span></div>
-        <div className="weather-forecast-grid">{forecast.daily.time.map((date, index) => { const [label, symbol] = weatherInfo(forecast.daily.weather_code[index] ?? null); const rain = forecast.daily.precipitation_sum[index]; return <article className="weather-day" key={date}><span className="weather-day-name">{index === 0 ? 'Today' : dayName(date)}</span><span className="weather-day-icon" aria-hidden="true">{symbol}</span><span className="weather-day-condition">{label}</span><strong>{value(forecast.daily.temperature_2m_max[index], '°')} <i>/</i> {value(forecast.daily.temperature_2m_min[index], '°')}</strong><small>{rain === null ? 'Rainfall —' : `Rain ${value(rain, ' mm')}`}</small></article>; })}</div>
+        <div className="weather-forecast-grid">{forecast.daily.time.map((date, index) => { const [label, symbol] = weatherInfo(forecast.daily.weather_code[index] ?? null); const rain = forecast.daily.precipitation_sum[index]; return <article className="weather-day" key={date}><span className="weather-day-name">{index === 0 ? 'Today' : dayName(date, locale)}</span><span className="weather-day-icon" aria-hidden="true">{symbol}</span><span className="weather-day-condition">{label}</span><strong>{value(forecast.daily.temperature_2m_max[index], '°')} <i>/</i> {value(forecast.daily.temperature_2m_min[index], '°')}</strong><small>{rain === null ? 'Rainfall —' : `Rain ${value(rain, ' mm')}`}</small></article>; })}</div>
         <p className="weather-note">Forecasts are estimates and may change. Check field conditions before making time-sensitive decisions.</p>
         <p className="weather-attribution">Forecast data: <a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a>. Location search: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>.</p>
       </section>
