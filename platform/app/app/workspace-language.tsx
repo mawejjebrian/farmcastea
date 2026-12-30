@@ -31,6 +31,14 @@ Object.assign(labels.sw, {
   'Clear sky':'Anga safi','Mainly clear':'Anga karibu safi','Partly cloudy':'Mawingu kiasi','Overcast':'Mawingu mazito','Fog':'Ukungu','Drizzle':'Manyunyu','Rain':'Mvua','Wintry precipitation':'Mvua ya baridi','Rain showers':'Manyunyu ya mvua','Thunderstorm':'Mvua ya radi','Conditions unavailable':'Hali haipatikani','Weather information is temporarily unavailable.':'Taarifa za hali ya hewa hazipatikani kwa muda.','Enter at least two characters for a place search.':'Ingiza angalau herufi mbili kutafuta eneo.','Place search is temporarily unavailable.':'Utafutaji wa eneo haupatikani kwa muda.','No matching places found. Try a nearby town or use your device location.':'Hakuna maeneo yanayolingana yaliyopatikana. Jaribu mji wa karibu au tumia eneo la kifaa chako.','Location access is not available on this device.':'Ufikiaji wa eneo haupatikani kwenye kifaa hiki.','Location could not be accessed. You can search for your area instead.':'Eneo halikuweza kupatikana. Unaweza kutafuta eneo lako badala yake.','Your current location':'Eneo lako la sasa','This farm has no saved GPS coordinates. Search for its area below.':'Shamba hili halina viwianishi vya GPS vilivyohifadhiwa. Tafuta eneo lake hapa chini.','the selected location':'eneo lililochaguliwa','Forecast data:':'Data ya utabiri:','Location search:':'Utafutaji wa eneo:'
 });
 
+
+Object.assign(labels.lg, {
+  'Mark complete':'Kakasa nti guwedde','Skip':'Buuka','Edit activity':'Kyusa omulimu','Save changes':'Tereka enkyukakyuka','Deleting…':'Sazaamu…','Delete activity':'Sazaamu omulimu','Delete this farm activity? This cannot be undone.':'Osazaamu omulimu guno ogw’ennimiro? Kino tekisobola kuddamu kukyusibwa.','planned':'Gutegekeddwa','completed':'Guwedde','skipped':'Gubuukiddwa','AI-ASSISTED FIELD SUPPORT':'OBUYAMBI BW’ENNIMIRO OBWA AI','AI Crop Intelligence Scanner':'Ekyuma kya AI eky’okwekenneenya ebirime','Ask a farming question or share a clear crop photo to explore possible symptoms, causes and practical next steps.':'Buuza ekibuuzo ky’ebyobulimi oba oteekeko ekifaananyi ekirungi eky’ekirimibwa okunoonyereza ku bubonero, ensonga n’emitendera egisoboka.','Crop Journey':'Olugendo lw’Ebirime','Command centre':'Ekifo ekikulu','Workspace':'Ekifo ky’emirimu','FIELD INTELLIGENCE':'AMAGEZI G’ENNIMIRO','EAST AFRICA NETWORK':'OMUKUTU GWA BUVANJUBA BWA AFRIKA','FIELD SYSTEMS':'ENKOLA Z’ENNIMIRO'
+});
+Object.assign(labels.sw, {
+  'Mark complete':'Weka alama kuwa imekamilika','Skip':'Ruka','Edit activity':'Hariri shughuli','Save changes':'Hifadhi mabadiliko','Deleting…':'Inafuta…','Delete activity':'Futa shughuli','Delete this farm activity? This cannot be undone.':'Ufute shughuli hii ya shamba? Hili haliwezi kutenduliwa.','planned':'Imepangwa','completed':'Imekamilika','skipped':'Im kurukwa','AI-ASSISTED FIELD SUPPORT':'Msaada wa shamba unaosaidiwa na AI','AI Crop Intelligence Scanner':'Kichanganuzi cha akili ya mazao cha AI','Ask a farming question or share a clear crop photo to explore possible symptoms, causes and practical next steps.':'Uliza swali la kilimo au shiriki picha wazi ya zao ili kuchunguza dalili zinazowezekana, sababu na hatua za vitendo.','Crop Journey':'Safari ya Mazao','Command centre':'Kituo kikuu','Workspace':'Eneo la kazi','EAST AFRICA NETWORK':'MTANDAO WA AFRIKA MASHARIKI','FIELD SYSTEMS':'MIFUMO YA SHAMBA'
+});
+
 const dictionaries = {
   en: { overview: 'Overview', weather: 'Weather', journey: 'Crop journey', calendar: 'Farm calendar', assistant: 'AI assistant', farms: 'My farms', account: 'Account', navigate: 'NAVIGATE', personal: 'PERSONAL', signedIn: 'Signed in', signOut: 'Sign out', climate: 'Climate intelligence for your farm.' },
   lg: { overview: 'Okulambika', weather: 'Obudde', journey: 'Olugendo lw’ekirime', calendar: 'Kalenda y’ennimiro', assistant: 'Omuyambi wa AI', farms: 'Ennimiro zange', account: 'Akawunti', navigate: 'TAMBULA', personal: 'EBY’OMUNTU', signedIn: 'Oyingidde', signOut: 'Fuluma', climate: 'Amagezi ag’obudde ku nnimiro yo.' },
@@ -38,9 +46,12 @@ const dictionaries = {
 } as const;
 
 const originalText = new WeakMap<Text, string>();
+const lastTranslatedText = new WeakMap<Text, string>();
 const originalAttributes = new WeakMap<Element, Map<string, string>>();
 function translateTextNode(node: Text, language: WorkspaceLanguage) {
-  if (!originalText.has(node)) originalText.set(node, node.textContent || '');
+  const current = node.textContent || '';
+  const last = lastTranslatedText.get(node);
+  if (!originalText.has(node) || (last !== undefined && current !== last)) originalText.set(node, current);
   const source = originalText.get(node) || '';
   const trimmed = source.trim();
   if (!trimmed) return;
@@ -49,6 +60,7 @@ function translateTextNode(node: Text, language: WorkspaceLanguage) {
   const start = source.indexOf(trimmed);
   const next = source.slice(0, start) + replacement + source.slice(start + trimmed.length);
   if (node.textContent !== next) node.textContent = next;
+  lastTranslatedText.set(node, next);
 }
 function translateTree(root: ParentNode, language: WorkspaceLanguage) {
   const dictionary = language === 'en' ? {} : labels[language];
