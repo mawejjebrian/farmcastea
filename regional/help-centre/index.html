@@ -7,10 +7,11 @@
 <style>
 :root{--ink:#142a24;--muted:#62756e;--green:#176b50;--line:#dce7e1;--paper:#f5f8f5}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}.top{background:#123c32;color:#fff;padding:17px max(20px,calc((100% - 980px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:19px;font-weight:850;letter-spacing:.04em}.brand span{color:#a8d9b8}.top a{color:#e5f3ec;text-decoration:none;font-size:13px;font-weight:700}.wrap{max-width:760px;margin:42px auto;padding:0 18px 55px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.04em;margin:8px 0}.intro{color:var(--muted);margin:0 0 24px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 8px 30px #193d2b0a}.field{margin:0 0 15px}.field label{display:block;font-size:12px;font-weight:750;color:#50645c;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #d5e1da;border-radius:10px;background:#fff;padding:12px;color:var(--ink);font:inherit;outline-color:#459b76}.field textarea{min-height:145px;resize:vertical}.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:750;background:var(--green);color:#fff;cursor:pointer}.note{font-size:12px;color:var(--muted);margin:14px 0 0}.email{color:var(--green);font-weight:750}.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.fc-site-language select{min-height:40px;padding:8px 32px 8px 11px;border:1px solid #ffffff55;border-radius:9px;background:#0d3028;color:#fff;font:700 12px system-ui,sans-serif}.fc-site-language option{background:#fff;color:#142a24}.top{flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">FARMCAST <span>EA</span></div><a href="/regional/">← Back to platform</a></header>
+<header class="top"><div class="brand">FARMCAST <span>EA</span></div><label class="fc-site-language"><select id="fc-site-language" aria-label="Website language"><option value="en">English</option><option value="lg">Luganda</option><option value="sw">Kiswahili</option></select></label><a href="/regional/">← Back to platform</a></header>
 <main class="wrap">
 <div class="eyebrow">Support · FARMCAST EA</div>
 <h1>How can we help?</h1>
@@ -27,5 +28,6 @@
 </section>
 <div class="footer">FARMCAST EA · Climate intelligence for East African agriculture</div>
 </main>
+<script src="/regional/language.js" defer></script>
 </body>
 </html>
