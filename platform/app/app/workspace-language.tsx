@@ -35,8 +35,7 @@ function translateTextNode(node: Text, language: WorkspaceLanguage) {
   if (node.textContent !== next) node.textContent = next;
 }
 function translateTree(root: ParentNode, language: WorkspaceLanguage) {
-  if (language === 'en') return;
-  const dictionary = labels[language];
+  const dictionary = language === 'en' ? {} : labels[language];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
   while (walker.nextNode()) nodes.push(walker.currentNode as Text);
