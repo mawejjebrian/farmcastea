@@ -38,3 +38,19 @@ html[data-theme="light"] .orbit-panel-bottom strong{color:#174d3b}
 html[data-theme="light"] .orbit-panel-bottom>i{background:#397c652e}
 html[data-theme="light"] .orbit-ring{border-color:#368e7655}
 html[data-theme="light"] .orbit-core{box-shadow:0 0 25px #3ebc8c35}
+
+.workspace-language-switcher select {
+  min-height: 38px;
+  max-width: 124px;
+  border: 1px solid rgba(85, 122, 117, .35);
+  border-radius: 10px;
+  background: rgba(255,255,255,.82);
+  color: #173b35;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .workspace-language-switcher select { max-width: 104px; min-height: 36px; }
+}
