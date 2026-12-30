@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useWorkspaceLanguage } from './workspace-language';
 
 const items = [
   { href: '/app', label: 'Overview', icon: 'grid' },
@@ -25,7 +26,8 @@ function Glyph({ name }: { name: string }) {
 
 export default function WorkspaceNav() {
   const pathname = usePathname();
-  return <nav className="workspace-primary-nav" aria-label="Main farmer navigation">
+  const { t } = useWorkspaceLanguage();
+  return <nav className="workspace-primary-nav" aria-label={t('navigate')}>
     {items.map((item) => {
       const active = item.href === '/app' ? pathname === '/app' : pathname.startsWith(item.href);
       return <Link key={item.href} href={item.href} className={active ? 'workspace-nav-link active' : 'workspace-nav-link'} aria-label={item.label} title={item.label} aria-current={active ? 'page' : undefined}>
