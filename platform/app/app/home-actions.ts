@@ -1,5 +1,7 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
+
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function saveHomeLanguage(language: string): Promise<{ error?: string }> {
@@ -18,5 +20,7 @@ export async function saveHomeLanguage(language: string): Promise<{ error?: stri
   const result = profile
     ? await supabase.from('profiles').update({ preferred_language: language }).eq('id', user.id)
     : await supabase.from('profiles').insert({ id: user.id, role: 'farmer', preferred_language: language });
-  return result.error ? { error: 'Language could not be saved. Please try again.' } : {};
+  if (result.error) return { error: 'Language could not be saved. Please try again.' };
+  revalidatePath('/app');
+  return {};
 }
