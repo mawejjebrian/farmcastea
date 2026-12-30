@@ -142,12 +142,18 @@ export default function HomeDashboard({
   const t = copy[language];
 
   useEffect(() => {
+    const savedLanguage = window.localStorage.getItem('farmcast-preferred-language');
+    if (savedLanguage === 'en' || savedLanguage === 'lg' || savedLanguage === 'sw') {
+      setLanguage(savedLanguage);
+    } else if (preferredLanguage === 'en' || preferredLanguage === 'lg' || preferredLanguage === 'sw') {
+      window.localStorage.setItem('farmcast-preferred-language', preferredLanguage);
+    }
     const updateOnline = () => setOnline(navigator.onLine);
     updateOnline();
     window.addEventListener('online', updateOnline);
     window.addEventListener('offline', updateOnline);
     return () => { window.removeEventListener('online', updateOnline); window.removeEventListener('offline', updateOnline); };
-  }, []);
+  }, [preferredLanguage]);
 
   useEffect(() => {
     if (!location || location.latitude === null || location.longitude === null) return;
@@ -174,12 +180,12 @@ export default function HomeDashboard({
   }, [location?.latitude, location?.longitude, language]);
 
   function changeLanguage(next: Language) {
-    const previous = language;
     setLanguage(next);
+    try { window.localStorage.setItem('farmcast-preferred-language', next); } catch {}
     setLanguageMessage('');
     startSavingLanguage(async () => {
       const result = await saveHomeLanguage(next);
-      if (result.error) { setLanguage(previous); setLanguageMessage(copy[next].languageError); }
+      if (result.error) setLanguageMessage(copy[next].languageError);
       else setLanguageMessage(copy[next].languageSaved);
     });
   }
