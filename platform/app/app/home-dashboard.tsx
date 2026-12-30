@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import { saveHomeLanguage } from './home-actions';
+import { useWorkspaceLanguage } from './workspace-language';
 
 type Language = 'en' | 'lg' | 'sw';
 type FarmLocation = { farm_name: string | null; latitude: number | null; longitude: number | null };
@@ -126,6 +127,7 @@ export default function HomeDashboard({
   preferredLanguage: string;
   location: FarmLocation | null;
 }) {
+  const { setLanguage: setWorkspaceLanguage } = useWorkspaceLanguage();
   const [language, setLanguage] = useState<Language>(['en','lg','sw'].includes(preferredLanguage) ? preferredLanguage as Language : 'en');
   const [languageMessage, setLanguageMessage] = useState('');
   const [isSavingLanguage, startSavingLanguage] = useTransition();
@@ -181,7 +183,7 @@ export default function HomeDashboard({
 
   function changeLanguage(next: Language) {
     setLanguage(next);
-    try { window.localStorage.setItem('farmcast-preferred-language', next); } catch {}
+    setWorkspaceLanguage(next);
     setLanguageMessage('');
     startSavingLanguage(async () => {
       const result = await saveHomeLanguage(next);
