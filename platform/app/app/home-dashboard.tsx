@@ -234,7 +234,7 @@ export default function HomeDashboard({
 
   return <div className="dashboard-content home-dashboard">
     <header className="home-header">
-      <Link href="/app" className="home-brand" aria-label="FARMCAST EA home"><span className="home-brand-mark">F</span><span>FARMCAST <b>EA</b><small>CLIMATE FOR YOUR FARM</small></span></Link>
+      <Link href="/app" className="home-brand" aria-label="FARMCAST EA home"><span className="home-brand-mark">F</span><span>FARMCAST <b>EA</b><small>CLIMATE INTELLIGENCE FOR EAST AFRICAN AGRICULTURE</small></span></Link>
       <label className="home-language"><span className="sr-only">Choose language</span><select value={language} onChange={(event) => changeLanguage(event.target.value as Language)} disabled={isSavingLanguage}><option value="en">EN</option><option value="lg">LUG</option><option value="sw">SW</option></select></label>
     </header>
 
