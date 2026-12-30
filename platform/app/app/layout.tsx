@@ -7,6 +7,7 @@ import { signOut } from '@/app/auth/actions';
 import WorkspaceNav from './workspace-nav';
 import ThemeToggle from './theme-toggle';
 import { WorkspaceLanguageProvider } from './workspace-language';
+import WorkspaceLanguageSwitcher from './workspace-language-switcher';
 
 function RailIcon({ type }: { type: 'farms' | 'account' }) {
   return type === 'farms'
@@ -45,6 +46,7 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
           <strong>Climate intelligence for your farm.</strong>
         </div>
         <div className="workspace-topbar-actions">
+          <WorkspaceLanguageSwitcher />
           <span className="topbar-region"><i /> EAST AFRICA NETWORK</span>
           <ThemeToggle />
         </div>
