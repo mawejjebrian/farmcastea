@@ -21,24 +21,38 @@ const dictionaries = {
   sw: { overview: 'Muhtasari', weather: 'Hali ya hewa', journey: 'Safari ya zao', calendar: 'Kalenda ya shamba', assistant: 'Msaidizi wa AI', farms: 'Mashamba yangu', account: 'Akaunti', navigate: 'VINJARI', personal: 'BINAFSI', signedIn: 'Umeingia', signOut: 'Toka', climate: 'Taarifa za hali ya hewa kwa shamba lako.' },
 } as const;
 
+const originalText = new WeakMap<Text, string>();
+const originalAttributes = new WeakMap<Element, Map<string, string>>();
+function translateTextNode(node: Text, language: WorkspaceLanguage) {
+  if (!originalText.has(node)) originalText.set(node, node.textContent || '');
+  const source = originalText.get(node) || '';
+  const trimmed = source.trim();
+  if (!trimmed) return;
+  const replacement = language === 'en' ? trimmed : labels[language][trimmed];
+  if (!replacement) return;
+  const start = source.indexOf(trimmed);
+  const next = source.slice(0, start) + replacement + source.slice(start + trimmed.length);
+  if (node.textContent !== next) node.textContent = next;
+}
 function translateTree(root: ParentNode, language: WorkspaceLanguage) {
   if (language === 'en') return;
   const dictionary = labels[language];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
   while (walker.nextNode()) nodes.push(walker.currentNode as Text);
-  for (const node of nodes) {
-    const original = node.textContent || '';
-    const trimmed = original.trim();
-    if (!trimmed || !dictionary[trimmed]) continue;
-    const start = original.indexOf(trimmed);
-    node.textContent = original.slice(0, start) + dictionary[trimmed] + original.slice(start + trimmed.length);
-  }
+  for (const node of nodes) translateTextNode(node, language);
   if (root instanceof Element) {
     for (const element of [root, ...Array.from(root.querySelectorAll('*'))]) {
       for (const attr of ['placeholder', 'aria-label', 'title']) {
         const value = element.getAttribute(attr);
-        if (value && dictionary[value]) element.setAttribute(attr, dictionary[value]);
+        if (value) {
+          let originals = originalAttributes.get(element);
+          if (!originals) { originals = new Map<string, string>(); originalAttributes.set(element, originals); }
+          if (!originals.has(attr)) originals.set(attr, value);
+          const source = originals.get(attr) || value;
+          const replacement = language === 'en' ? source : dictionary[source];
+          if (replacement && value !== replacement) element.setAttribute(attr, replacement);
+        }
       }
     }
   }
@@ -67,16 +81,11 @@ export function WorkspaceLanguageProvider({ children }: { children: ReactNode })
     const observer = new MutationObserver((records) => {
       for (const record of records) {
         if (record.type === 'childList') record.addedNodes.forEach((node) => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const text = node.textContent || '';
-            const replacement = language === 'en' ? undefined : labels[language][text.trim()];
-            if (replacement) node.textContent = text.replace(text.trim(), replacement);
-          } else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node as Element, language);
+          if (node.nodeType === Node.TEXT_NODE) translateTextNode(node as Text, language);
+          else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node as Element, language);
         });
         else if (record.type === 'characterData' && record.target instanceof Text) {
-          const text = record.target.textContent || '';
-          const replacement = language === 'en' ? undefined : labels[language][text.trim()];
-          if (replacement) record.target.textContent = replacement;
+          translateTextNode(record.target, language);
         }
       }
     });
