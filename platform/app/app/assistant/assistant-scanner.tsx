@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useWorkspaceLanguage } from '../workspace-language';
 
 type Farm = { id: string; farm_name: string | null };
 type Crop = { id: string; farm_id: string; crop_name: string; variety: string | null };
@@ -21,6 +22,7 @@ function fileToBase64(file: File) {
 }
 
 export default function AssistantScanner({ farms, crops, preferredLanguage }: { farms: Farm[]; crops: Crop[]; preferredLanguage: string }) {
+  const { language: workspaceLanguage, setLanguage: setWorkspaceLanguage } = useWorkspaceLanguage();
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState('');
   const [image, setImage] = useState<File | null>(null);
@@ -35,6 +37,7 @@ export default function AssistantScanner({ farms, crops, preferredLanguage }: { 
   const selectedFarm = farms.find((farm) => farm.id === farmId);
   const selectedCrop = crops.find((crop) => crop.id === cropId);
 
+  useEffect(() => { setLanguage(workspaceLanguage); }, [workspaceLanguage]);
   useEffect(() => {
     if (!image) { setPreview(''); return; }
     const url = URL.createObjectURL(image); setPreview(url);
@@ -83,7 +86,7 @@ export default function AssistantScanner({ farms, crops, preferredLanguage }: { 
       <div className="assistant-context-grid">
         <label>Farm<select value={farmId} onChange={(event) => { setFarmId(event.target.value); setCropId(''); }}><option value="">General Uganda guidance</option>{farms.map((farm) => <option key={farm.id} value={farm.id}>{farm.farm_name || 'Unnamed farm'}</option>)}</select></label>
         <label>Crop<select value={cropId} onChange={(event) => setCropId(event.target.value)}><option value="">Choose a crop (optional)</option>{farmCrops.map((crop) => <option key={crop.id} value={crop.id}>{crop.crop_name}{crop.variety ? ' · ' + crop.variety : ''}</option>)}</select></label>
-        <label>Response language<select value={language} onChange={(event) => setLanguage(event.target.value)}><option value="en">English</option><option value="lg">Luganda</option><option value="sw">Kiswahili</option></select></label>
+        <label>Response language<select value={language} onChange={(event) => { const next = event.target.value as 'en' | 'lg' | 'sw'; setLanguage(next); setWorkspaceLanguage(next); }}><option value="en">English</option><option value="lg">Luganda</option><option value="sw">Kiswahili</option></select></label>
       </div>
     </section>
     <section className="assistant-chat-panel">
