@@ -840,3 +840,7 @@ html[data-theme="light"] .journey-card h2,html[data-theme="light"] .feature-page
 .auth-signin-first .auth-main-heading h2{margin-bottom:4px}
 .auth-signin-first .auth-main-heading p{margin-top:0}
 @media(max-width:760px){.auth-signin-first .auth-story{display:none}.auth-signin-first .auth-layout{display:block}.auth-signin-first .auth-main{width:min(100%,480px);margin:32px auto}.auth-signin-first .auth-header-link{display:none}}
+
+.auth-signin-first .auth-forms { grid-template-columns: minmax(0,1fr); }
+.auth-signin-first .auth-form-actions button { width:auto; flex:1 1 150px; }
+.auth-signin-first .auth-mode-switch { margin:18px 0 0; }
