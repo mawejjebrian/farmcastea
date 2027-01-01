@@ -1,4 +1,4 @@
-const CACHE="farmcast-regional-v6-api-bypass";
+const CACHE="farmcast-regional-v7-journey-install";
 const CORE=["/regional/","/regional/index.html","/regional/manifest.webmanifest"];
 
 self.addEventListener("install",event=>event.waitUntil(
