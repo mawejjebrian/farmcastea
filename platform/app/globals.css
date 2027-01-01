@@ -825,3 +825,18 @@ html[data-theme="light"] .journey-card h2,html[data-theme="light"] .feature-page
 @media(prefers-reduced-motion:reduce){
  .workspace-nav-link,.workspace .quick-action{transition:none}
 }
+
+/* Sign-in-first and recovery screens */
+.auth-mode-switch{margin:16px 0 0;text-align:center;color:#71847b;font-size:13px}
+.auth-mode-switch button,.auth-mode-switch a{border:0;background:none;padding:0;color:#176b50;font-weight:800;text-decoration:underline;cursor:pointer}
+.auth-form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.auth-form-actions a{color:#176b50;font-size:12px;font-weight:750;text-decoration:none}
+.auth-single{min-height:100vh;display:grid;place-items:center;padding:24px}
+.auth-single .auth-main{width:min(100%,460px);padding:30px;background:#fff;border:1px solid #dce7e1;border-radius:20px;box-shadow:0 20px 60px #102a1d18}
+.auth-single .auth-brand{display:flex;margin-bottom:28px;text-decoration:none}
+.auth-single .auth-form{display:grid;gap:14px}
+.auth-signin-first .auth-story{min-height:calc(100vh - 100px)}
+.auth-signin-first .auth-story-content{padding-top:28px}
+.auth-signin-first .auth-main-heading h2{margin-bottom:4px}
+.auth-signin-first .auth-main-heading p{margin-top:0}
+@media(max-width:760px){.auth-signin-first .auth-story{display:none}.auth-signin-first .auth-layout{display:block}.auth-signin-first .auth-main{width:min(100%,480px);margin:32px auto}.auth-signin-first .auth-header-link{display:none}}
