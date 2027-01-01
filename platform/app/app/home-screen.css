@@ -241,3 +241,12 @@
 .home-dashboard .home-weather-card,
 .home-dashboard .home-voice-card { display:none; }
 .home-dashboard .home-bottom-nav { margin-top:20px; }
+
+/* Visible, labelled icon launcher: override the earlier icon-only rail styling. */
+.home-dashboard .home-tile-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+.home-dashboard .home-tool-tile { min-height:116px; padding:13px 8px; gap:9px; }
+.home-dashboard .home-tool-icon { width:56px; height:56px; }
+.home-dashboard .home-tool-icon svg { width:32px; height:32px; }
+.home-dashboard .home-tool-tile strong { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; font-size:12px; line-height:1.2; text-align:center; }
+.home-dashboard .home-bottom-nav { display:none; }
+@media(max-width:760px) { .home-dashboard .home-tile-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } .home-dashboard .home-tool-tile { min-height:104px; } .home-dashboard .home-tool-icon { width:49px; height:49px; } }
