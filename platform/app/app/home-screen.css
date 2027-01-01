@@ -25,6 +25,7 @@
 .home-brand b { color:#b17b16; }
 .home-brand small { display:block; margin-top:4px; color:#60776c; font-size:8px; font-weight:800; letter-spacing:.12em; }
 .home-brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:#123c32; color:#fff; font-size:23px; box-shadow:0 4px 12px #123c3220; }
+.home-install-link { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 12px; border:1px solid #176b50; border-radius:11px; background:#176b50; color:#fff; font-size:12px; font-weight:850; white-space:nowrap; }
 .home-language select { min-width:72px; min-height:44px; padding:0 10px; border:1px solid #cbd9d0; border-radius:12px; background:#fff; color:#123c32; font-size:13px; font-weight:800; }
 .home-welcome { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 17px; }
 .home-eyebrow { color:#557568; font-size:12px; font-weight:800; letter-spacing:.03em; }
