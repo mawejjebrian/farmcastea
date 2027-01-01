@@ -96,6 +96,7 @@ function Icon({ name, size = 26 }: { name: string; size?: number }) {
     case 'ask': return <svg {...common}><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-6a7.5 7.5 0 1 1 17-3.5Z"/><path d="M9.5 9a2.5 2.5 0 1 1 4.4 1.6c-.9.9-1.9 1.1-1.9 2.4m0 3h.01"/></svg>;
     case 'photo': return <svg {...common}><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>;
     case 'farm': return <svg {...common}><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M9 10h.01M15 10h.01"/></svg>;
+    case 'journey': return <span aria-hidden="true" style={{ fontSize: size, lineHeight: 1 }}>⏳</span>;
     case 'report': return <svg {...common}><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h5M9 13h6m-6 4h6"/></svg>;
     case 'alerts': return <svg {...common}><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>;
     case 'home': return <svg {...common}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>;
@@ -237,6 +238,7 @@ export default function HomeDashboard({
     { key: 'ask', label: t.ask, href: '/app/assistant', icon: 'ask' },
     { key: 'photo', label: t.photo, href: '/app/assistant#crop-photo-input', icon: 'photo' },
     { key: 'farm', label: t.farm, href: '/app/farms', icon: 'farm' },
+    { key: 'journey', label: t.journey, href: '/app/journey', icon: 'journey' },
     { key: 'report', label: t.report, href: '/app/observations', icon: 'report' },
   ];
 
