@@ -9,10 +9,14 @@ export default function PwaRegister() {
   const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
+    const registerServiceWorker = () => {
+      if ('serviceWorker' in navigator) {
+        void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+      }
+    };
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => undefined);
-      });
+      if (document.readyState === 'complete') registerServiceWorker();
+      else window.addEventListener('load', registerServiceWorker, { once: true });
     }
     const onPrompt = (event: Event) => {
       event.preventDefault();
@@ -22,6 +26,7 @@ export default function PwaRegister() {
     window.addEventListener('beforeinstallprompt', onPrompt);
     window.addEventListener('appinstalled', onInstalled);
     return () => {
+      window.removeEventListener('load', registerServiceWorker);
       window.removeEventListener('beforeinstallprompt', onPrompt);
       window.removeEventListener('appinstalled', onInstalled);
     };
