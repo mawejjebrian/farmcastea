@@ -43,6 +43,31 @@ export async function signUp(formData: FormData) {
   redirect('/login?message=check-email');
 }
 
+export async function requestPasswordReset(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim().toLowerCase();
+  if (!email) redirect('/forgot-password?error=missing');
+  const supabase = await createSupabaseServerClient();
+  const siteOrigin = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : process.env.NEXT_PUBLIC_SITE_URL || 'https://app.farmcastea.com';
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: new URL('/auth/callback?next=/reset-password', siteOrigin).toString(),
+  });
+  if (error) redirect('/forgot-password?error=recovery');
+  redirect('/login?message=reset-sent');
+}
+
+export async function updatePassword(formData: FormData) {
+  const password = String(formData.get('password') ?? '');
+  if (password.length < 8) redirect('/reset-password?error=validation');
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/login?error=confirmation');
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) redirect('/reset-password?error=recovery');
+  redirect('/login?message=password-updated');
+}
+
 export async function signOut() {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
