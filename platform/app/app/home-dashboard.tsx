@@ -141,7 +141,6 @@ export default function HomeDashboard({
   const [voiceError, setVoiceError] = useState('');
   const [listening, setListening] = useState(false);
   const [asking, setAsking] = useState(false);
-  const [alertOpen, setAlertOpen] = useState(false);
   const t = copy[language];
 
   useEffect(() => {
@@ -234,12 +233,15 @@ export default function HomeDashboard({
   }
 
   const tiles = [
-    { key: 'weather', label: t.weather, href: '/app/weather', icon: 'weather' },
-    { key: 'ask', label: t.ask, href: '/app/assistant', icon: 'ask' },
-    { key: 'photo', label: t.photo, href: '/app/assistant#crop-photo-input', icon: 'photo' },
-    { key: 'farm', label: t.farm, href: '/app/farms', icon: 'farm' },
-    { key: 'journey', label: t.journey, href: '/app/journey', icon: 'sprout' },
-    { key: 'report', label: t.report, href: '/app/observations', icon: 'report' },
+    { key: 'farm', label: 'My Farms', href: '/app/farms', icon: 'farm' },
+    { key: 'crops', label: 'Crops', href: '/app/journey', icon: 'sprout' },
+    { key: 'weather', label: 'Weather', href: '/app/weather', icon: 'weather' },
+    { key: 'calendar', label: 'Calendar', href: '/app/calendar', icon: 'calendar' },
+    { key: 'assistant', label: 'AI Assistant', href: '/app/assistant', icon: 'ask' },
+    { key: 'report', label: 'Report', href: '/app/observations', icon: 'report' },
+    { key: 'alerts', label: 'Alerts', href: '/app/alerts', icon: 'alerts' },
+    { key: 'help', label: 'Help', href: '/app/help', icon: 'help' },
+    { key: 'account', label: 'Account', href: '/app/account', icon: 'me' },
   ];
 
   return <div className="dashboard-content home-dashboard">
@@ -301,7 +303,7 @@ export default function HomeDashboard({
       <Link href="/app" className="active" aria-current="page"><Icon name="home" size={22}/><span>{t.home}</span></Link>
       <Link href="/app/assistant"><Icon name="advice" size={22}/><span>{t.advice}</span></Link>
       <Link href="/app/account"><Icon name="me" size={22}/><span>{t.me}</span></Link>
-      <a href="https://farmcastea.com/regional/help-centre.html"><Icon name="help" size={22}/><span>{t.help}</span></a>
+      <Link href="/app/help"><Icon name="help" size={22}/><span>{t.help}</span></Link>
     </nav>
   </div>;
 }
