@@ -38,7 +38,7 @@ type SpeechWindow = Window & {
 const copy = {
   en: {
     greeting: 'Hello', subtitle: 'Your farm, weather and advice in one place.', tools: 'Farm tools',
-    weather: 'Weather', ask: 'Ask', photo: 'Photo', farm: 'My farm', journey: 'Crop Journey', report: 'Report', alerts: 'Alerts',
+    weather: 'Weather', ask: 'Ask', photo: 'Photo', farm: 'My farm', journey: 'Crop Journey', installApp: 'Install app', report: 'Report', alerts: 'Alerts',
     weatherTitle: 'Weather near your farm', loading: 'Checking the latest forecast…',
     noLocation: 'Add your farm location to see local weather.', openWeather: 'Open weather',
     offline: 'You are offline. Connect to the internet to refresh the forecast.',
@@ -55,7 +55,7 @@ const copy = {
   },
   lg: {
     greeting: 'Nkulamusizza', subtitle: 'Eby’omu nnimiro yo, obudde n’amagezi mu kifo kimu.', tools: 'Ebikozesebwa mu nnimiro',
-    weather: 'Obudde', ask: 'Buuza', photo: 'Ekifaananyi', farm: 'Nnimiro yange', journey: 'Olugendo lw’ekirime', report: 'Waayo alipoota', alerts: 'Obulabula',
+    weather: 'Obudde', ask: 'Buuza', photo: 'Ekifaananyi', farm: 'Nnimiro yange', journey: 'Olugendo lw’ekirime', installApp: 'Teeka app ku ssimu', report: 'Waayo alipoota', alerts: 'Obulabula',
     weatherTitle: 'Obudde okumpi n’ennimiro yo', loading: 'Kebera obudde obupya…',
     noLocation: 'Yongerako ekifo ky’ennimiro yo okulaba obudde.', openWeather: 'Laba obudde',
     offline: 'Toli ku yintaneeti. Yunga ku yintaneeti okufuna obudde obupya.',
@@ -72,7 +72,7 @@ const copy = {
   },
   sw: {
     greeting: 'Habari', subtitle: 'Shamba lako, hali ya hewa na ushauri sehemu moja.', tools: 'Zana za shamba',
-    weather: 'Hali ya hewa', ask: 'Uliza', photo: 'Picha', farm: 'Shamba langu', journey: 'Safari ya zao', report: 'Ripoti', alerts: 'Tahadhari',
+    weather: 'Hali ya hewa', ask: 'Uliza', photo: 'Picha', farm: 'Shamba langu', journey: 'Safari ya zao', installApp: 'Sakinisha programu', report: 'Ripoti', alerts: 'Tahadhari',
     weatherTitle: 'Hali ya hewa karibu na shamba lako', loading: 'Inaangalia utabiri wa hivi karibuni…',
     noLocation: 'Ongeza eneo la shamba lako ili kuona hali ya hewa.', openWeather: 'Fungua hali ya hewa',
     offline: 'Huna intaneti. Unganisha intaneti ili kusasisha utabiri.',
@@ -245,6 +245,7 @@ export default function HomeDashboard({
   return <div className="dashboard-content home-dashboard">
     <header className="home-header">
       <Link href="/app" className="home-brand" aria-label="FARMCAST EA home"><span className="home-brand-mark">F</span><span>FARMCAST <b>EA</b><small>CLIMATE INTELLIGENCE FOR EAST AFRICAN AGRICULTURE</small></span></Link>
+      <Link href="/install" className="home-install-link">{t.installApp}</Link>
       <label className="home-language"><span className="sr-only">Choose language</span><select value={language} onChange={(event) => changeLanguage(event.target.value as Language)} disabled={isSavingLanguage}><option value="en">EN</option><option value="lg">LUG</option><option value="sw">SW</option></select></label>
     </header>
 
