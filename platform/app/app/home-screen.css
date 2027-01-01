@@ -103,3 +103,125 @@
 @media(prefers-reduced-motion:reduce) {
   .home-tool-tile,.home-mic-button { transition:none; animation:none; }
 }
+
+
+/* ICONIC FARMCAST EA — restore the compact holographic field console */
+.workspace:has(.home-dashboard) {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  min-height: 100vh;
+  padding: 0;
+  color: #d9f8ed;
+  background: radial-gradient(ellipse at 72% 0%, #103b3a 0%, #081b23 42%, #050f18 100%);
+  color-scheme: dark;
+}
+.workspace:has(.home-dashboard) .workspace-rail {
+  display: flex !important;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 90;
+  width: 76px;
+  padding: 16px 10px;
+  align-items: center;
+  border-right: 1px solid #4bd8b52b;
+  background: linear-gradient(180deg, #0b252deF, #071820f2);
+  box-shadow: 8px 0 32px #0004, inset -1px 0 #ffffff08;
+  backdrop-filter: blur(18px);
+}
+.workspace:has(.home-dashboard) .workspace-logo { justify-content:center; width:48px; height:48px; padding:0; }
+.workspace:has(.home-dashboard) .workspace-logo-type,
+.workspace:has(.home-dashboard) .workspace-rail-caption,
+.workspace:has(.home-dashboard) .rail-tool-link small,
+.workspace:has(.home-dashboard) .rail-user-copy,
+.workspace:has(.home-dashboard) .workspace-rail-footer form { display:none !important; }
+.workspace:has(.home-dashboard) .workspace-rail .workspace-primary-nav { width:100%; display:grid; gap:12px; margin:28px 0 auto; }
+.workspace:has(.home-dashboard) .workspace-nav-link { width:48px; height:48px; display:grid; place-items:center; margin:auto; padding:0; border:1px solid transparent; border-radius:15px; color:#8fb9b1; background:transparent; }
+.workspace:has(.home-dashboard) .workspace-nav-link.active { color:#8fffd0; border-color:#53e3bb66; background:linear-gradient(145deg,#174d4a99,#102c39cc); box-shadow:0 0 22px #4ce5bd25,inset 0 0 16px #4ce5bd12; }
+.workspace:has(.home-dashboard) .workspace-nav-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.workspace:has(.home-dashboard) .workspace-rail-tools { width:100%; display:grid; gap:10px; margin:0 0 18px; }
+.workspace:has(.home-dashboard) .rail-tool-link { width:48px; height:48px; display:grid; place-items:center; margin:auto; border:1px solid #4bd8b51c; border-radius:15px; color:#9bcfc0; }
+.workspace:has(.home-dashboard) .rail-tool-link svg { width:22px; height:22px; }
+.workspace:has(.home-dashboard) .workspace-rail-footer { justify-content:center; width:48px; padding:0; border:0; background:transparent; }
+.workspace:has(.home-dashboard) .rail-user-mark { width:38px; height:38px; border:1px solid #4bd8b566; background:#103c3c; color:#a5ffdb; }
+.workspace:has(.home-dashboard) .workspace-stage { min-width:0; min-height:100vh; margin-left:76px; background:transparent; }
+.workspace:has(.home-dashboard) .workspace-topbar { display:flex !important; min-height:64px; padding:10px 28px; border-bottom:1px solid #5ddfc01e; background:#07192399; backdrop-filter:blur(16px); }
+.workspace:has(.home-dashboard) .workspace-topbar-copy strong { color:#d8f8ed; font-size:12px; letter-spacing:.02em; }
+.workspace:has(.home-dashboard) .topbar-overline { color:#70cbb4; font-size:9px; letter-spacing:1.6px; }
+.workspace:has(.home-dashboard) .topbar-region { color:#8ac7b7; font-size:9px; }
+.workspace:has(.home-dashboard) .workspace-main { min-height:calc(100vh - 64px); background:transparent; }
+.workspace:has(.home-dashboard) .dashboard-content.home-dashboard { width:min(100%,1120px); max-width:1120px; padding:28px 30px 40px; color:#d9f8ed; }
+.home-dashboard .home-header { min-height:40px; margin-bottom:22px; }
+.home-dashboard .home-brand { color:#dffff1; }
+.home-dashboard .home-brand small { color:#73bba9; }
+.home-dashboard .home-brand-mark { width:38px; height:38px; border:1px solid #5be4bf77; border-radius:12px; background:linear-gradient(145deg,#14534b,#102b3a); color:#c6ffe8; box-shadow:0 0 24px #48e6b52b; }
+.home-dashboard .home-language select { min-height:36px; border:1px solid #4bd8b55c; border-radius:10px; background:#0b252e; color:#c8f7e7; }
+.home-dashboard .home-welcome { margin-bottom:18px; }
+.home-dashboard .home-eyebrow { color:#75cdb6; font-size:10px; letter-spacing:1.8px; text-transform:uppercase; }
+.home-dashboard .home-welcome h1 { margin:4px 0; color:#e3fff4; font-size:clamp(23px,3vw,34px); letter-spacing:-.8px; }
+.home-dashboard .home-welcome p { display:none; }
+.home-dashboard .home-farm-count { min-width:64px; min-height:58px; border:1px solid #4bd8b54d; border-radius:14px; background:linear-gradient(145deg,#10333a,#0b202c); box-shadow:inset 0 0 20px #4bd8b50c,0 0 22px #0003; }
+.home-dashboard .home-farm-count strong { color:#a5ffda; }
+.home-dashboard .home-farm-count span { color:#80bcae; }
+.home-dashboard .home-weather-card { min-height:180px; padding:20px 22px; border:1px solid #42d9b65c; border-radius:20px; background:radial-gradient(ellipse at 82% 20%,#1b71604d,transparent 44%),linear-gradient(135deg,#0b2a34,#0b1c2b 72%); box-shadow:inset 0 1px #ffffff14,0 16px 42px #0004,0 0 32px #37d7ad10; }
+.home-dashboard .home-weather-card:after { border-color:#66f1cc25; box-shadow:0 0 0 18px #66f1cc09,0 0 0 38px #66f1cc05; }
+.home-dashboard .home-card-kicker { color:#8bd8c1; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; }
+.home-dashboard .home-weather-top strong { color:#e5fff5; font-size:13px; }
+.home-dashboard .home-weather-symbol { border-color:#5ce6bf66; background:#0c3d3c; color:#a4ffdb; }
+.home-dashboard .home-weather-reading { margin:16px 0 8px; }
+.home-dashboard .home-temperature { color:#eafff5; text-shadow:0 0 22px #63eec388; }
+.home-dashboard .home-weather-detail { color:#9acbbb; }
+.home-dashboard .home-weather-detail b { color:#caffea; }
+.home-dashboard .home-weather-state { color:#a9d7ca; }
+.home-dashboard .home-weather-footer { border-color:#62e5c12b; }
+.home-dashboard .home-weather-footer small { color:#7eafa2; }
+.home-dashboard .home-weather-footer a { min-height:36px; border:1px solid #67e9c1; border-radius:10px; background:#103d3a; color:#c7ffe8; font-size:10px; }
+.home-dashboard .home-tools { margin-top:24px; }
+.home-dashboard .home-section-title { margin-bottom:12px; }
+.home-dashboard .home-section-title h2 { color:#d9fff0; font-size:12px; letter-spacing:1.7px; text-transform:uppercase; }
+.home-dashboard .home-section-title span { color:#75b6a5; font-size:10px; }
+.home-dashboard .home-tile-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; }
+.home-dashboard .home-tool-tile { position:relative; min-height:104px; align-items:center; justify-content:center; gap:0; padding:12px; border:1px solid #48d9b633; border-radius:18px; background:linear-gradient(145deg,#0e2c35dd,#091b27ee); color:#caffeb; box-shadow:inset 0 1px #ffffff0b,0 8px 24px #0003; }
+.home-dashboard .home-tool-tile:hover { transform:translateY(-3px); border-color:#70f1c6; box-shadow:0 0 24px #4ce5bd22,inset 0 0 18px #4ce5bd0c; }
+.home-dashboard .home-tool-icon { width:52px; height:52px; border:1px solid #54dfb64d; border-radius:16px; background:linear-gradient(145deg,#164b48,#102c3a); color:#9effd5; box-shadow:0 0 22px #49e5b51c; }
+.home-dashboard .home-tool-tile strong { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.home-dashboard .home-alert-tile .home-tool-icon { border-color:#e4bd6966; background:linear-gradient(145deg,#4a3a20,#292b29); color:#ffdc8b; }
+.home-dashboard .home-voice-card { grid-template-columns:minmax(0,1fr) 66px; margin-top:18px; padding:14px 18px; border:1px solid #48d9b633; border-radius:18px; background:linear-gradient(145deg,#0d2933dd,#081923ee); box-shadow:inset 0 1px #ffffff0b,0 8px 24px #0003; }
+.home-dashboard .home-voice-copy h2 { color:#d9fff0; font-size:13px; }
+.home-dashboard .home-voice-copy p { display:none; }
+.home-dashboard .home-voice-copy .home-card-kicker { color:#8bd8c1; }
+.home-dashboard .home-mic-button { width:54px; height:54px; border:1px solid #73efc3; background:linear-gradient(145deg,#1a6957,#10413f); color:#d8ffeb; box-shadow:0 0 24px #4ce5bd2c; }
+.home-dashboard .home-mic-caption { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.home-dashboard .home-record-strip { gap:12px; }
+.home-dashboard .home-record-strip>div { min-height:54px; border:1px solid #48d9b633; border-radius:14px; background:#0b222cbb; }
+.home-dashboard .home-record-strip strong { color:#a5ffda; }
+.home-dashboard .home-record-strip span { color:#83b9aa; }
+.home-dashboard .home-bottom-nav { display:none; }
+.home-dashboard .home-dashboard a:focus-visible,.home-dashboard button:focus-visible,.home-dashboard select:focus-visible,.home-dashboard textarea:focus-visible { outline:2px solid #9affd5; outline-offset:4px; }
+@media(max-width:760px) {
+  .workspace:has(.home-dashboard) { display:block; padding:0; }
+  .workspace:has(.home-dashboard) .workspace-rail { display:none !important; }
+  .workspace:has(.home-dashboard) .workspace-stage { margin-left:0; }
+  .workspace:has(.home-dashboard) .workspace-topbar { min-height:52px; padding:7px 14px; }
+  .workspace:has(.home-dashboard) .workspace-topbar-copy strong { display:none; }
+  .workspace:has(.home-dashboard) .workspace-topbar-actions { gap:8px; }
+  .workspace:has(.home-dashboard) .topbar-region { display:none; }
+  .workspace:has(.home-dashboard) .dashboard-content.home-dashboard { padding:17px 15px 106px; }
+  .home-dashboard .home-header { margin-bottom:17px; }
+  .home-dashboard .home-brand small { display:none; }
+  .home-dashboard .home-welcome { margin-bottom:14px; }
+  .home-dashboard .home-weather-card { min-height:166px; padding:16px; }
+  .home-dashboard .home-tile-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+  .home-dashboard .home-tool-tile { min-height:78px; padding:8px; border-radius:15px; }
+  .home-dashboard .home-tool-icon { width:43px; height:43px; border-radius:13px; }
+  .home-dashboard .home-voice-card { margin-top:14px; }
+  .home-dashboard .home-bottom-nav { display:grid; width:min(430px,calc(100% - 24px)); padding:8px; border:1px solid #54dfb65c; border-radius:20px; background:#081e28eF; box-shadow:0 12px 34px #0008,0 0 24px #40dcb51b; backdrop-filter:blur(20px); }
+  .home-dashboard .home-bottom-nav a { min-height:46px; gap:0; color:#80b8a9; }
+  .home-dashboard .home-bottom-nav a span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+  .home-dashboard .home-bottom-nav a.active { border:1px solid #59e7bf66; background:linear-gradient(145deg,#174d49,#102d3a); color:#a5ffda; box-shadow:0 0 18px #4ce5bd25; }
+}
+@media(max-width:420px) {
+  .home-dashboard .home-tile-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-dashboard .home-tool-tile { transition:none; }
+}
