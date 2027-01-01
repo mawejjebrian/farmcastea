@@ -16,7 +16,7 @@ export default function InstallPage() {
           <h2>iPhone · Safari</h2>
           <ol><li>Open this website in Safari.</li><li>Tap the Share icon.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap Add.</li></ol>
         </section>
-        <p className="install-note">Installation options depend on your browser and device. This is an installable web app, not an APK from the Play Store.</p>
+        <p className="install-note">Installation options depend on your browser and device. Install FARMCAST EA directly from your browser.</p>
         <Link className="button button-primary" href="/login">Open FARMCAST EA workspace →</Link>
         <Link className="install-back" href="/">Back to FARMCAST EA</Link>
       </div>
