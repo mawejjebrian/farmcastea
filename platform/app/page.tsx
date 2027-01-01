@@ -1,94 +1,95 @@
 import PwaRegister from './pwa-register';
+import './public-home.css';
 
-const modules = [
-  { number: '01', title: 'Farmer workspace', text: 'Manage farms, crops and field observations in one personal workspace.', status: 'Available · Uganda', icon: '🌱' },
-  { number: '02', title: 'Climate intelligence', text: 'Explore location-based weather information, agricultural risks and advisories.', status: 'Available via existing tools', icon: '🌦️' },
-  { number: '03', title: 'Extension network', text: 'Give authorised extension officers tools to support farmers and review field reports.', status: 'In development', icon: '🧑🏽‍🌾' },
-  { number: '04', title: 'Regional administration', text: 'Manage country settings, user roles, verified advisories and platform oversight.', status: 'In development', icon: '🌍' },
+const appUrl = 'https://app.farmcastea.com';
+const features = [
+  { label: 'My Farm', detail: 'Farm records and crop details', href: '/app/farms', icon: 'farm' },
+  { label: 'Crop Journey', detail: 'Growth stages and crop planning', href: '/app/journey', icon: 'sprout' },
+  { label: 'Weather', detail: 'Local forecasts for your farm', href: '/app/weather', icon: 'weather' },
+  { label: 'Ask', detail: 'AI-powered farming guidance', href: '/app/assistant', icon: 'ask' },
+  { label: 'Report', detail: 'Record field observations', href: '/app/observations', icon: 'report' },
+  { label: 'Calendar', detail: 'Plan and track farm activities', href: '/app/calendar', icon: 'calendar' },
 ];
 
-export default function HomePage() {
-  return (
-    <main className="site-shell">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="FARMCAST EA home">
-          <span className="brand-mark">F</span>
-          <span><strong>FARMCAST EA</strong><small>CLIMATE INTELLIGENCE</small></span>
-        </a>
-        <nav className="top-links" aria-label="Main navigation">
-          <a href="#platform">Platform</a>
-          <a href="#approach">Our approach</a>
-          <a className="nav-cta" href="/login">Sign in to workspace <span>↗</span></a>
-        </nav>
-      </header>
+function Glyph({ name }: { name: string }) {
+  const props = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
+  switch (name) {
+    case 'farm': return <svg {...props}><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M9 10h.01M15 10h.01"/></svg>;
+    case 'sprout': return <svg {...props}><path d="M12 21v-9"/><path d="M12 13C6 13 4 9 4 5c5 0 8 2 8 8Z"/><path d="M12 16c0-5 3-8 8-8 0 5-2 8-8 8Z"/><path d="M5 21h14"/></svg>;
+    case 'weather': return <svg {...props}><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/><path d="M7 17.5h10a3 3 0 0 0 .2-6 5.2 5.2 0 0 0-9.9-1.1A3.6 3.6 0 0 0 7 17.5Z"/></svg>;
+    case 'ask': return <svg {...props}><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg>;
+    case 'report': return <svg {...props}><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h5M9 13h6m-6 4h6"/></svg>;
+    case 'calendar': return <svg {...props}><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m8 15 2 2 5-5"/></svg>;
+    default: return null;
+  }
+}
 
-      <section className="hero" id="platform">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse" /> REGIONAL AGRICULTURE PLATFORM</div>
-          <h1>Better climate decisions.<br /><em>Stronger farming communities.</em></h1>
-          <p className="hero-lede">Climate intelligence for East African agriculture — connecting farmers, local knowledge and trusted information to support better decisions in the field.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="/app">Open farmer workspace <span>→</span></a>
-            <a className="button button-secondary" href="https://farmcastea.com/regional/">Explore existing tools</a>
+function Brand() {
+  return <a className="public-brand" href="/" aria-label="FARMCAST EA home">
+    <span className="public-brand-mark">F</span>
+    <span className="public-brand-copy"><strong>FARMCAST EA</strong><small>FIELD INTELLIGENCE</small></span>
+  </a>;
+}
+
+export default function HomePage() {
+  return <main className="public-home">
+    <header className="public-header">
+      <Brand />
+      <nav className="public-actions" aria-label="Account">
+        <a className="public-action" href={`${appUrl}/login`}>Sign in</a>
+        <a className="public-action primary" href={`${appUrl}/login`}>Create account <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <div className="public-main">
+      <section className="public-hero">
+        <div className="public-hero-copy">
+          <span className="public-kicker"><i /> CLIMATE INTELLIGENCE FOR EAST AFRICAN AGRICULTURE</span>
+          <h1>Know your farm.<br/><em>Grow with confidence.</em></h1>
+          <p>Weather, crop guidance and farm records — connected in one simple workspace for East African farmers.</p>
+          <div className="public-hero-buttons">
+            <a className="public-action primary" href={`${appUrl}/login`}>Open FARMCAST EA <span aria-hidden="true">↗</span></a>
             <PwaRegister />
           </div>
-          <div className="hero-note"><span className="note-icon">✓</span> Built for mobile access and regional growth</div>
+          <div className="public-hero-note">FARMCAST EA · FIELD INTELLIGENCE</div>
         </div>
-        <div className="hero-panel" aria-label="Regional platform overview">
-          <div className="panel-top"><span>REGIONAL COVERAGE</span><span className="live-indicator">●&nbsp; UGANDA WORKSPACE LIVE</span></div>
-          <div className="region-count"><strong>12</strong><span>countries listed</span></div>
-          <div className="country-track"><span className="country-active" /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
-          <div className="panel-divider" />
-          <div className="panel-facts">
-            <div><span className="fact-dot active" /><span><strong>Uganda</strong><small>First enabled country</small></span><b>Enabled</b></div>
-            <div><span className="fact-dot" /><span><strong>Regional expansion</strong><small>Additional countries</small></span><b>Prepared</b></div>
+        <aside className="public-console" aria-label="FARMCAST EA platform">
+          <div className="public-console-top"><span>FARMCAST EA / FIELD SYSTEMS</span><span>● EAST AFRICA</span></div>
+          <div className="public-console-core">
+            <span className="public-console-orb"><Glyph name="sprout"/></span>
+            <span><strong>Farm intelligence</strong><small>Climate-aware farming tools</small></span>
           </div>
-          <p className="panel-footnote">Uganda is live. Services in other countries will be enabled after local verification.</p>
+          <div className="public-console-stats">
+            <div><b>01</b><span>YOUR FARM</span></div>
+            <div><b>02</b><span>YOUR CROPS</span></div>
+            <div><b>03</b><span>YOUR DECISIONS</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section className="public-feature-section" aria-labelledby="public-features-title">
+        <div className="public-section-heading">
+          <div><span className="public-kicker"><i/> YOUR FARM TOOLS</span><h2 id="public-features-title">Everything in one workspace.</h2></div>
+          <p>Choose a feature to continue in the FARMCAST EA app. Sign in to access your own farm information.</p>
+        </div>
+        <div className="public-feature-grid">
+          {features.map((feature) => <a className="public-feature" href={`${appUrl}${feature.href}`} key={feature.key ?? feature.label}>
+            <span className="public-feature-icon"><Glyph name={feature.icon}/></span>
+            <span><strong>{feature.label}</strong><small>{feature.detail}</small></span>
+            <span className="public-feature-arrow" aria-hidden="true">↗</span>
+          </a>)}
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Platform principles">
-        <div><span>01</span><strong>Farmer-centred</strong></div>
-        <div><span>02</span><strong>Location-aware</strong></div>
-        <div><span>03</span><strong>Evidence-led</strong></div>
-        <div><span>04</span><strong>Regionally scalable</strong></div>
-      </section>
-
-      <section className="modules-section">
-        <div className="section-heading">
-          <div><div className="eyebrow dark">THE PLATFORM</div><h2>One connected ecosystem.</h2></div>
-          <p>Four connected workspaces, designed around the people and information that strengthen agricultural decisions.</p>
-        </div>
-        <div className="module-grid">
-          {modules.map((module) => (
-            <article className="module-card" key={module.number}>
-              <div className="module-top"><span>{module.number}</span><span className="module-icon">{module.icon}</span></div>
-              <h3>{module.title}</h3>
-              <p>{module.text}</p>
-              <div className="module-status"><i />{module.status}</div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="approach" id="approach">
-        <div className="approach-copy">
-          <div className="eyebrow">HOW WE ARE BUILDING</div>
-          <h2>Start with what works.<br /><em>Grow with confidence.</em></h2>
-          <p>The Uganda farmer workspace is live with farm registration, crop records and field observations. Existing weather and AI services remain accessible while extension and administration workspaces are developed and validated.</p>
-        </div>
-        <div className="approach-steps">
-          <div><b>01</b><span><strong>Protect the foundation</strong><small>Preserve current services, data and sign-in.</small></span></div>
-          <div><b>02</b><span><strong>Build the workspaces</strong><small>Deliver farmer, extension and admin tools.</small></span></div>
-          <div><b>03</b><span><strong>Verify before launch</strong><small>Test access, security, mobile use and data quality.</small></span></div>
-        </div>
-      </section>
-
-      <footer className="footer">
-        <a className="brand footer-brand" href="/"><span className="brand-mark">F</span><span><strong>FARMCAST EA</strong><small>CLIMATE INTELLIGENCE</small></span></a>
+      <footer className="public-bottom">
+        <Brand />
         <span>Climate intelligence for East African agriculture.</span>
-        <span>Uganda farmer workspace · 2026</span>
+        <nav className="public-bottom-links" aria-label="More">
+          <a href="/regional/">Regional tools</a>
+          <a href={`${appUrl}/login`}>Sign in</a>
+          <a href={`${appUrl}/login`}>Create account</a>
+        </nav>
       </footer>
-    </main>
-  );
+    </div>
+  </main>;
 }
