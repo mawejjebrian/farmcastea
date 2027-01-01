@@ -37,7 +37,7 @@ type SpeechWindow = Window & {
 
 const copy = {
   en: {
-    greeting: 'Hello', subtitle: 'Your farm, weather and advice in one place.', tools: 'Farm tools',
+    greeting: 'Hello', subtitle: 'Your farm, weather and advice in one place.', tools: 'Farm tools', journey: 'Crop journey',
     weather: 'Weather', ask: 'Ask', photo: 'Photo', farm: 'My farm', report: 'Report', alerts: 'Alerts',
     weatherTitle: 'Weather near your farm', loading: 'Checking the latest forecast…',
     noLocation: 'Add your farm location to see local weather.', openWeather: 'Open weather',
@@ -54,7 +54,7 @@ const copy = {
     weatherConditions: ['Clear sky','Mainly clear','Partly cloudy','Overcast','Fog','Drizzle','Rain','Snow','Rain showers','Thunderstorm','Conditions unavailable'],
   },
   lg: {
-    greeting: 'Nkulamusizza', subtitle: 'Eby’omu nnimiro yo, obudde n’amagezi mu kifo kimu.', tools: 'Ebikozesebwa mu nnimiro',
+    greeting: 'Nkulamusizza', subtitle: 'Eby’omu nnimiro yo, obudde n’amagezi mu kifo kimu.', tools: 'Ebikozesebwa mu nnimiro', journey: 'Olugendo lw’ekirime',
     weather: 'Obudde', ask: 'Buuza', photo: 'Ekifaananyi', farm: 'Nnimiro yange', report: 'Waayo alipoota', alerts: 'Obulabula',
     weatherTitle: 'Obudde okumpi n’ennimiro yo', loading: 'Kebera obudde obupya…',
     noLocation: 'Yongerako ekifo ky’ennimiro yo okulaba obudde.', openWeather: 'Laba obudde',
@@ -71,7 +71,7 @@ const copy = {
     weatherConditions: ['Enjuba','Enjuba n’ebire','Ebirere ebitono','Ebirere','Ekifu','Enkuba entono','Enkuba','Omuzira','Enkuba ey’ekiseera','Kiyaga','Embeera tezimanyiddwa'],
   },
   sw: {
-    greeting: 'Habari', subtitle: 'Shamba lako, hali ya hewa na ushauri sehemu moja.', tools: 'Zana za shamba',
+    greeting: 'Habari', subtitle: 'Shamba lako, hali ya hewa na ushauri sehemu moja.', tools: 'Zana za shamba', journey: 'Safari ya zao',
     weather: 'Hali ya hewa', ask: 'Uliza', photo: 'Picha', farm: 'Shamba langu', report: 'Ripoti', alerts: 'Tahadhari',
     weatherTitle: 'Hali ya hewa karibu na shamba lako', loading: 'Inaangalia utabiri wa hivi karibuni…',
     noLocation: 'Ongeza eneo la shamba lako ili kuona hali ya hewa.', openWeather: 'Fungua hali ya hewa',
