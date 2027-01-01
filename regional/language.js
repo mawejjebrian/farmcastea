@@ -2,6 +2,7 @@
   const KEY = 'farmcast-site-language';
   const words = {
     lg: {
+      'Journey':'Olugendo','Crop Journey & Calendar':'Olugendo lw’Ekirime ne Kalenda','Open Crop Journey & Calendar':'Ggulawo Olugendo lw’Ekirime ne Kalenda','Install app':'Teeka app ku ssimu',
       'App':'App','Account':'Akawunti','Weather':'Obudde','Join':'Weegatte','Advice':'Amagezi','Report':'Lipoota','Alerts':'Obubaka','Help':'Obuyambi',
       'Your farming workspace':'Ekifo kyo eky’okulimiramu','Welcome to FARMCAST EA':'Tukwanirizza mu FARMCAST EA',
       'Sign in or create a free account to access local weather, farming guidance and your farm records.':'Yingira oba okole akawunti ey’obwereere okufuna obubaka bw’obudde obw’omu kitundu, obulagirizi bw’okulima n’ebiwandiiko by’ennimiro yo.',
@@ -72,6 +73,7 @@
       "A practical, crop-and-stage checklist using today's local weather. This is decision support, not a diagnosis or pesticide prescription.":'Olukalala olw’okukebera ekirime n’omutendera nga weeyambisa obudde obuliwo leero mu kitundu. Luyamba mu kusalawo, si kwekenneenya ndwadde oba kulagira ddagala ly’obuwuka.'
     },
     sw: {
+      'Journey':'Safari','Crop Journey & Calendar':'Safari ya Mazao na Kalenda','Open Crop Journey & Calendar':'Fungua Safari ya Mazao na Kalenda','Install app':'Sakinisha programu',
       'App':'Programu','Account':'Akaunti','Weather':'Hali ya hewa','Join':'Jiunge','Advice':'Ushauri','Report':'Ripoti','Alerts':'Arifa','Help':'Msaada',
       'Your farming workspace':'Eneo lako la kilimo','Welcome to FARMCAST EA':'Karibu FARMCAST EA',
       'Sign in or create a free account to access local weather, farming guidance and your farm records.':'Ingia au fungua akaunti ya bure ili kupata taarifa za hali ya hewa ya eneo lako, mwongozo wa kilimo na kumbukumbu za shamba lako.',
