@@ -25,6 +25,7 @@
 .home-brand b { color:#b17b16; }
 .home-brand small { display:block; margin-top:4px; color:#60776c; font-size:8px; font-weight:800; letter-spacing:.12em; }
 .home-brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:#123c32; color:#fff; font-size:23px; box-shadow:0 4px 12px #123c3220; }
+.home-install-link { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 12px; border:1px solid #176b50; border-radius:11px; background:#176b50; color:#fff; font-size:12px; font-weight:850; white-space:nowrap; }
 .home-language select { min-width:72px; min-height:44px; padding:0 10px; border:1px solid #cbd9d0; border-radius:12px; background:#fff; color:#123c32; font-size:13px; font-weight:800; }
 .home-welcome { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 17px; }
 .home-eyebrow { color:#557568; font-size:12px; font-weight:800; letter-spacing:.03em; }
@@ -154,6 +155,7 @@
 .home-dashboard .home-brand { color:#dffff1; }
 .home-dashboard .home-brand small { color:#73bba9; }
 .home-dashboard .home-brand-mark { width:38px; height:38px; border:1px solid #5be4bf77; border-radius:12px; background:linear-gradient(145deg,#14534b,#102b3a); color:#c6ffe8; box-shadow:0 0 24px #48e6b52b; }
+.home-dashboard .home-install-link { border-color:#4bd8b55c; background:linear-gradient(135deg,#14534b,#102b3a); color:#c8f7e7; }
 .home-dashboard .home-language select { min-height:36px; border:1px solid #4bd8b55c; border-radius:10px; background:#0b252e; color:#c8f7e7; }
 .home-dashboard .home-welcome { margin-bottom:18px; }
 .home-dashboard .home-eyebrow { color:#75cdb6; font-size:10px; letter-spacing:1.8px; text-transform:uppercase; }
