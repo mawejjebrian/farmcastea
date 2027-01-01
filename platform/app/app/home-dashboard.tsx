@@ -274,11 +274,7 @@ export default function HomeDashboard({
         {tiles.map((tile) => <Link href={tile.href} className="home-tool-tile" key={tile.key} title={tile.label} aria-label={tile.label}>
           <span className="home-tool-icon"><Icon name={tile.icon}/></span><strong>{tile.label}</strong>
         </Link>)}
-        <button type="button" className="home-tool-tile home-alert-tile" title={t.alerts} aria-label={t.alerts} onClick={() => setAlertOpen((value) => !value)} aria-expanded={alertOpen}>
-          <span className="home-tool-icon"><Icon name="alerts"/></span><strong>{t.alerts}</strong>
-        </button>
       </div>
-      {alertOpen && <div className="home-alert-note" role="status"><p>{t.alertsNote}</p><Link href="/app/calendar">{t.viewCalendar} ↗</Link></div>}
     </section>
 
     <section className="home-voice-card">
