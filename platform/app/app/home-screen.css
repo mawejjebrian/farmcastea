@@ -236,3 +236,8 @@
 .home-tool-tile strong { font-size:12px; line-height:1.2; text-align:center; }
 .home-weather-card { margin-top:18px; }
 @media(max-width:420px){ .home-tile-grid{gap:9px}.home-tool-tile{min-height:100px}.home-tool-icon{width:48px;height:48px} }
+
+/* Keep the signed-in landing screen focused on the nine primary destinations. */
+.home-dashboard .home-weather-card,
+.home-dashboard .home-voice-card { display:none; }
+.home-dashboard .home-bottom-nav { margin-top:20px; }
