@@ -43,7 +43,7 @@ export function LoginForm() {
         <label>Password<input name="password" type="password" autoComplete="current-password" required/></label>
         <input type="hidden" name="captchaToken" value={token}/>
         <div><span className="captcha-help">SECURITY VERIFICATION</span><div className="turnstile-box" id="farmcast-login-turnstile"/></div>
-        <button type="submit" disabled={!token}>Sign in <span>→</span></button>
+        <div className="auth-form-actions"><button type="submit" disabled={!token}>Sign in <span>→</span></button><a href="/forgot-password">Forgot password?</a></div>
         <small aria-live="polite">{status} Never share your password.</small>
       </form>
     </>
