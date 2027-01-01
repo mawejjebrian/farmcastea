@@ -38,7 +38,7 @@ type SpeechWindow = Window & {
 const copy = {
   en: {
     greeting: 'Hello', subtitle: 'Your farm, weather and advice in one place.', tools: 'Farm tools',
-    weather: 'Weather', ask: 'Ask', photo: 'Photo', farm: 'My farm', report: 'Report', alerts: 'Alerts',
+    weather: 'Weather', ask: 'Ask', photo: 'Photo', farm: 'My farm', journey: 'Crop Journey', report: 'Report', alerts: 'Alerts',
     weatherTitle: 'Weather near your farm', loading: 'Checking the latest forecast…',
     noLocation: 'Add your farm location to see local weather.', openWeather: 'Open weather',
     offline: 'You are offline. Connect to the internet to refresh the forecast.',
@@ -55,7 +55,7 @@ const copy = {
   },
   lg: {
     greeting: 'Nkulamusizza', subtitle: 'Eby’omu nnimiro yo, obudde n’amagezi mu kifo kimu.', tools: 'Ebikozesebwa mu nnimiro',
-    weather: 'Obudde', ask: 'Buuza', photo: 'Ekifaananyi', farm: 'Nnimiro yange', report: 'Waayo alipoota', alerts: 'Obulabula',
+    weather: 'Obudde', ask: 'Buuza', photo: 'Ekifaananyi', farm: 'Nnimiro yange', journey: 'Olugendo lw’ekirime', report: 'Waayo alipoota', alerts: 'Obulabula',
     weatherTitle: 'Obudde okumpi n’ennimiro yo', loading: 'Kebera obudde obupya…',
     noLocation: 'Yongerako ekifo ky’ennimiro yo okulaba obudde.', openWeather: 'Laba obudde',
     offline: 'Toli ku yintaneeti. Yunga ku yintaneeti okufuna obudde obupya.',
@@ -72,7 +72,7 @@ const copy = {
   },
   sw: {
     greeting: 'Habari', subtitle: 'Shamba lako, hali ya hewa na ushauri sehemu moja.', tools: 'Zana za shamba',
-    weather: 'Hali ya hewa', ask: 'Uliza', photo: 'Picha', farm: 'Shamba langu', report: 'Ripoti', alerts: 'Tahadhari',
+    weather: 'Hali ya hewa', ask: 'Uliza', photo: 'Picha', farm: 'Shamba langu', journey: 'Safari ya zao', report: 'Ripoti', alerts: 'Tahadhari',
     weatherTitle: 'Hali ya hewa karibu na shamba lako', loading: 'Inaangalia utabiri wa hivi karibuni…',
     noLocation: 'Ongeza eneo la shamba lako ili kuona hali ya hewa.', openWeather: 'Fungua hali ya hewa',
     offline: 'Huna intaneti. Unganisha intaneti ili kusasisha utabiri.',
@@ -96,6 +96,7 @@ function Icon({ name, size = 26 }: { name: string; size?: number }) {
     case 'ask': return <svg {...common}><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-6a7.5 7.5 0 1 1 17-3.5Z"/><path d="M9.5 9a2.5 2.5 0 1 1 4.4 1.6c-.9.9-1.9 1.1-1.9 2.4m0 3h.01"/></svg>;
     case 'photo': return <svg {...common}><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>;
     case 'farm': return <svg {...common}><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M9 10h.01M15 10h.01"/></svg>;
+    case 'sprout': return <svg {...common}><path d="M12 21v-9"/><path d="M12 13C7 13 4 10 4 5c5 0 8 3 8 8Z"/><path d="M12 16c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>;
     case 'report': return <svg {...common}><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h5M9 13h6m-6 4h6"/></svg>;
     case 'alerts': return <svg {...common}><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>;
     case 'home': return <svg {...common}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>;
@@ -237,6 +238,7 @@ export default function HomeDashboard({
     { key: 'ask', label: t.ask, href: '/app/assistant', icon: 'ask' },
     { key: 'photo', label: t.photo, href: '/app/assistant#crop-photo-input', icon: 'photo' },
     { key: 'farm', label: t.farm, href: '/app/farms', icon: 'farm' },
+    { key: 'journey', label: t.journey, href: '/app/journey', icon: 'sprout' },
     { key: 'report', label: t.report, href: '/app/observations', icon: 'report' },
   ];
 
