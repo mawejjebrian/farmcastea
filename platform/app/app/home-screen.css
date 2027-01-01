@@ -225,3 +225,14 @@
 @media(prefers-reduced-motion:reduce) {
   .home-dashboard .home-tool-tile { transition:none; }
 }
+
+/* Icon-first farmer dashboard */
+.home-welcome p { display:none; }
+.home-tools { margin-top: 22px; }
+.home-tile-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.home-tool-tile { min-height: 112px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; border-radius:18px; padding:14px 8px; }
+.home-tool-icon { width:54px; height:54px; display:grid; place-items:center; border-radius:16px; }
+.home-tool-icon svg { width:31px; height:31px; }
+.home-tool-tile strong { font-size:12px; line-height:1.2; text-align:center; }
+.home-weather-card { margin-top:18px; }
+@media(max-width:420px){ .home-tile-grid{gap:9px}.home-tool-tile{min-height:100px}.home-tool-icon{width:48px;height:48px} }
