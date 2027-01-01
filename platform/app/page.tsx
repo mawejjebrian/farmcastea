@@ -73,7 +73,7 @@ export default function HomePage() {
           <p>Choose a feature to continue in the FARMCAST EA app. Sign in to access your own farm information.</p>
         </div>
         <div className="public-feature-grid">
-          {features.map((feature) => <a className="public-feature" href={`${appUrl}${feature.href}`} key={feature.key ?? feature.label}>
+          {features.map((feature) => <a className="public-feature" href={`${appUrl}${feature.href}`} key={feature.label}>
             <span className="public-feature-icon"><Glyph name={feature.icon}/></span>
             <span><strong>{feature.label}</strong><small>{feature.detail}</small></span>
             <span className="public-feature-arrow" aria-hidden="true">↗</span>
