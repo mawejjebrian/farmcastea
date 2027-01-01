@@ -268,10 +268,10 @@ export default function HomeDashboard({
     <section className="home-tools" aria-label="Farm tools">
       <div className="home-section-title"><h2>{t.tools}</h2><span>{cropCount} {language === 'en' ? 'crops' : language === 'sw' ? 'mazao' : 'ebirime'}</span></div>
       <div className="home-tile-grid">
-        {tiles.map((tile) => <Link href={tile.href} className="home-tool-tile" key={tile.key}>
+        {tiles.map((tile) => <Link href={tile.href} className="home-tool-tile" key={tile.key} title={tile.label} aria-label={tile.label}>
           <span className="home-tool-icon"><Icon name={tile.icon}/></span><strong>{tile.label}</strong>
         </Link>)}
-        <button type="button" className="home-tool-tile home-alert-tile" onClick={() => setAlertOpen((value) => !value)} aria-expanded={alertOpen}>
+        <button type="button" className="home-tool-tile home-alert-tile" title={t.alerts} aria-label={t.alerts} onClick={() => setAlertOpen((value) => !value)} aria-expanded={alertOpen}>
           <span className="home-tool-icon"><Icon name="alerts"/></span><strong>{t.alerts}</strong>
         </button>
       </div>
